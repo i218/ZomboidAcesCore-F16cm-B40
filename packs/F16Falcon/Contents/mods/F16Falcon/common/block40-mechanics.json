@@ -1,0 +1,11 @@
+{
+  "meshSha256": "21b51bcac1655159011a0bab2e9f0123507a51c9cce4bf30c81c319d489b08f5",
+  "imageSha256": "642e87efa128a42ca7f5dd6aa505fbd59fd534d481d4e4a3c09294c752dfdd80",
+  "size": [
+    300,
+    460
+  ],
+  "projection": "top, nose up, +X image left (runtime invertX=true)",
+  "scalePixelsPerMetre": 26.561130441711597,
+  "source": "shipped mesh and original triangle ranges"
+}

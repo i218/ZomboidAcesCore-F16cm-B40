@@ -1,0 +1,3 @@
+-- Generated from common/navigation-lights.json; full local model coordinates.
+F16=F16 or {}
+F16.NavigationLights={["statePart"]="SeatFrontLeft",["batteryDrainPerMinute"]=1e-05,["lights"]={{["part"]="VSCNavPort",["point"]={["x"]=4.55165,["y"]=0.012629,["z"]=-1.60236},["colour"]={["r"]=1,["g"]=0.08,["b"]=0.03},["radius"]=2,["glowTexture"]="VSC_NavigationGlow_Red.png",["replaceLens"]=true},{["part"]="VSCNavStarboard",["point"]={["x"]=-4.55165,["y"]=0.012629,["z"]=-1.60236},["colour"]={["r"]=0.04,["g"]=1,["b"]=0.12},["radius"]=2,["glowTexture"]="VSC_NavigationGlow_Green.png",["replaceLens"]=true}}}

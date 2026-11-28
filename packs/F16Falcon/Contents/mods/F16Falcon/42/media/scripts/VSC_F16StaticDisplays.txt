@@ -1,0 +1,8 @@
+module Base {
+ model VSC_F16StaticMFDLOff { mesh = VSC_F16StaticMFDL, texture = Vehicles/VSC_F16StaticMFDLOff, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16StaticMFDLDay { mesh = VSC_F16StaticMFDL, texture = Vehicles/VSC_F16StaticMFDLDay, shader = vsc_instruments_paged, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16StaticMFDLNight { mesh = VSC_F16StaticMFDL, texture = Vehicles/VSC_F16StaticMFDLNight, shader = vsc_instruments_paged, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16StaticMFDROff { mesh = VSC_F16StaticMFDR, texture = Vehicles/VSC_F16StaticMFDROff, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16StaticMFDRDay { mesh = VSC_F16StaticMFDR, texture = Vehicles/VSC_F16StaticMFDRDay, shader = vsc_instruments_paged, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16StaticMFDRNight { mesh = VSC_F16StaticMFDR, texture = Vehicles/VSC_F16StaticMFDRNight, shader = vsc_instruments_paged, static = true, invertX = true, scale = 1.0, }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "Models/f16.ac",
+  "object": "LogoPilotRight",
+  "texture": "Models/f16trans.png",
+  "textureSha256": "f8957d9fe4e95a04f0d93f19f3f55d736c35f7caf2a00292d3dc20269c9610cc",
+  "vertices": 45,
+  "triangles": 15,
+  "standoffMetres": 0.001,
+  "policy": "source safety/service placards only; no national insignia, tail codes, serial numbers or unit bands; original RGBA bytes and UV orientation"
+}

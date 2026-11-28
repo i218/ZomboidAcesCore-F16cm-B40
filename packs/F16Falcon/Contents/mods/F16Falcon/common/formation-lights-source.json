@@ -1,0 +1,70 @@
+{
+  "lights": [
+    {
+      "sourceObject": "LowFormationLlight",
+      "part": "VSCFormation0",
+      "triangles": 5,
+      "bounds": {
+        "x": [
+          -0.06613,
+          0.03387
+        ],
+        "y": [
+          -0.87726,
+          -0.83775
+        ],
+        "z": [
+          1.44546,
+          1.51546
+        ]
+      }
+    },
+    {
+      "sourceObject": "FwdFormationLight",
+      "part": "VSCFormation1",
+      "triangles": 5,
+      "bounds": {
+        "x": [
+          -0.05104,
+          0.04896
+        ],
+        "y": [
+          0.79304,
+          0.84038
+        ],
+        "z": [
+          2.02323,
+          2.11077
+        ]
+      }
+    },
+    {
+      "sourceObject": "AftPosLight1",
+      "part": "VSCFormation2",
+      "triangles": 5,
+      "bounds": {
+        "x": [
+          -0.03803,
+          0.03197
+        ],
+        "y": [
+          0.82277,
+          0.89277
+        ],
+        "z": [
+          -5.06363,
+          -5.02412
+        ]
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "source": "VSC_F16Airframe_Detail04NoSeat_DebugOther",
+      "mesh": "VSC_F16Airframe_Detail04NoSeat_DebugOther",
+      "fixed": "VSC_F16Airframe_Detail04NoSeat_DebugOtherNoFormation",
+      "removed": 10
+    }
+  ],
+  "partitionedTriangles": 10
+}

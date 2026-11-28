@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "part": "VSCTankPylonL",
+      "model": "VSC_F16TankPylonL",
+      "sourceObject": "LWStation1",
+      "triangles": 18,
+      "bounds": {
+        "x": [
+          1.54593,
+          1.71185
+        ],
+        "y": [
+          -0.34978,
+          0.06562
+        ],
+        "z": [
+          -1.28469,
+          1.12741
+        ]
+      }
+    },
+    {
+      "part": "VSCTankPylonR",
+      "model": "VSC_F16TankPylonR",
+      "sourceObject": "RWStation1",
+      "triangles": 18,
+      "bounds": {
+        "x": [
+          -1.71576,
+          -1.54984
+        ],
+        "y": [
+          -0.34994,
+          0.06563
+        ],
+        "z": [
+          -1.28257,
+          1.12953
+        ]
+      }
+    }
+  ],
+  "textureSha256": "9d90c92b0237e5941dc615776552843d6963699d2e9eeb9aeca869ae8997032d",
+  "policy": "original source geometry and wrapped-equivalent UVs; static visual only"
+}

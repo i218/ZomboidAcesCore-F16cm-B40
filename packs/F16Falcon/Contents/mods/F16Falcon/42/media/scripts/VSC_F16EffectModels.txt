@@ -1,0 +1,20 @@
+module Base {
+ model VSC_F16JetFrame0 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame0, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16JetFrame1 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame1, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16JetFrame2 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame2, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16JetFrame3 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame3, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16JetFrame4 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame4, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16JetFrame5 { mesh = VSC_F16JetAlpha, texture = Vehicles/VSC_F16JetFrame5, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame0 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame0, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame1 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame1, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame2 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame2, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame3 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame3, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame4 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame4, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16AfterburnerFrame5 { mesh = VSC_F16AfterburnerAlpha, texture = Vehicles/VSC_F16AfterburnerFrame5, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexL1 { mesh = VSC_F16VortexL1, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexL2 { mesh = VSC_F16VortexL2, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexL3 { mesh = VSC_F16VortexL3, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexR1 { mesh = VSC_F16VortexR1, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexR2 { mesh = VSC_F16VortexR2, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16VortexR3 { mesh = VSC_F16VortexR3, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_vortex, static = true, invertX = true, scale = 1.0, }
+}

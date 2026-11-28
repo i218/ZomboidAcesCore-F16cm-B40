@@ -1,0 +1,197 @@
+{
+  "items": {
+    "Base.VSCF16CargoFactory300": {
+      "litres": 1136,
+      "capacity": 426,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 300,
+      "mass": 121.7694,
+      "donor": "Base.VSCF16StoreTank300",
+      "recoveryItem": "Base.VSCF16CargoFactory300Recovered"
+    },
+    "Base.VSCF16CargoDIY300": {
+      "litres": 1136,
+      "capacity": 255,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 300,
+      "mass": 137.2117,
+      "recoveryItem": "Base.VSCF16CargoDIY300Recovered"
+    },
+    "Base.VSCF16CargoFactory370": {
+      "litres": 1401,
+      "capacity": 525,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 370,
+      "mass": 252.8575,
+      "donor": "Base.VSCF16StoreTank370",
+      "recoveryItem": "Base.VSCF16CargoFactory370Recovered"
+    },
+    "Base.VSCF16CargoDIY370": {
+      "litres": 1401,
+      "capacity": 315,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 370,
+      "mass": 301.0719,
+      "recoveryItem": "Base.VSCF16CargoDIY370Recovered"
+    },
+    "Base.VSCF16CargoFactory600": {
+      "litres": 2271,
+      "capacity": 851,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 600,
+      "mass": 218.3845,
+      "donor": "Base.VSCF16StoreTank600",
+      "recoveryItem": "Base.VSCF16CargoFactory600Recovered"
+    },
+    "Base.VSCF16CargoDIY600": {
+      "litres": 2271,
+      "capacity": 510,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 600,
+      "mass": 257.9806,
+      "recoveryItem": "Base.VSCF16CargoDIY600Recovered"
+    },
+    "Base.VSCF16CargoFactory300Recovered": {
+      "litres": 1136,
+      "capacity": 426,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 300,
+      "mass": 121.7694,
+      "recoveryItem": "Base.VSCF16CargoFactory300Recovered"
+    },
+    "Base.VSCF16CargoDIY300Recovered": {
+      "litres": 1136,
+      "capacity": 255,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 300,
+      "mass": 137.2117,
+      "recoveryItem": "Base.VSCF16CargoDIY300Recovered"
+    },
+    "Base.VSCF16CargoFactory370Recovered": {
+      "litres": 1401,
+      "capacity": 525,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 370,
+      "mass": 252.8575,
+      "recoveryItem": "Base.VSCF16CargoFactory370Recovered"
+    },
+    "Base.VSCF16CargoDIY370Recovered": {
+      "litres": 1401,
+      "capacity": 315,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 370,
+      "mass": 301.0719,
+      "recoveryItem": "Base.VSCF16CargoDIY370Recovered"
+    },
+    "Base.VSCF16CargoFactory600Recovered": {
+      "litres": 2271,
+      "capacity": 851,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "gallons": 600,
+      "mass": 218.3845,
+      "recoveryItem": "Base.VSCF16CargoFactory600Recovered"
+    },
+    "Base.VSCF16CargoDIY600Recovered": {
+      "litres": 2271,
+      "capacity": 510,
+      "unitsPerLitre": 0.5,
+      "homemade": true,
+      "gallons": 600,
+      "mass": 257.9806,
+      "recoveryItem": "Base.VSCF16CargoDIY600Recovered"
+    },
+    "Base.VSCF16StoreMXU648": {
+      "litres": 135,
+      "capacity": 67,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "mass": 47.174,
+      "recoveryItem": "Base.VSCF16StoreMXU648Recovered"
+    },
+    "Base.VSCF16StoreMXU648Recovered": {
+      "litres": 135,
+      "capacity": 67,
+      "unitsPerLitre": 0.5,
+      "homemade": false,
+      "mass": 47.174,
+      "recoveryItem": "Base.VSCF16StoreMXU648Recovered"
+    }
+  },
+  "bindings": {
+    "VSCF16Store3_1": "VSCF16CargoOuterLeft",
+    "VSCF16Store7_1": "VSCF16CargoOuterRight",
+    "VSCF16Store4_1": "VSCF16CargoLeft",
+    "VSCF16Store5_1": "VSCF16CargoCentre",
+    "VSCF16Store6_1": "VSCF16CargoRight"
+  },
+  "inventoryUnitsPerUsefulLitre": 0.5,
+  "nativeVehicleCapacityLimit": 1000,
+  "mxuReleaseProfiles": {
+    "5": {
+      "script": "Base.VSCF16ReleasedMXU648",
+      "mass": 47.174,
+      "clearance": 0.4,
+      "drag": 0.6,
+      "buoyant": true,
+      "radius": 3,
+      "models": [
+        "VSC_F16DetachedMXU648"
+      ],
+      "centre": [
+        0.0,
+        -1.117167425,
+        0.019999999999999907
+      ],
+      "kind": "cargo",
+      "recoverAsItem": true
+    },
+    "3": {
+      "script": "Base.VSCF16ReleasedMXU648",
+      "mass": 47.174,
+      "clearance": 0.4,
+      "drag": 0.6,
+      "buoyant": true,
+      "radius": 3,
+      "models": [
+        "VSC_F16DetachedMXU648"
+      ],
+      "centre": [
+        2.872,
+        -0.49,
+        -0.6200000000000001
+      ],
+      "kind": "cargo",
+      "recoverAsItem": true
+    },
+    "7": {
+      "script": "Base.VSCF16ReleasedMXU648",
+      "mass": 47.174,
+      "clearance": 0.4,
+      "drag": 0.6,
+      "buoyant": true,
+      "radius": 3,
+      "models": [
+        "VSC_F16DetachedMXU648"
+      ],
+      "centre": [
+        -2.872,
+        -0.49,
+        -0.6200000000000001
+      ],
+      "kind": "cargo",
+      "recoverAsItem": true
+    }
+  },
+  "mxuOriginalTriangles": 1756
+}

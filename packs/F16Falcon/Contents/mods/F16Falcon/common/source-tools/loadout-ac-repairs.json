@@ -1,0 +1,57 @@
+{
+  "Models/Armament/External-stores/Fueltanks/300G.ac": {
+    "sha256": "aa910e0e15b29f369041e25801c1462d801b834649b371009f4553037af46d19",
+    "declared": 4,
+    "actual": 3
+  },
+  "Models/Armament/External-stores/Fueltanks/370G.ac": {
+    "sha256": "4feeb40462b9130916a3b85be41b20c7f3616372a31b899c8ed6a79a27d1f4be",
+    "declared": 3,
+    "actual": 2
+  },
+  "Models/Armament/External-stores/LegionPod_IRST/LegionPod_IRST.ac": {
+    "sha256": "be00827730b09e00e94e683f6c3395601930001f2045952fc98130869672783c",
+    "declared": 8,
+    "actual": 6
+  },
+  "Models/Armament/External-stores/MXU-648/MXU-648.ac": {
+    "sha256": "a0b6f74b8f69d779ddada346e50684dd35599106d363e4fbfec4a9cbf8c1ac09",
+    "declared": 4,
+    "actual": 3
+  },
+  "Models/Armament/External-stores/SniperATP/AN-AAQ-33.ac": {
+    "sha256": "26630dfc1c9421b4cf5cf7bb0debf7b920dfdf70830f7f5a97c7a2052ab563ac",
+    "declared": 8,
+    "actual": 6
+  },
+  "Models/Armament/Racks/ALE-50/ALE-50-LH.ac": {
+    "sha256": "be8feb1e961f005745074eb466039fb29e643fba36b41c884895d02034eb58ea",
+    "declared": 8,
+    "actual": 7
+  },
+  "Models/Armament/Racks/ALE-50/ALE-50-RH.ac": {
+    "sha256": "a3c143444ddbc304ad11b83e894c8eda0ac3a1a08d4334fc0d72d10ca823f170",
+    "declared": 8,
+    "actual": 7
+  },
+  "Models/Armament/Weapons/AGM-119/AGM-119.ac": {
+    "sha256": "d45af6b5c00208267e3e48ea696ac863afc3df41cb74472b5cc611e091cdd755",
+    "declared": 8,
+    "actual": 6
+  },
+  "Models/Armament/Weapons/AGM-158/AGM-158.ac": {
+    "sha256": "968e5abb29262c8d277007efcb8bdec9607f6bd6be52755ca32ca76058ad09a2",
+    "declared": 6,
+    "actual": 5
+  },
+  "Models/Armament/Weapons/AIM-7/AIM-7F.ac": {
+    "sha256": "30d593a028a02af393088ab1b638096192dfc00d1c4eacfb0f2fa7f73b64eb63",
+    "declared": 3,
+    "actual": 2
+  },
+  "Models/Armament/Weapons/CBU-87/CBU-87.ac": {
+    "sha256": "41348e1900ee8334552458dab14273a0313ab48df40b54a587ba25a339429224",
+    "declared": 213,
+    "actual": 212
+  }
+}

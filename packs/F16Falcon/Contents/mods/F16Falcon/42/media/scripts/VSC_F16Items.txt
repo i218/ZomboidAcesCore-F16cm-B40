@@ -1,0 +1,88 @@
+module Base
+{
+    item VSCF16AmmoBox {
+        DisplayCategory = VehicleMaintenance, Weight = 4, ItemType = base:normal,
+        Icon = VSCF16AmmoBox, VehicleType = 3, ConditionMax = 100, MaxCapacity = 80,
+        ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        WorldStaticModel = VSC_F16Item20Box,
+    }
+    item VSCF16TankCasing { DisplayCategory = VehicleMaintenance, Weight = 30, ItemType = base:normal, Icon = VSCF16TankCasing, VehicleType = 3, ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,    WorldStaticModel = VSC_F16ItemTankCasing, }
+    item VSCF16Radome { DisplayCategory = VehicleMaintenance, Weight = 20, ItemType = base:normal, Icon = VSCF16Radome, VehicleType = 3, ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,    WorldStaticModel = VSC_F16ItemRadome, }
+    item VSCF16Radar { DisplayCategory = VehicleMaintenance, Weight = 165, ItemType = base:normal, Icon = VSCF16Radar, VehicleType = 3, ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,    WorldStaticModel = VSC_F16ItemRadar, }
+    item VSCF16EngineCasing {
+        DisplayCategory = VehicleMaintenance, Weight = 30, ItemType = base:normal,
+        Icon = VSCF16EngineCasing, VehicleType = 3, ConditionMax = 100,
+        ChanceToSpawnDamaged = 0, MechanicsItem = true,
+
+       WorldStaticModel = VSC_F16ItemEngineCasing, }
+    item VSCF16Canopy {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 10.0,
+        ItemType = base:normal,
+        Icon = VSCF16Canopy,
+        VehicleType = 3,
+        ChanceToSpawnDamaged = 0,
+        ConditionMax = 100,
+        MechanicsItem = true,
+
+       WorldStaticModel = VSC_F16ItemCanopy, }
+    item VSCF16InternalTank {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 12.0,
+        ItemType = base:normal,
+        Icon = VSCF16InternalTank,
+        VehicleType = 3,
+        MaxCapacity = 45,
+        ConditionAffectsCapacity = true,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 0,
+        MechanicsItem = true,
+
+       WorldStaticModel = VSC_F16ItemInternalTank, }
+
+    item VSCF16NoseWheel {
+        DisplayCategory = VehicleMaintenance, Weight = 15, ItemType = base:normal,
+        Icon = VSCF16NoseWheel, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.05, ConditionLowerOffroad = 0.4,
+         MaxCapacity = 35, wheelFriction = 1.6,
+       WorldStaticModel = VSC_F16ItemNoseWheel, }
+    item VSCF16MainWheel {
+        DisplayCategory = VehicleMaintenance, Weight = 25, ItemType = base:normal,
+        Icon = VSCF16MainWheel, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.05, ConditionLowerOffroad = 0.4,
+         MaxCapacity = 35, wheelFriction = 1.6,
+       WorldStaticModel = VSC_F16ItemMainWheel, }
+    item VSCF16NoseStrut {
+        DisplayCategory = VehicleMaintenance, Weight = 20, ItemType = base:normal,
+        Icon = VSCF16NoseStrut, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.03, ConditionLowerOffroad = 0.4,
+         suspensionDamping = 3.4, suspensionCompression = 4.1,
+       WorldStaticModel = VSC_F16ItemNoseStrut, }
+    item VSCF16MainStrut {
+        DisplayCategory = VehicleMaintenance, Weight = 30, ItemType = base:normal,
+        Icon = VSCF16MainStrut, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.03, ConditionLowerOffroad = 0.4,
+         suspensionDamping = 3.4, suspensionCompression = 4.1,
+       WorldStaticModel = VSC_F16ItemMainStrut, }
+    item VSCF16WheelProxy
+    {
+        DisplayCategory = VehicleMaintenance, Weight = 0, ItemType = base:normal,
+        Icon = CarTire, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.05, ConditionLowerOffroad = 0.4,
+        WorldStaticModel = Wheel, MaxCapacity = 35, wheelFriction = 1.6,
+    }
+    item VSCF16StrutProxy
+    {
+        DisplayCategory = VehicleMaintenance, Weight = 0, ItemType = base:normal,
+        Icon = CarSuspension, VehicleType = 3,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        ConditionLowerStandard = 0.03, ConditionLowerOffroad = 0.4,
+        WorldStaticModel = Suspension, suspensionDamping = 3.4, suspensionCompression = 4.1,
+    }
+    item VSCF16EjectionSeat { DisplayCategory = VehicleMaintenance, Weight = 15, ItemType = base:normal, Icon = VSCF16EjectionSeat, VehicleType = 3, ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,    WorldStaticModel = VSC_F16ItemEjectionSeat, }
+}

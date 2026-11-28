@@ -1,0 +1,1066 @@
+{
+  "VSCF16TankCasing": {
+    "model": "VSC_F16ItemTankCasing",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.8,
+      0.08,
+      1.3
+    ]
+  },
+  "VSCF16Radome": {
+    "model": "VSC_F16ItemRadome",
+    "sources": [
+      "VSC_F16Airframe_BodyRadome",
+      "VSC_F16Airframe_Detail05Radome",
+      "VSC_F16Airframe_Detail06Radome"
+    ],
+    "provisional": false,
+    "triangles": 334,
+    "sizeMetres": [
+      0.99659,
+      0.67719,
+      2.459460000000001
+    ]
+  },
+  "VSCF16Radar": {
+    "model": "VSC_F16ItemRadar",
+    "sources": [],
+    "provisional": true,
+    "triangles": 44,
+    "sizeMetres": [
+      0.74,
+      0.74,
+      0.615
+    ]
+  },
+  "VSCF16EngineCasing": {
+    "model": "VSC_F16ItemEngineCasing",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.8,
+      0.08,
+      1.3
+    ]
+  },
+  "VSCF16Canopy": {
+    "model": "VSC_F16ItemCanopy",
+    "sources": [
+      "VSC_F16MotionCanopy_Detail05",
+      "VSC_F16MotionCanopy_Detail06",
+      "VSC_F16MotionCanopyGlass"
+    ],
+    "provisional": false,
+    "triangles": 756,
+    "sizeMetres": [
+      0.81698,
+      0.7191000000000001,
+      2.2063599999999997
+    ]
+  },
+  "VSCF16InternalTank": {
+    "model": "VSC_F16ItemInternalTank",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.7,
+      0.55,
+      1.1
+    ]
+  },
+  "VSCF16NoseWheel": {
+    "model": "VSC_F16ItemNoseWheel",
+    "sources": [
+      "VSC_F16MotionNoseWheel_Body",
+      "VSC_F16MotionNoseWheel_Detail05"
+    ],
+    "provisional": false,
+    "triangles": 272,
+    "sizeMetres": [
+      0.11257,
+      0.4600000000000002,
+      0.45999999999999996
+    ]
+  },
+  "VSCF16MainWheel": {
+    "model": "VSC_F16ItemMainWheel",
+    "sources": [
+      "VSC_F16MotionMainWheelL_Detail05"
+    ],
+    "provisional": false,
+    "triangles": 192,
+    "sizeMetres": [
+      0.27525122000000013,
+      0.6028095200000001,
+      0.6069
+    ]
+  },
+  "VSCF16NoseStrut": {
+    "model": "VSC_F16ItemNoseStrut",
+    "sources": [
+      "VSC_F16MotionNoseStrut_Detail04",
+      "VSC_F16MotionNoseStrut_Detail06",
+      "VSC_F16MotionNoseSupport",
+      "VSC_F16MotionNoseSupportLink01",
+      "VSC_F16MotionNoseSupport_Detail04",
+      "VSC_F16MotionNoseSupportLink01_Detail04"
+    ],
+    "provisional": false,
+    "triangles": 104,
+    "sizeMetres": [
+      0.12919,
+      1.0012,
+      0.6886200000000002
+    ]
+  },
+  "VSCF16MainStrut": {
+    "model": "VSC_F16ItemMainStrut",
+    "sources": [
+      "VSC_F16MotionMainStrutL",
+      "VSC_F16MotionMainStrutLLink01",
+      "VSC_F16MotionMainStrutLLink02",
+      "VSC_F16MotionMainStrutLLink03",
+      "VSC_F16MotionMainStrutLLink04",
+      "VSC_F16MotionMainStrutL_Detail04",
+      "VSC_F16MotionMainStrutLLink01_Detail04",
+      "VSC_F16MotionMainStrutLLink02_Detail04",
+      "VSC_F16MotionMainStrutLLink02_Detail06",
+      "VSC_F16MotionMainStrutLLink03_Detail04",
+      "VSC_F16MotionMainStrutLLink03_Detail06",
+      "VSC_F16MotionMainStrutLLink04_Detail04"
+    ],
+    "provisional": false,
+    "triangles": 1464,
+    "sizeMetres": [
+      0.9533200000000001,
+      1.1445699999999999,
+      1.30148
+    ]
+  },
+  "VSCF16EjectionSeat": {
+    "model": "VSC_F16ItemEjectionSeat",
+    "sources": [
+      "VSC_F16Airframe_Detail01SeatAttached",
+      "VSC_F16Airframe_Detail02SeatAttached",
+      "VSC_F16Airframe_Detail03SeatAttached",
+      "VSC_F16Airframe_Detail04SeatAttached",
+      "VSC_F16Airframe_Detail06FixedSeatAttached",
+      "VSC_F16Airframe_Detail07SeatAttached",
+      "VSC_F16Airframe_Detail09SeatAttached",
+      "VSC_F16Airframe_Detail11SeatAttached"
+    ],
+    "provisional": false,
+    "triangles": 9952,
+    "sizeMetres": [
+      0.509764,
+      1.166344,
+      1.28863
+    ]
+  },
+  "VSCF16StoreANALQ131": {
+    "model": "VSC_F16ItemStoreANALQ131",
+    "sources": [
+      "VSC_F16StoreANALQ131Part1_00",
+      "VSC_F16StoreANALQ131Part1_01",
+      "VSC_F16StoreANALQ131Part1_02"
+    ],
+    "provisional": false,
+    "triangles": 1284,
+    "sizeMetres": [
+      0.330377,
+      0.7197922800000001,
+      3.0404839
+    ]
+  },
+  "VSCF16StoreANALQ184": {
+    "model": "VSC_F16ItemStoreANALQ184",
+    "sources": [
+      "VSC_F16StoreANALQ184Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 5050,
+    "sizeMetres": [
+      0.325,
+      0.5701415200000001,
+      3.96178276
+    ]
+  },
+  "VSCF16StoreANALQ188": {
+    "model": "VSC_F16ItemStoreANALQ188",
+    "sources": [
+      "VSC_F16StoreANALQ188Part1_00",
+      "VSC_F16StoreANALQ188Part1_01"
+    ],
+    "provisional": false,
+    "triangles": 14650,
+    "sizeMetres": [
+      0.5957506,
+      0.3204396500000001,
+      2.50507242
+    ]
+  },
+  "VSCF16StoreTank300": {
+    "model": "VSC_F16ItemStoreTank300",
+    "sources": [
+      "VSC_F16StoreVentralTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2034,
+    "sizeMetres": [
+      0.91872,
+      0.79739626,
+      4.50155384
+    ]
+  },
+  "VSCF16StoreMXU648": {
+    "model": "VSC_F16ItemStoreMXU648",
+    "sources": [
+      "VSC_F16StoreStation5MXU648Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 1756,
+    "sizeMetres": [
+      0.47244,
+      0.52258777,
+      3.2917146600000002
+    ]
+  },
+  "VSCF16StoreB617": {
+    "model": "VSC_F16ItemStoreB617",
+    "sources": [
+      "VSC_F16StoreStation5B617Part1_02",
+      "VSC_F16StoreStation5B617Part1_03"
+    ],
+    "provisional": false,
+    "triangles": 2320,
+    "sizeMetres": [
+      0.342684,
+      0.39042718,
+      3.8290958799999997
+    ]
+  },
+  "VSCF16StoreB6112": {
+    "model": "VSC_F16ItemStoreB6112",
+    "sources": [
+      "VSC_F16StoreStation5B6112Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 2238,
+    "sizeMetres": [
+      0.34481,
+      0.39052673000000004,
+      3.5601302500000003
+    ]
+  },
+  "VSCF16StoreSniperATP": {
+    "model": "VSC_F16ItemStoreSniperATP",
+    "sources": [
+      "VSC_F16StoreStation10SniperATPPart1_00",
+      "VSC_F16StoreStation10SniperATPPart1_01",
+      "VSC_F16StoreStation10SniperATPPart1_02"
+    ],
+    "provisional": false,
+    "triangles": 3799,
+    "sizeMetres": [
+      0.30500000000000005,
+      0.45097829999999994,
+      2.52253975
+    ]
+  },
+  "VSCF16StoreLANTIRNtarget": {
+    "model": "VSC_F16ItemStoreLANTIRNtarget",
+    "sources": [
+      "VSC_F16StoreStation10LANTIRNtargetPart1_00",
+      "VSC_F16StoreStation10LANTIRNtargetPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 1716,
+    "sizeMetres": [
+      0.4663379999999999,
+      0.40519780000000005,
+      2.5024416
+    ]
+  },
+  "VSCF16StoreLITENINGat": {
+    "model": "VSC_F16ItemStoreLITENINGat",
+    "sources": [
+      "VSC_F16StoreStation10LITENINGatPart1_00",
+      "VSC_F16StoreStation10LITENINGatPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 2059,
+    "sizeMetres": [
+      0.49410300000000007,
+      0.4257792599999999,
+      2.24226064
+    ]
+  },
+  "VSCF16StoreLegionPodirst": {
+    "model": "VSC_F16ItemStoreLegionPodirst",
+    "sources": [
+      "VSC_F16StoreStation10LegionPodirstPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3522,
+    "sizeMetres": [
+      0.465379,
+      0.42007571,
+      2.50302748
+    ]
+  },
+  "VSCF16StoreHARMts": {
+    "model": "VSC_F16ItemStoreHARMts",
+    "sources": [
+      "VSC_F16StoreStation10HARMtsPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 1965,
+    "sizeMetres": [
+      0.27189637,
+      0.43419224999999995,
+      1.51065834
+    ]
+  },
+  "VSCF16StoreLANTIRNnav": {
+    "model": "VSC_F16ItemStoreLANTIRNnav",
+    "sources": [
+      "VSC_F16StoreStation11LANTIRNnavPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 932,
+    "sizeMetres": [
+      0.3747999999999999,
+      0.59558092,
+      1.9874843
+    ]
+  },
+  "VSCF16StoreAIM9L": {
+    "model": "VSC_F16ItemStoreAIM9L",
+    "sources": [
+      "VSC_F16StoreStation1AIM9LPart1_00",
+      "VSC_F16StoreStation1AIM9LPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 3155,
+    "sizeMetres": [
+      0.4675760000000002,
+      0.58375486,
+      2.8886530200000005
+    ]
+  },
+  "VSCF16StoreAIM9M": {
+    "model": "VSC_F16ItemStoreAIM9M",
+    "sources": [
+      "VSC_F16StoreStation1AIM9MPart1_00",
+      "VSC_F16StoreStation1AIM9MPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 3155,
+    "sizeMetres": [
+      0.4675760000000002,
+      0.58375486,
+      2.8886530200000005
+    ]
+  },
+  "VSCF16StoreAIM9X": {
+    "model": "VSC_F16ItemStoreAIM9X",
+    "sources": [
+      "VSC_F16StoreStation1AIM9XPart1_00",
+      "VSC_F16StoreStation1AIM9XPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 7669,
+    "sizeMetres": [
+      0.3785400000000001,
+      0.49263053,
+      2.96287879
+    ]
+  },
+  "VSCF16StoreCATM9L": {
+    "model": "VSC_F16ItemStoreCATM9L",
+    "sources": [
+      "VSC_F16StoreStation1CATM9LPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3155,
+    "sizeMetres": [
+      0.4675760000000002,
+      0.58375486,
+      2.8886530200000005
+    ]
+  },
+  "VSCF16StoreANT17": {
+    "model": "VSC_F16ItemStoreANT17",
+    "sources": [
+      "VSC_F16StoreStation1ANT17Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 768,
+    "sizeMetres": [
+      0.44081600000000076,
+      0.46662097999999996,
+      2.88864902
+    ]
+  },
+  "VSCF16StoreAIM120B": {
+    "model": "VSC_F16ItemStoreAIM120B",
+    "sources": [
+      "VSC_F16StoreStation1AIM120BPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 1344,
+    "sizeMetres": [
+      0.4134000000000002,
+      0.48874784,
+      3.6472764399999997
+    ]
+  },
+  "VSCF16StoreCATM120B": {
+    "model": "VSC_F16ItemStoreCATM120B",
+    "sources": [
+      "VSC_F16StoreStation1CATM120BPart1_00",
+      "VSC_F16StoreStation1CATM120BPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 1356,
+    "sizeMetres": [
+      0.4134000000000002,
+      0.48874784,
+      3.64727345
+    ]
+  },
+  "VSCF16StoreSmokewinderR": {
+    "model": "VSC_F16ItemStoreSmokewinderR",
+    "sources": [
+      "VSC_F16StoreStation1SmokewinderRPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3443,
+    "sizeMetres": [
+      0.44081600000000076,
+      0.49034901,
+      3.08318312
+    ]
+  },
+  "VSCF16StoreSmokewinderG": {
+    "model": "VSC_F16ItemStoreSmokewinderG",
+    "sources": [
+      "VSC_F16StoreStation1SmokewinderGPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3443,
+    "sizeMetres": [
+      0.44081600000000076,
+      0.49034901,
+      3.08318312
+    ]
+  },
+  "VSCF16StoreSmokewinderB": {
+    "model": "VSC_F16ItemStoreSmokewinderB",
+    "sources": [
+      "VSC_F16StoreStation1SmokewinderBPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3443,
+    "sizeMetres": [
+      0.44081600000000076,
+      0.49034901,
+      3.08318312
+    ]
+  },
+  "VSCF16StoreSmokewinderW": {
+    "model": "VSC_F16ItemStoreSmokewinderW",
+    "sources": [
+      "VSC_F16StoreStation1SmokewinderWPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3443,
+    "sizeMetres": [
+      0.44081600000000076,
+      0.49034901,
+      3.08318312
+    ]
+  },
+  "VSCF16StoreACMIpod": {
+    "model": "VSC_F16ItemStoreACMIpod",
+    "sources": [
+      "VSC_F16StoreStationACMIpodPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2959,
+    "sizeMetres": [
+      0.3093560000000002,
+      0.38277171,
+      3.6041481400000004
+    ]
+  },
+  "VSCF16StoreAIM7F": {
+    "model": "VSC_F16ItemStoreAIM7F",
+    "sources": [
+      "VSC_F16StoreStation3AIM7FPart1_00",
+      "VSC_F16StoreStation3AIM7FPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 951,
+    "sizeMetres": [
+      0.720288,
+      0.76440918,
+      3.65407949
+    ]
+  },
+  "VSCF16StoreGBU12": {
+    "model": "VSC_F16ItemStoreGBU12",
+    "sources": [
+      "VSC_F16StoreStation32xGBU12Part1_00",
+      "VSC_F16StoreStation32xGBU12Part1_01"
+    ],
+    "provisional": false,
+    "triangles": 5695,
+    "sizeMetres": [
+      0.5604055299999997,
+      0.70275186,
+      3.28319221
+    ]
+  },
+  "VSCF16RackTER9A": {
+    "model": "VSC_F16ItemRackTER9A",
+    "sources": [
+      "VSC_F16RackStation32xGBU12_00"
+    ],
+    "provisional": false,
+    "triangles": 7162,
+    "sizeMetres": [
+      0.4990990000000002,
+      0.5351974100000001,
+      1.8450892300000001
+    ]
+  },
+  "VSCF16StoreMK82": {
+    "model": "VSC_F16ItemStoreMK82",
+    "sources": [
+      "VSC_F16StoreStation3MK82Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 4315,
+    "sizeMetres": [
+      0.40322656000000023,
+      0.44404743,
+      2.2190212
+    ]
+  },
+  "VSCF16StoreMK82AIR": {
+    "model": "VSC_F16ItemStoreMK82AIR",
+    "sources": [
+      "VSC_F16StoreStation3MK82AIRPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 4105,
+    "sizeMetres": [
+      0.38750962000000033,
+      0.4376333,
+      2.22596958
+    ]
+  },
+  "VSCF16StoreGBU54": {
+    "model": "VSC_F16ItemStoreGBU54",
+    "sources": [
+      "VSC_F16StoreStation3GBU54Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 3192,
+    "sizeMetres": [
+      0.2894399999999999,
+      0.318326,
+      2.24952
+    ]
+  },
+  "VSCF16RackBRU57": {
+    "model": "VSC_F16ItemRackBRU57",
+    "sources": [
+      "VSC_F16RackStation3GBU54_00"
+    ],
+    "provisional": false,
+    "triangles": 3900,
+    "sizeMetres": [
+      0.7250199999999998,
+      0.26381999999999994,
+      1.0625900000000001
+    ]
+  },
+  "VSCF16StoreMK83": {
+    "model": "VSC_F16ItemStoreMK83",
+    "sources": [
+      "VSC_F16StoreStation3MK83Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 4368,
+    "sizeMetres": [
+      0.547072,
+      0.6131423999999999,
+      2.9996065000000005
+    ]
+  },
+  "VSCF16Rackduorack": {
+    "model": "VSC_F16ItemRackduorack",
+    "sources": [
+      "VSC_F16RackStation3MK83_00"
+    ],
+    "provisional": false,
+    "triangles": 260,
+    "sizeMetres": [
+      0.9570799999999999,
+      0.44649215999999997,
+      1.7669255000000001
+    ]
+  },
+  "VSCF16StoreMK84": {
+    "model": "VSC_F16ItemStoreMK84",
+    "sources": [
+      "VSC_F16StoreStation3MK84Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 4404,
+    "sizeMetres": [
+      0.5603119999999997,
+      0.66048536,
+      3.27944647
+    ]
+  },
+  "VSCF16StoreCBU87": {
+    "model": "VSC_F16ItemStoreCBU87",
+    "sources": [
+      "VSC_F16StoreStation3CBU87Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 23470,
+    "sizeMetres": [
+      0.46951418,
+      0.59577056,
+      2.34796224
+    ]
+  },
+  "VSCF16StoreCBU105": {
+    "model": "VSC_F16ItemStoreCBU105",
+    "sources": [
+      "VSC_F16StoreStation3CBU105Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 11430,
+    "sizeMetres": [
+      0.3950339999999999,
+      0.53613288,
+      2.33865516
+    ]
+  },
+  "VSCF16StoreAGM65B": {
+    "model": "VSC_F16ItemStoreAGM65B",
+    "sources": [
+      "VSC_F16StoreStation33xAGM65BPart1_00",
+      "VSC_F16StoreStation33xAGM65BPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 2766,
+    "sizeMetres": [
+      0.527514,
+      0.58894457,
+      2.49351964
+    ]
+  },
+  "VSCF16Racktriracksmall": {
+    "model": "VSC_F16ItemRacktriracksmall",
+    "sources": [
+      "VSC_F16RackStation33xAGM65B_00"
+    ],
+    "provisional": false,
+    "triangles": 323,
+    "sizeMetres": [
+      0.9570799999999999,
+      0.6376494399999999,
+      1.7669255000000001
+    ]
+  },
+  "VSCF16StoreAGM65D": {
+    "model": "VSC_F16ItemStoreAGM65D",
+    "sources": [
+      "VSC_F16StoreStation3AGM65DPart1_00",
+      "VSC_F16StoreStation3AGM65DPart1_01"
+    ],
+    "provisional": false,
+    "triangles": 2766,
+    "sizeMetres": [
+      0.527514,
+      0.58894457,
+      2.4935196399999997
+    ]
+  },
+  "VSCF16StoreAGM84": {
+    "model": "VSC_F16ItemStoreAGM84",
+    "sources": [
+      "VSC_F16StoreStation3AGM84Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 972,
+    "sizeMetres": [
+      0.5623429999999998,
+      0.69511627,
+      3.7704233
+    ]
+  },
+  "VSCF16StoreAGM88": {
+    "model": "VSC_F16ItemStoreAGM88",
+    "sources": [
+      "VSC_F16StoreStation3AGM88Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 1631,
+    "sizeMetres": [
+      0.792138,
+      0.7896961100000001,
+      4.09054663
+    ]
+  },
+  "VSCF16StoreAGM119": {
+    "model": "VSC_F16ItemStoreAGM119",
+    "sources": [
+      "VSC_F16StoreStation3AGM119Part1_00",
+      "VSC_F16StoreStation3AGM119Part1_01"
+    ],
+    "provisional": false,
+    "triangles": 2854,
+    "sizeMetres": [
+      0.7276319999999998,
+      0.7586268500000001,
+      3.1791670400000003
+    ]
+  },
+  "VSCF16StoreAGM154A": {
+    "model": "VSC_F16ItemStoreAGM154A",
+    "sources": [
+      "VSC_F16StoreStation3AGM154APart1_00"
+    ],
+    "provisional": false,
+    "triangles": 3246,
+    "sizeMetres": [
+      0.6391279999999999,
+      0.7771302499999999,
+      4.08717017
+    ]
+  },
+  "VSCF16StoreAGM158": {
+    "model": "VSC_F16ItemStoreAGM158",
+    "sources": [
+      "VSC_F16StoreStation3AGM158Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 5209,
+    "sizeMetres": [
+      0.6753300000000002,
+      0.70594493,
+      4.20068186
+    ]
+  },
+  "VSCF16StoreGBU31": {
+    "model": "VSC_F16ItemStoreGBU31",
+    "sources": [
+      "VSC_F16StoreStation3GBU31Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 2935,
+    "sizeMetres": [
+      0.5350419999999998,
+      0.67295499,
+      3.8680392599999998
+    ]
+  },
+  "VSCF16StoreGBU24": {
+    "model": "VSC_F16ItemStoreGBU24",
+    "sources": [
+      "VSC_F16StoreStation3GBU24Part1_00",
+      "VSC_F16StoreStation3GBU24Part1_01"
+    ],
+    "provisional": false,
+    "triangles": 3648,
+    "sizeMetres": [
+      0.654074,
+      0.8690770800000001,
+      4.41050842
+    ]
+  },
+  "VSCF16StoreLAU68": {
+    "model": "VSC_F16ItemStoreLAU68",
+    "sources": [
+      "VSC_F16StoreStation3LAU68Part1_00",
+      "VSC_F16StoreStation3LAU68Part1_01",
+      "VSC_F16StoreStation3LAU68Part1_02",
+      "VSC_F16StoreStation3LAU68Part1_03",
+      "VSC_F16StoreStation3LAU68Part1_04",
+      "VSC_F16StoreStation3LAU68Part1_05"
+    ],
+    "provisional": false,
+    "triangles": 1728,
+    "sizeMetres": [
+      0.30973929,
+      0.43961282,
+      1.77659541
+    ]
+  },
+  "VSCF16StoreTankCFT450": {
+    "model": "VSC_F16ItemStoreTankCFT450",
+    "sources": [
+      "VSC_F16StoreCFTTanksPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 828,
+    "sizeMetres": [
+      2.2778,
+      0.73529,
+      6.26482
+    ]
+  },
+  "VSCF16StoreTank370": {
+    "model": "VSC_F16ItemStoreTank370",
+    "sources": [
+      "VSC_F16StoreLExtTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2102,
+    "sizeMetres": [
+      0.7247899999999998,
+      0.78014211,
+      4.58908201
+    ]
+  },
+  "VSCF16StoreTank600": {
+    "model": "VSC_F16ItemStoreTank600",
+    "sources": [
+      "VSC_F16StoreLExtTank6Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 2086,
+    "sizeMetres": [
+      0.9759239999999998,
+      1.0517295199999999,
+      5.73823524
+    ]
+  },
+  "VSCF16DIYTank300": {
+    "model": "VSC_F16ItemDIYTank300",
+    "sources": [
+      "VSC_F16StoreVentralTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2034,
+    "sizeMetres": [
+      0.91872,
+      0.79739626,
+      4.50155384
+    ]
+  },
+  "VSCF16DIYTank370": {
+    "model": "VSC_F16ItemDIYTank370",
+    "sources": [
+      "VSC_F16StoreLExtTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2102,
+    "sizeMetres": [
+      0.7247899999999998,
+      0.78014211,
+      4.58908201
+    ]
+  },
+  "VSCF16PassengerPod": {
+    "model": "VSC_F16ItemPassengerPod",
+    "sources": [
+      "VSC_F16StoreLExtTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2102,
+    "sizeMetres": [
+      0.7247899999999998,
+      0.78014211,
+      4.58908201
+    ]
+  },
+  "VSCF16PassengerPodChute": {
+    "model": "VSC_F16ItemPassengerPodChute",
+    "sources": [
+      "VSC_F16StoreLExtTankPart1_00"
+    ],
+    "provisional": false,
+    "triangles": 2102,
+    "sizeMetres": [
+      0.7247899999999998,
+      0.78014211,
+      4.58908201
+    ]
+  },
+  "VSCF16DIYTank600": {
+    "model": "VSC_F16ItemDIYTank600",
+    "sources": [
+      "VSC_F16StoreLExtTank6Part1_00"
+    ],
+    "provisional": false,
+    "triangles": 2086,
+    "sizeMetres": [
+      0.9759239999999998,
+      1.0517295199999999,
+      5.73823524
+    ]
+  },
+  "VSCF16Pylon1": {
+    "model": "VSC_F16ItemPylon1",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.12,
+      0.12,
+      0.6
+    ]
+  },
+  "VSCF16Pylon2": {
+    "model": "VSC_F16ItemPylon2",
+    "sources": [
+      "VSC_F16Pylon2_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.1659299999999999,
+      0.35623,
+      1.21619
+    ]
+  },
+  "VSCF16Pylon3": {
+    "model": "VSC_F16ItemPylon3",
+    "sources": [
+      "VSC_F16Pylon3_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.1659299999999999,
+      0.4132,
+      2.4074299999999997
+    ]
+  },
+  "VSCF16Pylon4": {
+    "model": "VSC_F16ItemPylon4",
+    "sources": [
+      "VSC_F16Pylon4_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.16592000000000007,
+      0.4154,
+      2.4121
+    ]
+  },
+  "VSCF16Pylon5": {
+    "model": "VSC_F16ItemPylon5",
+    "sources": [
+      "VSC_F16StoreCenterpylon_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.16592,
+      0.179404,
+      2.92048
+    ]
+  },
+  "VSCF16Pylon6": {
+    "model": "VSC_F16ItemPylon6",
+    "sources": [
+      "VSC_F16Pylon6_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.16591999999999985,
+      0.41557,
+      2.4120999999999997
+    ]
+  },
+  "VSCF16Pylon7": {
+    "model": "VSC_F16ItemPylon7",
+    "sources": [
+      "VSC_F16Pylon7_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.16640000000000033,
+      0.41318,
+      2.4074299999999997
+    ]
+  },
+  "VSCF16Pylon8": {
+    "model": "VSC_F16ItemPylon8",
+    "sources": [
+      "VSC_F16Pylon8_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.1659299999999999,
+      0.35623,
+      1.21619
+    ]
+  },
+  "VSCF16Pylon9": {
+    "model": "VSC_F16ItemPylon9",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.12,
+      0.12,
+      0.6
+    ]
+  },
+  "VSCF16Pylon10": {
+    "model": "VSC_F16ItemPylon10",
+    "sources": [
+      "VSC_F16StorePodpylonright_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.17261099999999996,
+      0.26001799999999997,
+      0.95532
+    ]
+  },
+  "VSCF16Pylon11": {
+    "model": "VSC_F16ItemPylon11",
+    "sources": [
+      "VSC_F16StorePodpylonleft_00"
+    ],
+    "provisional": false,
+    "triangles": 18,
+    "sizeMetres": [
+      0.18113600000000007,
+      0.264556,
+      0.95532
+    ]
+  },
+  "VSCF16Pylon12": {
+    "model": "VSC_F16ItemPylon12",
+    "sources": [],
+    "provisional": true,
+    "triangles": 12,
+    "sizeMetres": [
+      0.12,
+      0.12,
+      0.6
+    ]
+  }
+}

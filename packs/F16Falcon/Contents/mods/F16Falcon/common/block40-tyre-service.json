@@ -1,0 +1,26 @@
+{
+  "VSCF16NoseTyre": {
+    "proceduralServiceModel": true,
+    "outerRadiusMetres": 0.2300000000000001,
+    "widthMetres": 0.11257,
+    "triangles": 768
+  },
+  "VSCF16NoseRim": {
+    "proceduralServiceModel": true,
+    "outerRadiusMetres": 0.12650000000000006,
+    "widthMetres": 0.09005600000000001,
+    "triangles": 832
+  },
+  "VSCF16MainTyre": {
+    "proceduralServiceModel": true,
+    "outerRadiusMetres": 0.30345,
+    "widthMetres": 0.27525122000000013,
+    "triangles": 768
+  },
+  "VSCF16MainRim": {
+    "proceduralServiceModel": true,
+    "outerRadiusMetres": 0.1668975,
+    "widthMetres": 0.2202009760000001,
+    "triangles": 832
+  }
+}

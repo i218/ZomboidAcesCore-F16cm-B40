@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Keep every aircraft/provenance input byte-identical to the working distribution.
+packs/** -text -whitespace

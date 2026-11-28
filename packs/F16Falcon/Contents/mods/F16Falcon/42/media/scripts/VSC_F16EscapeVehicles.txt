@@ -1,0 +1,301 @@
+module Base {
+ vehicle VSCF16ReleasedTank300 {
+    mechanicType = 3, mass = 120, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreTank300;Base.VSCF16DIYTank300;Base.VSCF16CargoFactory300;Base.VSCF16CargoDIY300;Base.VSCF16CargoFactory300Recovered;Base.VSCF16CargoDIY300Recovered,
+      container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank300, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16ReleasedTank370 {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreTank370;Base.VSCF16DIYTank370;Base.VSCF16CargoFactory370;Base.VSCF16CargoDIY370;Base.VSCF16CargoFactory370Recovered;Base.VSCF16CargoDIY370Recovered,
+      container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16ReleasedTank370R {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreTank370;Base.VSCF16DIYTank370;Base.VSCF16CargoFactory370;Base.VSCF16CargoDIY370;Base.VSCF16CargoFactory370Recovered;Base.VSCF16CargoDIY370Recovered,
+      container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370R, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16ReleasedTank600 {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreTank600;Base.VSCF16DIYTank600;Base.VSCF16CargoFactory600;Base.VSCF16CargoDIY600;Base.VSCF16CargoFactory600Recovered;Base.VSCF16CargoDIY600Recovered,
+      container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank600, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16ReleasedTank600R {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreTank600;Base.VSCF16DIYTank600;Base.VSCF16CargoFactory600;Base.VSCF16CargoDIY600;Base.VSCF16CargoFactory600Recovered;Base.VSCF16CargoDIY600Recovered,
+      container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank600R, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16ReleasedPod {
+    mechanicType = 3, mass = 240, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16PassengerPod,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = false, hasRoof = false, area = Cargo, position inside { offset = 0 -0.4 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+ }
+ vehicle VSCF16ReleasedPodChute {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16PassengerPodChute,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = false, hasRoof = false, area = Cargo, position inside { offset = 0 -0.4 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+    part VSCParachute { category = nodisplay, model cloth { file = VSC_Parachute, scale = 1.0, } }
+ }
+ vehicle VSCF16ReleasedPodR {
+    mechanicType = 3, mass = 240, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16PassengerPod,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370R, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = false, hasRoof = false, area = Cargo, position inside { offset = 0 -0.4 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+ }
+ vehicle VSCF16ReleasedPodChuteR {
+    mechanicType = 3, mass = 250, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16PassengerPodChute,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedTank370R, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = false, hasRoof = false, area = Cargo, position inside { offset = 0 -0.4 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+    part VSCParachute { category = nodisplay, model cloth { file = VSC_Parachute, scale = 1.0, } }
+ }
+ vehicle VSCF16ReleasedCanopy {
+    mechanicType = 3, mass = 80, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16Canopy,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16MotionCanopy_Detail05Detached, scale = 1.0, }
+      model body1 { file = VSC_F16MotionCanopy_Detail06Detached, scale = 1.0, }
+      model body2 { file = VSC_F16MotionCanopyGlassDetached, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+ vehicle VSCF16EscapeSeat {
+    mechanicType = 3, mass = 170, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part VSCEjectionSafety { category = nodisplay,
+      model safe { file = VSC_F16EjectionPinSafe, offset = 0 -0.4 0.2, }
+      model pull { file = VSC_F16EjectionPinPull, offset = 0 -0.4 0.2, }
+      model clear { file = VSC_F16EjectionPinClear, offset = 0 -0.4 0.2, }
+    }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16EjectionSeat;Base.VSCF16EjectionSeatRecovered;Base.NormalCarSeat3,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16Airframe_Detail01SeatDetached, scale = 1.0, }
+      model body1 { file = VSC_F16Airframe_Detail02SeatDetached, scale = 1.0, }
+      model body2 { file = VSC_F16Airframe_Detail03SeatDetached, scale = 1.0, }
+      model body3 { file = VSC_F16Airframe_Detail04SeatDetached, scale = 1.0, }
+      model body4 { file = VSC_F16Airframe_Detail06FixedSeatDetached, scale = 1.0, }
+      model body5 { file = VSC_F16Airframe_Detail07SeatDetached, scale = 1.0, }
+      model body6 { file = VSC_F16Airframe_Detail09SeatDetached, scale = 1.0, }
+      model body7 { file = VSC_F16Airframe_Detail11SeatDetached, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = true, hasRoof = false, area = Cargo, position inside { offset = 0 0 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+    part VSCParachute { category = nodisplay, model cloth { file = VSC_Parachute, scale = 1.0, } }
+ }
+ vehicle VSCF16PersonalChute {
+    mechanicType = 3, mass = 90, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16PersonalParachute,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCF16PodSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = true, hasRoof = false, area = Cargo, position inside { offset = 0 0 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+    part VSCParachute { category = nodisplay, model cloth { file = VSC_Parachute, scale = 1.0, } }
+ }
+}
