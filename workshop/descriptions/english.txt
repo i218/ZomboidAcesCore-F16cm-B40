@@ -63,7 +63,7 @@ Transport safety is your responsibility.
 There are cargo tanks.
 [hr][/hr]
 [h2]Where to find it[/h2]
-Knox presets include [b]Brandenburg (925, 6137)[/b] and a [b]Louisville Airport hangar (15432, 2605)[/b]. Unpack the covered aircraft with a right-click. Without Knox, military zones are used. Each site fills once when clear and loaded.
+In Knox, look for a covered F-16 in the [b]Brandenburg airfield hangar (925, 6137)[/b]. Right-click it or use the V menu nearby to unpack it. Without Knox, aircraft can appear in marked military zones. Each site fills once when clear and loaded.
 
 [hr][/hr]
 [h2]Controls[/h2]

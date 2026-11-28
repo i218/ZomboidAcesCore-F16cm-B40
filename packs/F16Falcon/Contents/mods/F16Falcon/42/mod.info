@@ -1,7 +1,7 @@
 name=Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon
 id=F16Falcon
 description=General Dynamics F-16CM Block 40 with free flight, an animated cockpit, removable equipment and full Viewpoint support.
-modversion=0.0.192
+modversion=0.0.193
 versionMin=42.21
 versionMax=42.22
 require=\VehicleSystemsCore
