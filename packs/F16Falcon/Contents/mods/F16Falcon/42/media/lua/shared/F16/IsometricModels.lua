@@ -1,3 +1,5 @@
+F16=F16 or {}
+F16.IsometricModels={
 ["VSC_F16StorageDrape"]={alias="VSCIso_VSC_F16StorageDrape",material="vsc_surface",texture="Vehicles/VSC_F16StorageCanvas",invertX=true,scale=1.0},
 ["VSC_F16AfterburnerFrame0"]={alias="VSCIso_VSC_F16AfterburnerFrame0",material="vsc_exhaust",texture="Vehicles/VSC_F16AfterburnerFrame0",invertX=true,scale=1.0},
 ["VSC_F16AfterburnerFrame1"]={alias="VSCIso_VSC_F16AfterburnerFrame1",material="vsc_exhaust",texture="Vehicles/VSC_F16AfterburnerFrame1",invertX=true,scale=1.0},

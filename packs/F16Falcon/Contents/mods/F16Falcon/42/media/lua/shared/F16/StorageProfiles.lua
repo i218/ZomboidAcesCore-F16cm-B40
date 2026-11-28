@@ -1,6 +1,19 @@
-require 'VSC/AircraftStorage'
+require 'VSC/MotionParts'
 
 local S=VSC.AircraftStorage
+F16=F16 or {}
+F16.StorageProfiles={}
+
+function F16.StorageProfiles.initCover(vehicle,part)
+    if S then
+        S.initCover(vehicle,part)
+    else
+        VSC.ModelVisibility.all(part,false)
+    end
+end
+
+if not S then return F16.StorageProfiles end
+
 local hidden={all=true}
 local interior={models={debugInstruments=true,debugStructure=true}}
 local common={
@@ -26,3 +39,4 @@ S.register('Base.VSCF16Block40',{
     hangar={cover='VSCF16StorageCanvas',parts=common,prefixes=cockpit},
     transport={cover='VSCF16StorageCanvas',parts=common,prefixes=transport,canPack=canPack},
 })
+return F16.StorageProfiles

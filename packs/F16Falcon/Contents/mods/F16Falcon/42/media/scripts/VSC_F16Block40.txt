@@ -263,7 +263,7 @@ module Base
         part VSCF16StorageCanvas {
             category = nodisplay,
             model cover { file = VSC_F16StorageDrape, scale = 1.0, }
-            lua { create = VSC.AircraftStorage.initCover, init = VSC.AircraftStorage.initCover, }
+            lua { create = F16.StorageProfiles.initCover, init = F16.StorageProfiles.initCover, }
         }
         part VSCMotionCanopyGlass { category = nodisplay, model pose { file = VSC_F16MotionCanopyGlass, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
         /* END GENERATED GLASS CARRIERS */

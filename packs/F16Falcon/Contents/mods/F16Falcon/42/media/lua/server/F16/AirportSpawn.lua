@@ -9,8 +9,10 @@ VSC.WorldSpawns.register{
  mapGuard={directory='Muldraugh, KY'},
  fallback={multiple=true,onlyWithoutBaseWorld=true,zoneNames={'Army','ArmyDesert','Military','MilitaryBase','AirForce','AirBase'}},
 }
-VSC.WorldSpawns.register{
- id='F16/LouisvilleAirportHangar/v1',script='Base.VSCF16Block40',
- x=15432,y=2605,z=0,direction='N',halfWidth=6,halfLength=9,
- indoor=true,storage='hangar',mapGuard={directory='Muldraugh, KY'},
-}
+if VSC.AircraftStorage then
+ VSC.WorldSpawns.register{
+  id='F16/LouisvilleAirportHangar/v1',script='Base.VSCF16Block40',
+  x=15432,y=2605,z=0,direction='N',halfWidth=6,halfLength=9,
+  indoor=true,storage='hangar',mapGuard={directory='Muldraugh, KY'},
+ }
+end

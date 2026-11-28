@@ -1,6 +1,6 @@
 """Check the curated F-16 publication tree before building a release."""
 from pathlib import Path
-import importlib.util,json,subprocess
+import importlib.util,json,re,subprocess
 
 root=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('content',root/'tools/package_content.py')
@@ -26,6 +26,7 @@ approved={
  'workshop/descriptions/schinese.txt','tests/RepositoryAudit.py','tests/PackageContentTests.py',
  'tests/GitHubReleaseTests.py','tests/ReleasePrivacyTests.py',
 }
+approved.update(name for name in files if re.fullmatch(r'release-notes/\d+\.\d+\.\d+\.txt',name))
 for mod,base in mods.items():
  manifest=(root/base/'42/mod.info').read_text(encoding='utf-8')
  version=next(line.split('=',1)[1] for line in manifest.splitlines() if line.startswith('modversion='))
@@ -33,8 +34,9 @@ for mod,base in mods.items():
  approved.update(base+'/'+part for part in layout[mod]['runtime']+layout[mod]['source'])
  license=base+'/common/info.license'
  approved.update({license,base+'/common/THIRD-PARTY-NOTICES.md'})
- assert 'Prior written permission' in (root/license).read_text(encoding='utf-8')
- assert 'GPL' in (root/license).read_text(encoding='utf-8')
+ terms=(root/license).read_text(encoding='utf-8')
+ assert 'Please obtain prior permission' in terms and 'redistribute the mod' in terms
+ assert 'GPL' in terms
 assert set(files)<=approved,sorted(set(files)-approved)
 for name in files:
  path=content.checked(root,name)
