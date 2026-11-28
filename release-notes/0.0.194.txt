@@ -1,0 +1,5 @@
+[h1]F-16 Falcon — 0.0.194[/h1]
+
+[list]
+[*]Updated the aircraft dependency to the new Project Aces Core Mod ID, ProjectAcesCore. The F-16 keeps its existing Mod ID.
+[/list]
