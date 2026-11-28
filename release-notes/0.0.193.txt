@@ -1,14 +1,7 @@
 [h1]F-16 Falcon — 0.0.193[/h1]
-[h2]Isometric view[/h2]
-[list]
-[*]Fixed a startup error that prevented the F-16's isometric models from loading after the canvas cover update.
-[*]The F-16 can still start with older Project Aces Core builds. Hangar storage and the canvas cover become available when Core supports them.
-[/list]
 
-[h2]Storage and transport[/h2]
+[h2]Spawn and storage[/h2]
 [list]
-[*]Stored and transport-ready F-16s use a fitted canvas drape with visible seams. The same cover is used for the rail preview.
-[*]The covered F-16 appears at the existing Brandenburg hangar site (925, 6137) when it is clear. Right-click the aircraft or open the V menu nearby to unpack it before boarding.
-[*]To cover the aircraft again, close the canopy, shut down the engine, exit, and choose Prepare aircraft for transport.
-[*]The simplified aircraft loads fewer models and reduces rendering work for nearby players during storage and transport.
+[*]Removed the additional Louisville Airport spawn. The covered F-16 uses the existing Brandenburg airfield hangar at 925, 6137.
+[*]With Project Aces Core 0.0.223, you can right-click the aircraft model or open the V menu while standing nearby to unpack it.
 [/list]
