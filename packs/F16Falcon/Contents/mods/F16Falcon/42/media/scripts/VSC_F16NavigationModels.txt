@@ -1,0 +1,6 @@
+module Base {
+ model VSC_F16NavPortLens { mesh = VSC_F16NavPortLens, texture = Vehicles/VSC_NavigationLens_Red, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16NavPortGlow { mesh = VSC_F16NavPortGlow, texture = Vehicles/VSC_NavigationGlow_Red, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16NavStarboardLens { mesh = VSC_F16NavStarboardLens, texture = Vehicles/VSC_NavigationLens_Green, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16NavStarboardGlow { mesh = VSC_F16NavStarboardGlow, texture = Vehicles/VSC_NavigationGlow_Green, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+}

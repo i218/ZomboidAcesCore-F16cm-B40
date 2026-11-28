@@ -1,0 +1,118 @@
+{
+  "partitions": [
+    {
+      "source": "VSC_F16Airframe_Detail04NoSeat",
+      "fixed": "VSC_F16Airframe_Detail04NoSeatNoAlt",
+      "removedTriangles": 14,
+      "glow": false
+    },
+    {
+      "source": "VSC_F16Airframe_Detail10",
+      "fixed": "VSC_F16Airframe_Detail10NoAlt",
+      "removedTriangles": 7,
+      "glow": false
+    },
+    {
+      "source": "VSC_F16Airframe_Detail11NoSeat",
+      "fixed": "VSC_F16Airframe_Detail11NoSeatNoAlt",
+      "removedTriangles": 6,
+      "glow": false
+    },
+    {
+      "source": "VSC_F16InstrumentGlow_Detail04",
+      "fixed": "VSC_F16InstrumentGlow_Detail04NoAlt",
+      "removedTriangles": 14,
+      "glow": true
+    },
+    {
+      "source": "VSC_F16InstrumentGlow_Detail10",
+      "fixed": "VSC_F16InstrumentGlow_Detail10NoAlt",
+      "removedTriangles": 7,
+      "glow": true
+    },
+    {
+      "source": "VSC_F16InstrumentGlow_Detail11",
+      "fixed": "VSC_F16InstrumentGlow_Detail11NoAlt",
+      "removedTriangles": 6,
+      "glow": true
+    }
+  ],
+  "originalParts": {
+    "needle-w": {
+      "name": "Instruments/altitude/needle-w",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135977,
+      "triangleCount": 7
+    },
+    "needle-b": {
+      "name": "Instruments/altitude/needle-b",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135984,
+      "triangleCount": 2
+    },
+    "drum-1": {
+      "name": "Instruments/altitude/drum-1",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135971,
+      "triangleCount": 2
+    },
+    "drum-2": {
+      "name": "Instruments/altitude/drum-2",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135973,
+      "triangleCount": 2
+    },
+    "drum-3": {
+      "name": "Instruments/altitude/drum-3",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135975,
+      "triangleCount": 2
+    },
+    "negativ-flag": {
+      "name": "Instruments/altitude/negativ-flag",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135951,
+      "triangleCount": 4
+    },
+    "below-1000-flag": {
+      "name": "Instruments/altitude/below-1000-flag",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135955,
+      "triangleCount": 4
+    },
+    "below-10000-flag": {
+      "name": "Instruments/altitude/below-10000-flag",
+      "source": "Generic\\altimeter\\altimeter.ac",
+      "firstTriangle": 135959,
+      "triangleCount": 4
+    }
+  },
+  "units": "feet",
+  "reference": "Avionics.altitudeM / 0.3048",
+  "drumStepsFt": [
+    100,
+    1000,
+    10000
+  ],
+  "groups": 105,
+  "opaqueTriangles": {
+    "needle-b": 2,
+    "negativ-flag": 4,
+    "below-1000-flag": 4,
+    "below-10000-flag": 4,
+    "needle-w": 7,
+    "drum-1": 2,
+    "drum-2": 2,
+    "drum-3": 2
+  },
+  "glowTriangles": {
+    "needle-b": 2,
+    "negativ-flag": 4,
+    "below-1000-flag": 4,
+    "below-10000-flag": 4,
+    "needle-w": 7,
+    "drum-1": 2,
+    "drum-2": 2,
+    "drum-3": 2
+  }
+}

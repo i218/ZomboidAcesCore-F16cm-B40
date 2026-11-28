@@ -1,0 +1,77 @@
+module Base {
+model VSC_F16FlyingAIM9L { mesh = VSC_F16ItemStoreAIM9L, texture = VSC_F16ItemStoreAIM9L, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16AIM9L {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCMissile { category = nodisplay, lua { create = VSC.MissileBodies.init, init = VSC.MissileBodies.init, }
+  model body { file = VSC_F16FlyingAIM9L, }
+  model motor { file = VSC_IRFlare0, offset = 0 0 -1.45, scale = 0.35, }
+ }
+}
+model VSC_F16FlyingAIM9M { mesh = VSC_F16ItemStoreAIM9M, texture = VSC_F16ItemStoreAIM9M, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16AIM9M {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCMissile { category = nodisplay, lua { create = VSC.MissileBodies.init, init = VSC.MissileBodies.init, }
+  model body { file = VSC_F16FlyingAIM9M, }
+  model motor { file = VSC_IRFlare0, offset = 0 0 -1.45, scale = 0.35, }
+ }
+}
+model VSC_F16FlyingAIM9X { mesh = VSC_F16ItemStoreAIM9X, texture = VSC_F16ItemStoreAIM9X, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16AIM9X {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCMissile { category = nodisplay, lua { create = VSC.MissileBodies.init, init = VSC.MissileBodies.init, }
+  model body { file = VSC_F16FlyingAIM9X, }
+  model motor { file = VSC_IRFlare0, offset = 0 0 -1.45, scale = 0.35, }
+ }
+}
+model VSC_F16FlyingAIM120B { mesh = VSC_F16ItemStoreAIM120B, texture = VSC_F16ItemStoreAIM120B, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16AIM120B {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCMissile { category = nodisplay, lua { create = VSC.MissileBodies.init, init = VSC.MissileBodies.init, }
+  model body { file = VSC_F16FlyingAIM120B, }
+  model motor { file = VSC_IRFlare0, offset = 0 0 -1.8, scale = 0.35, }
+ }
+}
+model VSC_F16FlyingAIM7F { mesh = VSC_F16ItemStoreAIM7F, texture = VSC_F16ItemStoreAIM7F, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16AIM7F {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCMissile { category = nodisplay, lua { create = VSC.MissileBodies.init, init = VSC.MissileBodies.init, }
+  model body { file = VSC_F16FlyingAIM7F, }
+  model motor { file = VSC_IRFlare0, offset = 0 0 -1.827, scale = 0.35, }
+ }
+}
+}

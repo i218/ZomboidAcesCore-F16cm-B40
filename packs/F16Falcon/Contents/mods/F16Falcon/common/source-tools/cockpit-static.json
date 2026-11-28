@@ -1,0 +1,295 @@
+{
+  "revision": "ef4f192f06243cf4061c2be794511db0576ac2f9",
+  "models": [
+    {
+      "name": "HUDc",
+      "path": "Models/Cockpit/f16_war.xml",
+      "offsets": {}
+    },
+    {
+      "name": "F-16-FS",
+      "path": "Models/Cockpit/Main/stick.xml",
+      "offsets": {
+        "x-m": -4.434,
+        "y-m": 0.269,
+        "z-m": 0.239
+      }
+    },
+    {
+      "name": "RudderPedals",
+      "path": "Models/Cockpit/rudder_pedals.xml",
+      "offsets": {
+        "x-m": -5.05,
+        "y-m": 0.0,
+        "z-m": 0.14
+      }
+    },
+    {
+      "name": "Throttle",
+      "path": "Models/Cockpit/throttle.xml",
+      "offsets": {
+        "x-m": -4.29,
+        "y-m": -0.49,
+        "z-m": 0.12
+      }
+    },
+    {
+      "name": "LeftConsole",
+      "path": "Models/Cockpit/Main/panels_mlu_left-console.xml",
+      "offsets": {
+        "x-m": -4.54,
+        "y-m": -0.005,
+        "z-m": 0.04,
+        "roll-deg": -10.0
+      }
+    },
+    {
+      "name": "LeftAuxConsole",
+      "path": "Models/Cockpit/Main/panels_mlu_left-aux-console.xml",
+      "offsets": {
+        "x-m": -4.563,
+        "y-m": -0.005,
+        "z-m": 0.1013,
+        "pitch-deg": 45.0,
+        "roll-deg": -10.0,
+        "heading-deg": 7.287
+      }
+    },
+    {
+      "name": "MISC",
+      "path": "Models/Cockpit/Main/misc.xml",
+      "offsets": {
+        "x-m": -4.665,
+        "y-m": 0.018,
+        "z-m": 0.045,
+        "pitch-deg": 80.0
+      }
+    },
+    {
+      "name": "ASI",
+      "path": "Models/Cockpit/Instruments/asi.xml",
+      "offsets": {
+        "x-m": -4.727,
+        "y-m": -0.0423,
+        "z-m": 0.443,
+        "pitch-deg": -20.0
+      }
+    },
+    {
+      "name": "altitude",
+      "path": "Models/Cockpit/Instruments/altimeter.xml",
+      "offsets": {
+        "x-m": -4.727,
+        "y-m": 0.041,
+        "z-m": 0.443,
+        "pitch-deg": -20.0
+      }
+    },
+    {
+      "name": "aoa-gauge",
+      "path": "Models/Cockpit/Instruments/aoa-gauge.xml",
+      "offsets": {
+        "x-m": -4.696,
+        "y-m": -0.0608,
+        "z-m": 0.363,
+        "pitch-deg": -20.0
+      }
+    },
+    {
+      "name": "adi",
+      "path": "Models/Cockpit/Instruments/adi.xml",
+      "offsets": {
+        "x-m": -4.696,
+        "y-m": 0.0,
+        "z-m": 0.363,
+        "pitch-deg": -20.0
+      }
+    },
+    {
+      "name": "vsi",
+      "path": "Models/Cockpit/Instruments/vsi.xml",
+      "offsets": {
+        "x-m": -4.696,
+        "y-m": 0.0608,
+        "z-m": 0.363,
+        "pitch-deg": -20.0
+      }
+    },
+    {
+      "name": "Instrument Mode",
+      "path": "Models/Cockpit/Panels/instr.xml",
+      "offsets": {
+        "x-m": -4.643,
+        "y-m": -0.0614,
+        "z-m": 0.2931,
+        "pitch-deg": -53.5
+      }
+    },
+    {
+      "name": "HSI",
+      "path": "Models/Cockpit/Instruments/hsi.xml",
+      "offsets": {
+        "x-m": -4.643,
+        "y-m": 0.0,
+        "z-m": 0.2915,
+        "pitch-deg": -53.0
+      }
+    },
+    {
+      "name": "Fuel Quantity Sel",
+      "path": "Models/Cockpit/Panels/fuel-qty-sel.xml",
+      "offsets": {
+        "x-m": -4.628,
+        "y-m": 0.0537,
+        "z-m": 0.2815,
+        "pitch-deg": -53.0
+      }
+    },
+    {
+      "name": "RightAuxConsole",
+      "path": "Models/Cockpit/Main/panels_mlu_right-aux-console.xml",
+      "offsets": {
+        "x-m": -4.563,
+        "y-m": -0.0,
+        "z-m": 0.101,
+        "pitch-deg": 45.0,
+        "roll-deg": 10.0,
+        "heading-deg": -7.3
+      }
+    },
+    {
+      "name": "RightConsole",
+      "path": "Models/Cockpit/Main/panels_mlu_right-console.xml",
+      "offsets": {
+        "x-m": -4.54,
+        "y-m": -0.0,
+        "z-m": 0.04,
+        "roll-deg": 10.0
+      }
+    },
+    {
+      "name": "FUELFLOW",
+      "path": "Models/Cockpit/Instruments/fuelflow.xml",
+      "offsets": {
+        "x-m": -4.79,
+        "y-m": 0.2,
+        "z-m": 0.565,
+        "pitch-deg": -15.0
+      }
+    },
+    {
+      "name": "AI",
+      "path": "Models/Cockpit/Instruments/stdby-adi.xml",
+      "offsets": {
+        "x-m": -4.795,
+        "y-m": 0.145,
+        "z-m": 0.575,
+        "pitch-deg": -15.0
+      }
+    },
+    {
+      "name": "ENGINE",
+      "path": "Models/Cockpit/Main/engine.xml",
+      "offsets": {
+        "x-m": -4.555,
+        "y-m": -0.0175,
+        "z-m": 0.082,
+        "pitch-deg": 65.0
+      }
+    },
+    {
+      "name": "COMPASS",
+      "path": "Models/Cockpit/Instruments/mag-compass.xml",
+      "offsets": {
+        "x-m": -4.68,
+        "y-m": 0.281,
+        "z-m": 0.332
+      }
+    },
+    {
+      "name": "EYEBROW_RIGHT",
+      "path": "Models/Cockpit/Main/eyebrow_right.xml",
+      "offsets": {}
+    },
+    {
+      "name": "EYEBROW_LEFT",
+      "path": "Models/Cockpit/Main/eyebrow_left.xml",
+      "offsets": {}
+    },
+    {
+      "name": "THREAT",
+      "path": "Models/Cockpit/Avionics/EWS/US_threat_warning_prime.xml",
+      "offsets": {
+        "x-m": -4.786,
+        "y-m": -0.213,
+        "z-m": 0.578,
+        "pitch-deg": -15.0
+      }
+    },
+    {
+      "name": "DED",
+      "path": "Models/Cockpit/Avionics/DED/ded.xml",
+      "offsets": {
+        "x-m": 0.02,
+        "y-m": 0.0,
+        "z-m": 0.0
+      }
+    },
+    {
+      "name": "PFD",
+      "path": "Models/Cockpit/Avionics/PFD/pfd.xml",
+      "offsets": {
+        "x-m": 0.0506,
+        "y-m": 0.179,
+        "z-m": -0.389,
+        "pitch-deg": 0.0
+      }
+    },
+    {
+      "name": "MFD1",
+      "path": "Models/Cockpit/Avionics/MFD/mfd_left.xml",
+      "offsets": {
+        "x-m": -4.755,
+        "y-m": -0.156,
+        "z-m": 0.48,
+        "pitch-deg": -13.8
+      }
+    },
+    {
+      "name": "MFD2",
+      "path": "Models/Cockpit/Avionics/MFD/mfd_right.xml",
+      "offsets": {
+        "x-m": -4.755,
+        "y-m": 0.158,
+        "z-m": 0.48,
+        "pitch-deg": -13.8
+      }
+    },
+    {
+      "name": "ICP",
+      "path": "Models/Cockpit/Panels/icp.xml",
+      "offsets": {
+        "x-m": -4.555,
+        "y-m": 0.0,
+        "z-m": 0.65
+      }
+    }
+  ],
+  "excludeObjects": [
+    "hud-optic",
+    "HUDImage2",
+    "HUDImage2.back",
+    "BackGlass",
+    "HUDFrame.002"
+  ],
+  "excludeModels": [
+    "HMCS",
+    "canvas",
+    "display",
+    "screen",
+    "Pilot",
+    "B10",
+    "EHSI"
+  ],
+  "note": "Static geometry only. Omit dynamic HUD image/optical sheets; retain the physical HUD frame. MFD/DED displays remain off."
+}

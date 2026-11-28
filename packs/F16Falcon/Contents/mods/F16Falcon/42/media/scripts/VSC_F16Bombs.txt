@@ -1,0 +1,116 @@
+module Base {
+model VSC_F16FlyingBombMK82 { mesh = VSC_F16ItemStoreMK82, texture = VSC_F16ItemStoreMK82, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombMK82 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombMK82, }
+ }
+}
+model VSC_F16FlyingBombMK82AIRChute { mesh = VSC_F16StoreStation3MK82AIRPart1_00, texture = Vehicles/VSC_F16StoreMap640068b85884, shader = vsc_detached, static = true, scale = 1, }
+model VSC_F16FlyingBombMK82AIR { mesh = VSC_F16ItemStoreMK82AIR, texture = VSC_F16ItemStoreMK82AIR, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombMK82AIR {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombMK82AIR, }
+  model retarder { file = VSC_F16FlyingBombMK82AIRChute, offset = -3.129 0.380737 0.881971, }
+ }
+}
+model VSC_F16FlyingBombMK83 { mesh = VSC_F16ItemStoreMK83, texture = VSC_F16ItemStoreMK83, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombMK83 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombMK83, }
+ }
+}
+model VSC_F16FlyingBombMK84 { mesh = VSC_F16ItemStoreMK84, texture = VSC_F16ItemStoreMK84, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombMK84 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombMK84, }
+ }
+}
+model VSC_F16FlyingBombCBU105 { mesh = VSC_F16ItemStoreCBU105, texture = VSC_F16ItemStoreCBU105, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombCBU105 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombCBU105, }
+ }
+}
+model VSC_F16FlyingBombCBU87 { mesh = VSC_F16ItemStoreCBU87, texture = VSC_F16ItemStoreCBU87, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombCBU87 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombCBU87, }
+ }
+}
+model VSC_F16FlyingBombGBU31 { mesh = VSC_F16ItemStoreGBU31, texture = VSC_F16ItemStoreGBU31, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombGBU31 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombGBU31, }
+ }
+}
+model VSC_F16FlyingBombGBU54 { mesh = VSC_F16ItemStoreGBU54, texture = VSC_F16ItemStoreGBU54, shader = vsc_detached, static = true, scale = 1, }
+vehicle VSCF16BombGBU54 {
+ mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+ model { file = VSC_DetachedRoot, scale = 1, }
+ skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+ textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible, textureLights = Vehicles/VSC_DetachedInvisible,
+ textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+ extents = 0.5 0.5 3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+ physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+ part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+ part VSCBomb { category = nodisplay, lua { create = VSC.BombBodies.init, init = VSC.BombBodies.init, }
+  model body { file = VSC_F16FlyingBombGBU54, }
+ }
+}
+}

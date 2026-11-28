@@ -1,0 +1,43 @@
+module Base {
+ craftRecipe VSCF16RepairRadarComponents {
+  timedAction = Making, time = 240, Tags = InHandCraft, category = Mechanical,
+  SkillRequired = Electricity:6, xpAward = Electricity:8, AllowBatchCraft = false, OnCreate = F16.RadarRepairs.components,
+  inputs {
+   item 1 [Base.VSCF16Radar] mode:keep flags[IsDamaged;AllowDestroyedItem],
+   item 5 [Base.ElectronicsScrap],
+   item 1 tags[base:screwdriver] mode:keep,
+  }
+  outputs { }
+ }
+ craftRecipe VSCF16RepairRadarSensor {
+  timedAction = Making, time = 240, Tags = InHandCraft, category = Mechanical,
+  SkillRequired = Electricity:6, xpAward = Electricity:10, AllowBatchCraft = false, OnCreate = F16.RadarRepairs.sensor,
+  inputs {
+   item 1 [Base.VSCF16Radar] mode:keep flags[IsDamaged;AllowDestroyedItem],
+   item 1 [Base.MotionSensor],
+   item 1 tags[base:screwdriver] mode:keep,
+  }
+  outputs { }
+ }
+ craftRecipe VSCF16RepairRadomeTape {
+  timedAction = Making, time = 240, Tags = InHandCraft, category = Mechanical,
+  SkillRequired = Mechanics:3, xpAward = Mechanics:3, AllowBatchCraft = false, OnCreate = F16.RadomeRepairs.tape,
+  inputs {
+   item 1 [Base.VSCF16Radome] mode:keep flags[IsDamaged;AllowDestroyedItem],
+   item 2 [Base.DuctTape],
+   item 1 tags[base:screwdriver] mode:keep,
+  }
+  outputs { }
+ }
+ craftRecipe VSCF16RepairRadomeScotch {
+  timedAction = Making, time = 240, Tags = InHandCraft, category = Mechanical,
+  SkillRequired = Mechanics:3, xpAward = Mechanics:3, AllowBatchCraft = false, OnCreate = F16.RadomeRepairs.tape,
+  inputs {
+   item 1 [Base.VSCF16Radome] mode:keep flags[IsDamaged;AllowDestroyedItem],
+   item 2 [Base.Scotchtape],
+   item 1 tags[base:screwdriver] mode:keep,
+  }
+  outputs { }
+ }
+ craftRecipe VSCF16RepairRadomeKit { }
+}

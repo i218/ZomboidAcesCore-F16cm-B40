@@ -1,0 +1,22 @@
+{
+  "sampleRate": 44100,
+  "sha256": {
+    "VSC_F16IdleExt.wav": "a5f319d5ae13cdfe94b1ecb4db65abec5cf585971cb91e4db9e7946f6288bb98",
+    "VSC_F16MilitaryExt.wav": "e9636ca35d2019b9138e8099fa4feb9dedf852e02b1ae7d9985b784e01ad068e",
+    "VSC_F16AfterburnerExt.wav": "a5b9cd8cf3ae2b7ef5ee3b5e66cecf40b33f2554097b6029db52ed1c7eddc318",
+    "VSC_F16IdleInt.wav": "a5c7c4d5859d3a027d9870ead0387613fa91fcb42204931ff6e4534f643cc1ed",
+    "VSC_F16MilitaryInt.wav": "a38df5c60e99daa063a5f0e4678bb1ce761cdbe6bd00a957eead09b57a759e15",
+    "VSC_F16AfterburnerInt.wav": "fd6f2b51f387ddf71cc3e2e6e9008f9f786653005b80b7e1597cae61a128cd28",
+    "VSC_F16Whine.wav": "55de4ac372b35cf227e2b0dec20748c5fc5d8943f09e0de355401905a4ca9254",
+    "VSC_F16Buffet.wav": "2ebcd83967a8c0b48f390158bb9d643a3f55c225113a7cc45088de30680ef296",
+    "VSC_F16GearTransit.wav": "fbbc8e53e6a2761bc2e51972c544880441469b16ec46281446cf5e1d77ff7273",
+    "VSC_F16Canopy.wav": "fa2e18a48a630837b026234f8f5e469ab1aa25af6d9fc557533fce42d47e8fef",
+    "VSC_F16CanopyLock.wav": "5d929d37180210c3de6942461cb974ce193c8b580406360b2619c0ca6d78a6cb",
+    "VSC_F16GearOpen.wav": "b3e8cc2697515143407f2e94956f1ee89a7452ceb0838007910592ca99b4865b",
+    "VSC_F16GearLock.wav": "4b0a4130f974cab3e3adf927a5a75782ddd09ae0d60e86eac4d8194f3b5b41ce",
+    "VSC_F16Touchdown.wav": "e630c58a59bb48dc752869fa1a0a94d1c9b29d5dd35ab1b18c7aa1a5eb3e351a",
+    "VSC_F16Start.wav": "d0b815f06cf2f6e4ab0e5ee8df4a57cf81b47a87eebb15f26d19964dca778b9e",
+    "VSC_F16Shutdown.wav": "ed827b75c6ce632310913bcfa9fba570345f84f2a10c2054a94fc4f5e2d925a6",
+    "VSC_F16Airflow.wav": "c9a306ed57e1b20726973cab1b93e0f4fe812566deff3fd8fbb1e7bee990e2eb"
+  }
+}

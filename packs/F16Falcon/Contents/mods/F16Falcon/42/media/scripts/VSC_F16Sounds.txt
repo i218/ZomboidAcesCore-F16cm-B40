@@ -1,0 +1,14 @@
+module Base {
+ sound VSCF16StallWarning {
+  category = Vehicle, master = Primary, loop = false, is3D = false, maxInstancesPerEmitter = 1,
+  clip { file = media/sound/VSC_F16StallWarning.wav, volume = 0.35, }
+ }
+ sound VSCF16EngineSilent {
+  category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1,
+  clip { file = media/sound/VSC_F16NativeEngineSilence.wav, volume = 0, }
+ }
+ sound VSCF16EngineTransitionSilent {
+  category = Vehicle, master = VehicleEngine, loop = false, is3D = true, maxInstancesPerEmitter = 1,
+  clip { file = media/sound/VSC_F16NativeEngineSilence.wav, volume = 0, }
+ }
+}

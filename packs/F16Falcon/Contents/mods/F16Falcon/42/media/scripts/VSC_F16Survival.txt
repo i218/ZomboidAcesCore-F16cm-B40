@@ -1,0 +1,30 @@
+module Base
+{
+    /* Separate container class preserves existing saved normal seat items. */
+    item VSCF16EjectionSeatRecovered
+    {
+        DisplayCategory = VehicleMaintenance,
+        ItemType = base:container,
+        Weight = 15,
+        Capacity = 15,
+        WeightReduction = 0,
+        Icon = VSCF16EjectionSeat,
+        VehicleType = 3,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 0,
+        MechanicsItem = true,
+        WorldStaticModel = VSC_F16ItemEjectionSeat,
+    }
+    item VSCF16SurvivalManual
+    {
+        DisplayCategory = Literature,
+        ItemType = base:literature,
+        Weight = 0.1,
+        Icon = Brochure,
+        ReadType = photo,
+        StaticModel = Brochure,
+        WorldStaticModel = Brochure,
+        Tags = base:fastread;base:picture,
+        OnCreate = F16.SurvivalManual.init,
+    }
+}

@@ -1,0 +1,42 @@
+module Base {
+ fixing VSCF16AmmoBoxWelding {
+  Require = Base.VSCF16AmmoBox,
+  GlobalItem = Base.BlowTorch=2,
+  ConditionModifier = 1.2,
+  Fixer = Base.SheetMetal; MetalWelding=3;Mechanics=2,
+  Fixer = Base.SmallSheetMetal=2; MetalWelding=3;Mechanics=2,
+ }
+ fixing VSCF16InternalTankWelding {
+  Require = Base.VSCF16InternalTank,
+  GlobalItem = Base.BlowTorch=2,
+  ConditionModifier = 1.2,
+  Fixer = Base.SheetMetal; MetalWelding=3;Mechanics=2,
+  Fixer = Base.SmallSheetMetal=2; MetalWelding=3;Mechanics=2,
+ }
+ fixing VSCF16EngineCasingWelding {
+  Require = Base.VSCF16EngineCasing,
+  GlobalItem = Base.BlowTorch=2,
+  ConditionModifier = 1.2,
+  Fixer = Base.SheetMetal; MetalWelding=1;Mechanics=2,
+  Fixer = Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+ }
+ fixing VSCF16EngineCasingMetal {
+  Require = Base.VSCF16EngineCasing,
+  GlobalItem = Base.Screws=8,
+  ConditionModifier = 0.5,
+  Fixer = Base.SheetMetal; Mechanics=2,
+ }
+ fixing VSCF16TankCasingWelding {
+  Require = Base.VSCF16TankCasing,
+  GlobalItem = Base.BlowTorch=2,
+  ConditionModifier = 1.2,
+  Fixer = Base.SheetMetal; MetalWelding=3;Mechanics=2,
+  Fixer = Base.SmallSheetMetal=2; MetalWelding=3;Mechanics=2,
+ }
+ fixing VSCF16RadomeTape {
+  Require = Base.VSCF16Radome,
+  ConditionModifier = 0.3,
+  Fixer = Base.DuctTape=2; Mechanics=3,
+  Fixer = Base.Scotchtape=2; Mechanics=3,
+ }
+}

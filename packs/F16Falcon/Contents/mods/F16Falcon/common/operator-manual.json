@@ -1,0 +1,444 @@
+{
+  "title": {
+    "en": "F-16CM BLOCK 40 // OPERATOR CARD",
+    "ru": "F-16CM BLOCK 40 // КАРТОЧКА ПИЛОТА"
+  },
+  "pages": [
+    {
+      "title": {
+        "en": "FLIGHT / CONTROLS / SYSTEMS",
+        "ru": "ПОЛЁТ / УПРАВЛЕНИЕ / СИСТЕМЫ"
+      },
+      "columns": [
+        [
+          {
+            "en": "BEFORE TAKEOFF",
+            "ru": "ПЕРЕД ВЗЛЁТОМ",
+            "heading": true
+          },
+          {
+            "en": "Carry the aircraft keycard. Open the canopy beside the ladder and enter the pilot seat.",
+            "ru": "Возьмите карту самолёта. Откройте фонарь рядом с лестницей и займите кресло пилота."
+          },
+          {
+            "en": "Insert the card in the dashboard reader, then start the engine. Removing the card stops the engine.",
+            "ru": "Вставьте карту в считыватель приборки и запустите двигатель. Извлечение карты останавливает двигатель."
+          },
+          {
+            "en": "Check fuel, landing gear and component condition. Release the parking brake before accelerating.",
+            "ru": "Проверьте топливо, шасси и состояние деталей. Перед разгоном отпустите стояночный тормоз."
+          },
+          {
+            "en": "Takeoff guide: about %1 at the current mass. Setting: %2.",
+            "ru": "Ориентир взлёта: около %1 при текущей массе. Настройка: %2.",
+            "metric": "takeoff"
+          },
+          {
+            "en": "Effective speed limit: %1. Setting: %2.",
+            "ru": "Действующий предел скорости: %1. Настройка: %2.",
+            "metric": "maximum"
+          },
+          {
+            "en": "Keep the runway clear. Build airspeed before raising the nose; the required speed depends on load and settings.",
+            "ru": "Освободите полосу. Наберите скорость перед подъёмом носа: нужная скорость зависит от нагрузки и настроек."
+          },
+          {
+            "en": "DASHBOARD & EMERGENCY",
+            "ru": "ПРИБОРКА И АВАРИЙНЫЕ ДЕЙСТВИЯ",
+            "heading": true
+          },
+          {
+            "en": "Green fuel: internal tank. Orange fuel: installed external tanks. Orange thrust: afterburner.",
+            "ru": "Зелёное топливо: внутренний бак. Оранжевое: установленные подвесные баки. Оранжевая тяга: форсаж."
+          },
+          {
+            "en": "V menu: canopy, gear, align on ground / autopilot in flight and ejection. MENU: electronics, HUD, identification and jettison.",
+            "ru": "Меню V: фонарь, шасси, выравнивание на земле / автопилот в полёте и катапультирование. МЕНЮ: электроника, HUD, опознавание и сброс."
+          },
+          {
+            "en": "Ejection is immediate. After landing, leave the seat; its recovered container retains the emergency kit.",
+            "ru": "Катапультирование выполняется сразу. После приземления покиньте кресло: аварийное имущество остаётся в подобранном кресле-контейнере."
+          }
+        ],
+        [
+          {
+            "en": "KEYBOARD / CURRENT BINDINGS",
+            "ru": "КЛАВИАТУРА / ТЕКУЩИЕ КЛАВИШИ",
+            "heading": true
+          },
+          {
+            "en": "Pitch: nose up / nose down",
+            "ru": "Тангаж: поднять / опустить нос",
+            "keys": [
+              "pitchUp",
+              "pitchDown"
+            ]
+          },
+          {
+            "en": "Roll left / right",
+            "ru": "Крен влево / вправо",
+            "keys": [
+              "rollLeft",
+              "rollRight"
+            ]
+          },
+          {
+            "en": "Rudder left / right",
+            "ru": "Руль направления влево / вправо",
+            "keys": [
+              "yawLeft",
+              "yawRight"
+            ]
+          },
+          {
+            "en": "Increase / decrease thrust",
+            "ru": "Увеличить / уменьшить тягу",
+            "keys": [
+              "throttleUp",
+              "throttleDown"
+            ]
+          },
+          {
+            "en": "Wheel brake / airbrake",
+            "ru": "Колёсный / воздушный тормоз",
+            "keys": [
+              "groundBrake"
+            ]
+          },
+          {
+            "en": "Fire the cannon",
+            "ru": "Стрельба из пушки",
+            "keys": [
+              "fire"
+            ]
+          },
+          {
+            "en": "Cycle installed special-weapon types; cannon stays separate",
+            "ru": "Сменить тип установленного подвесного оружия; пушка отдельно",
+            "keys": [
+              "weapon"
+            ]
+          },
+          {
+            "en": "Release selected weapon",
+            "ru": "Применить выбранное оружие",
+            "keys": [
+              "missile"
+            ]
+          },
+          {
+            "en": "Cycle lock target",
+            "ru": "Сменить цель захвата",
+            "keys": [
+              "nextTarget"
+            ]
+          },
+          {
+            "en": "Release flares",
+            "ru": "Отстрелить ИК-ловушки",
+            "keys": [
+              "flares"
+            ]
+          },
+          {
+            "en": "Bindings and axis inversion: Options > Mods > Project Aces Core.",
+            "ru": "Назначение клавиш и инверсия осей: Настройки > Моды > Project Aces Core."
+          }
+        ],
+        [
+          {
+            "en": "GAMEPAD / ACE COMBAT LAYOUT",
+            "ru": "ГЕЙМПАД / СХЕМА ACE COMBAT",
+            "heading": true
+          },
+          {
+            "en": "Left stick: pitch and roll. LB / RB: rudder.",
+            "ru": "Левый стик: тангаж и крен. LB / RB: руль направления."
+          },
+          {
+            "en": "RT: increase thrust. LT: reduce thrust and brake. Both triggers: zero thrust.",
+            "ru": "RT: увеличить тягу. LT: уменьшить тягу и тормозить. Оба триггера: нулевая тяга."
+          },
+          {
+            "en": "LB + RB: autopilot in flight / alignment on the ground.",
+            "ru": "LB + RB: автопилот в полёте / выравнивание на земле."
+          },
+          {
+            "en": "Press both sticks together: flares.",
+            "ru": "Одновременное нажатие обоих стиков: ИК-ловушки."
+          },
+          {
+            "en": "Cannon",
+            "ru": "Пушка",
+            "pad": "fire"
+          },
+          {
+            "en": "Release selected weapon",
+            "ru": "Применить выбранное оружие",
+            "pad": "missile"
+          },
+          {
+            "en": "Cycle weapon type",
+            "ru": "Сменить тип оружия",
+            "pad": "weapon"
+          },
+          {
+            "en": "Cycle lock target",
+            "ru": "Сменить цель захвата",
+            "pad": "nextTarget"
+          },
+          {
+            "en": "Dashboard / aircraft menu",
+            "ru": "Приборка / меню самолёта",
+            "pad": "menu"
+          },
+          {
+            "en": "HUD",
+            "ru": "HUD",
+            "heading": true
+          },
+          {
+            "en": "W: aircraft nose direction. Circle with three bars: velocity direction. In isometric view only the nose/obstacle marker is shown.",
+            "ru": "W: направление носа. Круг с тремя лучами: направление скорости. В изометрии отображается только указатель носа и препятствия."
+          },
+          {
+            "en": "On approach, lower the gear and use the brake to request landing flaperons. Adding thrust or retracting gear cancels landing mode.",
+            "ru": "На заходе выпустите шасси и используйте тормоз для посадочного режима флаперонов. Набор тяги или уборка шасси отменяет этот режим."
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "en": "EXTERNAL STORES / CATALOGUE",
+        "ru": "ПОДВЕСЫ / КАТАЛОГ"
+      },
+      "columns": [
+        [
+          {
+            "en": "FUNCTIONAL WEAPONS",
+            "ru": "ДЕЙСТВУЮЩЕЕ ВООРУЖЕНИЕ",
+            "heading": true
+          },
+          {
+            "en": "AIM-9L / AIM-9M / AIM-9X: IR missiles. Select a target and wait for lock before launch.",
+            "ru": "AIM-9L / AIM-9M / AIM-9X: ИК-ракеты. Выберите цель и дождитесь захвата перед пуском.",
+            "items": [
+              "Base.VSCF16StoreAIM9L",
+              "Base.VSCF16StoreAIM9M",
+              "Base.VSCF16StoreAIM9X"
+            ]
+          },
+          {
+            "en": "Mk 82 / Mk 82 AIR / Mk 83 / Mk 84: free-fall bombs. AIR has a retarding device.",
+            "ru": "Mk 82 / Mk 82 AIR / Mk 83 / Mk 84: свободнопадающие бомбы. AIR имеет тормозное устройство.",
+            "items": [
+              "Base.VSCF16StoreMK82",
+              "Base.VSCF16StoreMK82AIR",
+              "Base.VSCF16StoreMK83",
+              "Base.VSCF16StoreMK84"
+            ]
+          },
+          {
+            "en": "CBU-105 SFW: airburst, vehicle search and top attacks. Circle: search area, not a guaranteed hit. No lock required.",
+            "ru": "CBU-105 SFW: раскрытие, поиск техники и удары сверху. Круг — область поиска, не гарантия попадания. Захват не нужен.",
+            "items": [
+              "Base.VSCF16StoreCBU105"
+            ]
+          },
+          {
+            "en": "INSTALLED MODELS / NO RELEASE SYSTEM",
+            "ru": "МОДЕЛИ / ПРИМЕНЕНИЕ НЕ ПОДКЛЮЧЕНО",
+            "heading": true
+          },
+          {
+            "en": "AIM-7F Sparrow; AIM-120B AMRAAM.",
+            "ru": "AIM-7F Sparrow; AIM-120B AMRAAM.",
+            "items": [
+              "Base.VSCF16StoreAIM7F",
+              "Base.VSCF16StoreAIM120B"
+            ]
+          },
+          {
+            "en": "AGM-65B / AGM-65D Maverick; AGM-84; AGM-88 HARM; AGM-119; AGM-154A; AGM-158.",
+            "ru": "AGM-65B / AGM-65D Maverick; AGM-84; AGM-88 HARM; AGM-119; AGM-154A; AGM-158.",
+            "items": [
+              "Base.VSCF16StoreAGM65B",
+              "Base.VSCF16StoreAGM65D",
+              "Base.VSCF16StoreAGM84",
+              "Base.VSCF16StoreAGM88",
+              "Base.VSCF16StoreAGM119",
+              "Base.VSCF16StoreAGM154A",
+              "Base.VSCF16StoreAGM158"
+            ]
+          },
+          {
+            "en": "GBU-12 / GBU-24 / GBU-31 / GBU-54 guided bombs.",
+            "ru": "Управляемые бомбы GBU-12 / GBU-24 / GBU-31 / GBU-54.",
+            "items": [
+              "Base.VSCF16StoreGBU12",
+              "Base.VSCF16StoreGBU24",
+              "Base.VSCF16StoreGBU31",
+              "Base.VSCF16StoreGBU54"
+            ]
+          },
+          {
+            "en": "CBU-87 cluster bombs; B61-7 / B61-12; LAU-68 rocket launcher.",
+            "ru": "Кассетные CBU-87; B61-7 / B61-12; блок НАР LAU-68.",
+            "items": [
+              "Base.VSCF16StoreCBU87",
+              "Base.VSCF16StoreB617",
+              "Base.VSCF16StoreB6112",
+              "Base.VSCF16StoreLAU68"
+            ]
+          }
+        ],
+        [
+          {
+            "en": "ELECTRONIC POD MODELS",
+            "ru": "МОДЕЛИ ЭЛЕКТРОННЫХ КОНТЕЙНЕРОВ",
+            "heading": true
+          },
+          {
+            "en": "AN/ALQ-131 / AN/ALQ-184: ECM pods. AN/ALQ-188: training threat-simulation pod.",
+            "ru": "AN/ALQ-131 / AN/ALQ-184: контейнеры РЭБ. AN/ALQ-188: учебный имитатор угроз.",
+            "items": [
+              "Base.VSCF16StoreANALQ131",
+              "Base.VSCF16StoreANALQ184",
+              "Base.VSCF16StoreANALQ188"
+            ]
+          },
+          {
+            "en": "AN/AAQ-13 LANTIRN navigation; AN/AAQ-14 LANTIRN targeting.",
+            "ru": "Навигационный AN/AAQ-13 LANTIRN; прицельный AN/AAQ-14 LANTIRN.",
+            "items": [
+              "Base.VSCF16StoreLANTIRNnav",
+              "Base.VSCF16StoreLANTIRNtarget"
+            ]
+          },
+          {
+            "en": "AN/AAQ-28 LITENING; AN/AAQ-33 Sniper ATP; Legion Pod IRST; AN/ASQ-213 HARM TS.",
+            "ru": "AN/AAQ-28 LITENING; AN/AAQ-33 Sniper ATP; Legion Pod IRST; AN/ASQ-213 HARM TS.",
+            "items": [
+              "Base.VSCF16StoreLITENINGat",
+              "Base.VSCF16StoreSniperATP",
+              "Base.VSCF16StoreLegionPodirst",
+              "Base.VSCF16StoreHARMts"
+            ]
+          },
+          {
+            "en": "These pods can be fitted and removed; their sensor/jamming functions are not active. Cockpit INS is a separate system.",
+            "ru": "Контейнеры устанавливаются и снимаются; их сенсоры и постановка помех пока не действуют. INS кабины работает отдельно."
+          },
+          {
+            "en": "TRAINING & DISPLAY STORES",
+            "ru": "УЧЕБНЫЕ И ДЕМОНСТРАЦИОННЫЕ ПОДВЕСЫ",
+            "heading": true
+          },
+          {
+            "en": "CATM-9L; CATM-120B; AN-T-17; AN/ASQ-T50 ACMI.",
+            "ru": "CATM-9L; CATM-120B; AN-T-17; AN/ASQ-T50 ACMI.",
+            "items": [
+              "Base.VSCF16StoreCATM9L",
+              "Base.VSCF16StoreCATM120B",
+              "Base.VSCF16StoreANT17",
+              "Base.VSCF16StoreACMIpod"
+            ]
+          },
+          {
+            "en": "Smokewinder: red / green / blue / white models.",
+            "ru": "Smokewinder: красная / зелёная / синяя / белая модели.",
+            "items": [
+              "Base.VSCF16StoreSmokewinderR",
+              "Base.VSCF16StoreSmokewinderG",
+              "Base.VSCF16StoreSmokewinderB",
+              "Base.VSCF16StoreSmokewinderW"
+            ]
+          }
+        ],
+        [
+          {
+            "en": "FUEL & TRANSPORT",
+            "ru": "ТОПЛИВО И ПЕРЕВОЗКА",
+            "heading": true
+          },
+          {
+            "en": "Factory fuel tanks: 300 / 370 / 600 US gal. CFT pair: 450 US gal.",
+            "ru": "Заводские топливные баки: 300 / 370 / 600 US gal. Пара CFT: 450 US gal.",
+            "items": [
+              "Base.VSCF16StoreTank300",
+              "Base.VSCF16StoreTank370",
+              "Base.VSCF16StoreTank600",
+              "Base.VSCF16StoreTankCFT450"
+            ]
+          },
+          {
+            "en": "Hand-built fuel tanks: 300 / 370 / 600 shells; lower useful capacity than factory tanks.",
+            "ru": "Самодельные топливные баки в корпусах 300 / 370 / 600; полезная ёмкость ниже заводской.",
+            "items": [
+              "Base.VSCF16DIYTank300",
+              "Base.VSCF16DIYTank370",
+              "Base.VSCF16DIYTank600"
+            ]
+          },
+          {
+            "en": "MXU-648 cargo pod: 67 inventory units.",
+            "ru": "Грузовой контейнер MXU-648: 67 единиц вместимости.",
+            "items": [
+              "Base.VSCF16StoreMXU648"
+            ]
+          },
+          {
+            "en": "Converted factory cargo tanks, 300 / 370 / 600: 426 / 525 / 851 units.",
+            "ru": "Переделанные заводские грузовые баки 300 / 370 / 600: 426 / 525 / 851 ед.",
+            "items": [
+              "Base.VSCF16CargoFactory300",
+              "Base.VSCF16CargoFactory370",
+              "Base.VSCF16CargoFactory600"
+            ]
+          },
+          {
+            "en": "Hand-built cargo tanks, 300 / 370 / 600: 255 / 315 / 510 units.",
+            "ru": "Самодельные грузовые баки 300 / 370 / 600: 255 / 315 / 510 ед.",
+            "items": [
+              "Base.VSCF16CargoDIY300",
+              "Base.VSCF16CargoDIY370",
+              "Base.VSCF16CargoDIY600"
+            ]
+          },
+          {
+            "en": "Passenger capsule; passenger capsule with parachute. No fuel carried.",
+            "ru": "Пассажирская капсула; пассажирская капсула с парашютом. Топливо не перевозят.",
+            "items": [
+              "Base.VSCF16PassengerPod",
+              "Base.VSCF16PassengerPodChute"
+            ]
+          },
+          {
+            "en": "MOUNTS & SERVICE",
+            "ru": "КРЕПЛЕНИЯ И ОБСЛУЖИВАНИЕ",
+            "heading": true
+          },
+          {
+            "en": "12 station mounts, TER-9A, BRU-57, dual rack and small triple rack.",
+            "ru": "Крепления 12 станций, TER-9A, BRU-57, двойной и малый тройной держатели.",
+            "items": [
+              "Base.VSCF16RackTER9A",
+              "Base.VSCF16RackBRU57",
+              "Base.VSCF16Rackduorack",
+              "Base.VSCF16Racktriracksmall"
+            ]
+          },
+          {
+            "en": "Mechanics > Underwing: select the station on the diagram. Fit compatible mounts before the store.",
+            "ru": "Автомеханика > Под крылом: выберите станцию на схеме. Перед подвесом установите совместимый держатель."
+          },
+          {
+            "en": "MENU > Jettison or right-click the part in mechanics. Contents and occupants leave with the released capsule.",
+            "ru": "МЕНЮ > Сбросить или ПКМ по детали в автомеханике. Содержимое и пассажиры уходят вместе со сброшенной капсулой."
+          }
+        ]
+      ]
+    }
+  ]
+}
