@@ -10,4 +10,4 @@ Install [Project Aces Core](https://github.com/i218/ZomboidAcesCore) and the gam
 
 Ask for written permission before redistributing original Project Aces material, including it in a modpack, or publishing a modified version, patch, or compatibility add-on that uses it. Normal installation and play are permitted.
 
-See [Permissions](PERMISSIONS.md) and the bundled `common/info.license` for third-party notices.
+See [Project licence](LICENSE.md) and the bundled `common/info.license` for third-party notices.
