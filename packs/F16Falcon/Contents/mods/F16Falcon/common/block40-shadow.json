@@ -1,0 +1,16 @@
+{
+  "meshSha256": "21b51bcac1655159011a0bab2e9f0123507a51c9cce4bf30c81c319d489b08f5",
+  "textureSha256": "d5094bd556e40d8b173e09f76ceec27e98b8dcb0f3df2735a81e0be0eef16662",
+  "shadowExtents": [
+    9.989170000000001,
+    14.706620000000001
+  ],
+  "shadowOffset": [
+    -0.00046499999999971564,
+    1.2588300000000001
+  ],
+  "imageSize": 512,
+  "marginMetres": 0.2,
+  "orientation": "image left +X; image top +Z",
+  "limitation": "static plan projection; native ground shadow, no animated gear or solar projection"
+}

@@ -1,0 +1,4 @@
+module Base {
+ model VSC_F16TankPylonL { mesh = VSC_F16TankPylonL, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_f16_surface_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16TankPylonR { mesh = VSC_F16TankPylonR, texture = Vehicles/VSC_F16OriginalEffects, shader = vsc_f16_surface_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
+}

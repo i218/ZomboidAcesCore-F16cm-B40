@@ -1,0 +1,17 @@
+{
+  "primaryLanguage": "english",
+  "languages": {
+    "english": {
+      "title": "Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon",
+      "description": "descriptions/english.txt"
+    },
+    "russian": {
+      "title": "Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon",
+      "description": "descriptions/russian.txt"
+    },
+    "schinese": {
+      "title": "Project Aces — 通用动力 F-16CM Block 40 战隼",
+      "description": "descriptions/schinese.txt"
+    }
+  }
+}

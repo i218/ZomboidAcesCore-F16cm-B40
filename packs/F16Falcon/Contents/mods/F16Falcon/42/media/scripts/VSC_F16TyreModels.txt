@@ -1,0 +1,6 @@
+module Base {
+ model VSC_F16ItemNoseTyre { mesh = VSC_F16ItemNoseTyre, texture = VSC_F16ItemNoseTyre, static = true, scale = 1.0, }
+ model VSC_F16ItemNoseRim { mesh = VSC_F16ItemNoseRim, texture = VSC_F16ItemNoseRim, static = true, scale = 1.0, }
+ model VSC_F16ItemMainTyre { mesh = VSC_F16ItemMainTyre, texture = VSC_F16ItemMainTyre, static = true, scale = 1.0, }
+ model VSC_F16ItemMainRim { mesh = VSC_F16ItemMainRim, texture = VSC_F16ItemMainRim, static = true, scale = 1.0, }
+}

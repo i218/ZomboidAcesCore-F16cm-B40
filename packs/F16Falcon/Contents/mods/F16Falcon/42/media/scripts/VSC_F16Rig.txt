@@ -1,0 +1,79 @@
+module Base
+{
+    vehicle VSCF16Rig
+    {
+        mechanicType = 3,
+        engineRPMType = firebird,
+        model
+        {
+            file = Vehicles_SportsCar,
+            scale = 1.82,
+            offset = 0.0 0.2473 0.0,
+        }
+        skin { texture = Vehicles/vehicle_sportscarshell, }
+        textureMask = Vehicles/vehicle_sportscar_mask,
+        textureLights = Vehicles/vehicle_sportscar_lights,
+        extents = 0.7802 0.5055 2.0549,
+        physicsChassisShape = 0.7802 0.5055 2.0549,
+        centerOfMassOffset = 0.0 0.2473 0.0,
+        mass = 800,
+        engineForce = 0,
+        engineQuality = 90,
+        engineLoudness = 60,
+        maxSpeed = 250,
+        /* Native WASD steering is disconnected: all wheel rays are non-steering. */
+        steeringClamp = 0,
+        brakingForce = 0,
+        stoppingMovementForce = 0,
+        rollInfluence = 0,
+        suspensionStiffness = 50,
+        suspensionCompression = 4.1,
+        suspensionDamping = 3.4,
+        suspensionRestLength = 0.2,
+        maxSuspensionTravelCm = 20,
+        wheelFriction = 0.6,
+        frontEndHealth = 150,
+        rearEndHealth = 150,
+        seats = 2,
+        wheel FrontLeft { front = false, offset = 0.3242 -0.2143 0.5879, radius = 0.15, width = 0.2, }
+        wheel FrontRight { front = false, offset = -0.3242 -0.2143 0.5879, radius = 0.15, width = 0.2, }
+        wheel RearLeft { front = false, offset = 0.3352 -0.2143 -0.5659, radius = 0.15, width = 0.2, }
+        wheel RearRight { front = false, offset = -0.3352 -0.2143 -0.5659, radius = 0.15, width = 0.2, }
+        template = PassengerSeat2,
+        template = Seat/part/SeatFrontLeft,
+        template = Seat/part/SeatFrontRight,
+        template = GasTank,
+        template = Battery,
+        template = Engine,
+        template = Muffler,
+        template = EngineDoor,
+        template = Heater,
+        template = Door/part/DoorFrontLeft,
+        template = Door/part/DoorFrontRight,
+        template = Windshield/part/Windshield,
+        template = Window/part/WindowFrontLeft,
+        template = Window/part/WindowFrontRight,
+        template = Tire,
+        template = Brake,
+        template = Suspension,
+        template = Headlight,
+        passenger FrontLeft
+        {
+            position inside { offset = 0.1484 -0.1209 -0.1703, rotate = 0 0 0, }
+            position outside { offset = 0.5549 -0.3022 -0.1429, rotate = 0 0 0, area = SeatFrontLeft, }
+        }
+        passenger FrontRight
+        {
+            position inside { offset = -0.1484 -0.1209 -0.1703, rotate = 0 0 0, }
+            position outside { offset = -0.5549 -0.3022 -0.1429, rotate = 0 0 0, area = SeatFrontRight, }
+        }
+        area Engine { xywh = 0 1.25 0.48 0.48, }
+        area GasTank { xywh = 0 -1.25 0.48 0.48, }
+        area SeatFrontLeft { xywh = 0.6264 -0.14 0.48 0.48, }
+        area SeatFrontRight { xywh = -0.6264 -0.14 0.48 0.48, }
+        area TireFrontLeft { xywh = 0.6264 0.5989 0.48 0.48, }
+        area TireFrontRight { xywh = -0.6264 0.5989 0.48 0.48, }
+        area TireRearLeft { xywh = 0.6264 -0.5659 0.48 0.48, }
+        area TireRearRight { xywh = -0.6264 -0.5659 0.48 0.48, }
+    }
+}

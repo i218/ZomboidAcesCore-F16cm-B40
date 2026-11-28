@@ -1,0 +1,94 @@
+module Base {
+    craftRecipe VSCF16MakeDIYTank300 {
+        timedAction = Welding,
+        time = 1200,
+        SkillRequired = MetalWelding:5,
+        Tags = InHandCraft;Welding,
+        category = Metalworking,
+        xpAward = MetalWelding:40,
+        OnCreate = F16.HandmadeTanks.onCreate,
+        inputs {
+            item 8 [Base.SheetMetal],
+            item 2 [Base.MetalPipe],
+            item 10 [Base.Screws],
+            item 20 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16DIYTank300, }
+    }
+    craftRecipe VSCF16MakeDIYTank370 {
+        timedAction = Welding,
+        time = 1200,
+        SkillRequired = MetalWelding:5,
+        Tags = InHandCraft;Welding,
+        category = Metalworking,
+        xpAward = MetalWelding:40,
+        OnCreate = F16.HandmadeTanks.onCreate,
+        inputs {
+            item 10 [Base.SheetMetal],
+            item 3 [Base.MetalPipe],
+            item 10 [Base.Screws],
+            item 20 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16DIYTank370, }
+    }
+    craftRecipe VSCF16MakeDIYTank600 {
+        timedAction = Welding,
+        time = 1200,
+        SkillRequired = MetalWelding:5,
+        Tags = InHandCraft;Welding,
+        category = Metalworking,
+        xpAward = MetalWelding:40,
+        OnCreate = F16.HandmadeTanks.onCreate,
+        inputs {
+            item 14 [Base.SheetMetal],
+            item 4 [Base.MetalPipe],
+            item 10 [Base.Screws],
+            item 20 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16DIYTank600, }
+    }
+    craftRecipe VSCF16MakePassengerPod {
+        timedAction = Welding,
+        time = 1200,
+        SkillRequired = MetalWelding:5,
+        Tags = InHandCraft;Welding,
+        category = Metalworking,
+        xpAward = MetalWelding:40,
+        OnCreate = F16.HandmadeTanks.onCreate,
+        inputs {
+            item 1 [Base.VSCF16DIYTank370],
+            item 1 [Base.NormalCarSeat3],
+            item 2 [Base.SheetMetal],
+            item 10 [Base.Screws],
+            item 20 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16PassengerPod, }
+    }
+    craftRecipe VSCF16MakePassengerPodChute {
+        timedAction = Welding,
+        time = 1200,
+        SkillRequired = MetalWelding:5,
+        Tags = InHandCraft;Welding,
+        category = Metalworking,
+        xpAward = MetalWelding:40,
+        OnCreate = F16.HandmadeTanks.onCreate,
+        inputs {
+            item 1 [Base.VSCF16PassengerPod],
+            item 1 [Base.VSCPersonalParachute],
+            item 2 [Base.SheetMetal],
+            item 10 [Base.Screws],
+            item 20 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16PassengerPodChute, }
+    }
+}

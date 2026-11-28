@@ -1,0 +1,12 @@
+[h1]F-16 Falcon — 0.0.191[/h1]
+[h2]Canvas cover[/h2]
+[list]
+[*]Stored and transport-ready F-16s show a draped canvas cover with a visible hem and seams. The cover is shared by the in-game aircraft and the rail preview.
+[/list]
+
+[h2]Hangar storage[/h2]
+[list]
+[*]A covered F-16 can be found in a hangar at Louisville Airport when the site is clear. Right-click nearby and choose Unpack aircraft to uncover it before boarding.
+[*]With the canopy closed and the engine off, choose Prepare aircraft for transport from outside to put the cover back on.
+[*]The simplified F-16 loads its visible models faster when it spawns and reduces rendering load for nearby players during transport in Viewpoint and isometric view.
+[/list]

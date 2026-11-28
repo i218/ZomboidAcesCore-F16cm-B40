@@ -1,0 +1,13 @@
+{
+  "Sandbox_ProjectAcesF16": "Project Aces——F-16",
+  "Sandbox_ProjectAcesF16_TakeoffSpeedKmh": "起飞速度（千米／时）",
+  "Sandbox_ProjectAcesF16_MaxSpeedKmh": "最大速度（千米／时）",
+  "Sandbox_ProjectAcesF16_TakeoffSpeedKmh_tooltip": "40–600 千米／时：内油满、无外挂时的名义抬轮速度校准。0：关闭校准，使用飞机包原始气动参数。无 Zombie Buddy 飞机支持时，生效校准上限为 99 千米／时。额外重量会增加抬轮速度。本项不设置限速。重新加载世界后生效。 -1：继承核心设置，无效值也继承核心设置。",
+  "Sandbox_ProjectAcesF16_MaxSpeedKmh_tooltip": "1–3000 千米／时：包括俯冲在内的三维总速度限制。0：关闭本模组限速。通过物理力实现，可能短暂超速。无 Zombie Buddy 飞机支持时仍受原版约 122 千米／时的上限约束。实际限速不低于考虑载荷后的抬轮速度加 10 千米／时。重新加载世界后生效。 -1：继承核心设置，无效值也继承核心设置。",
+  "Sandbox_ProjectAcesF16_WaterMode": "水面交互",
+  "Sandbox_ProjectAcesF16_WaterMode_tooltip": "1：漂浮／浮出水面（默认）。2：简化水面，碰撞伤害并弹起。0：关闭。 -1：继承核心设置，无效值也继承核心设置。",
+  "Sandbox_ProjectAcesF16_FullEngineShield": "发动机护罩完全保护",
+  "Sandbox_ProjectAcesF16_FullEngineShield_tooltip": "-1：使用核心设置。0：关闭。1：碰撞开始时只要护罩仍有耐久，就吸收此次全部冲击。重新加载世界后生效。",
+  "Sandbox_ProjectAcesF16_AirframeEfficiency": "机体气动效率",
+  "Sandbox_ProjectAcesF16_AirframeEfficiency_tooltip": "-1 继承 Project Aces Core 设置，0.25–4.0 覆盖该设置。 升力倍率。1.0 保持原有表现。提高此值可以降低重载飞行所需速度。"
+}

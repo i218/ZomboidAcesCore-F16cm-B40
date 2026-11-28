@@ -1,0 +1,8 @@
+module Base {
+ item VSCF16PersonalParachute {
+  DisplayCategory = Clothing, ItemType = base:container, Weight = 8, Capacity = 0, WeightReduction = 0,
+  CanBeEquipped = base:back, CanHaveHoles = false, ClothingItem = Bag_HikingBag,
+  IconsForTexture = Hiking_Green, AttachmentReplacement = Bag, BloodLocation = Bag,
+  EquipSound = EquipBackpackLarge, WorldStaticModel = HikingBag_Ground,
+ }
+}

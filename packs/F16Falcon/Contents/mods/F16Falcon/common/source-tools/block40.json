@@ -1,0 +1,3 @@
+{
+  "exclude": ["RNLAF_Tailroot", "Chute", "Link16Antennas", "Logos", "Lights", "Afetrburner", "ExternalFlame", "InternalFlame", "FanSpinning", "FanRHighSpeed", "FanRHighSpeed.001", "CanopyBackInside", "CanopyForwardInside", "LWStation1", "LWStation2", "LWStation3", "RWStation1", "RWStation2", "RWStation3"]
+}

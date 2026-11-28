@@ -1,0 +1,72 @@
+[
+  {
+    "part": "VSCNavPort",
+    "object": "WingRedPosLight",
+    "source": "Models\\f16.ac",
+    "sha256": "bd0e90c58456f64baef675b66f7b298ae8f7d72d6c3018f9459a64bcd751ff20",
+    "pointSource": "posleft1",
+    "point": {
+      "x": 4.55165,
+      "y": 0.012629,
+      "z": -1.60236
+    },
+    "material": {
+      "rgb": [
+        0.38,
+        0.227,
+        0.0
+      ],
+      "alpha": 1.0
+    },
+    "triangles": 10,
+    "bounds": {
+      "x": [
+        4.49391,
+        4.59425
+      ],
+      "y": [
+        -0.04375,
+        0.07053
+      ],
+      "z": [
+        -1.69205,
+        -1.55319
+      ]
+    }
+  },
+  {
+    "part": "VSCNavStarboard",
+    "object": "WingGreenPosLight",
+    "source": "Models\\f16.ac",
+    "sha256": "bd0e90c58456f64baef675b66f7b298ae8f7d72d6c3018f9459a64bcd751ff20",
+    "pointSource": "posright1",
+    "point": {
+      "x": -4.55165,
+      "y": 0.012629,
+      "z": -1.60236
+    },
+    "material": {
+      "rgb": [
+        0.227,
+        0.38,
+        0.0
+      ],
+      "alpha": 1.0
+    },
+    "triangles": 10,
+    "bounds": {
+      "x": [
+        -4.60183,
+        -4.50149
+      ],
+      "y": [
+        -0.0445,
+        0.06971
+      ],
+      "z": [
+        -1.6923,
+        -1.55343
+      ]
+    }
+  }
+]

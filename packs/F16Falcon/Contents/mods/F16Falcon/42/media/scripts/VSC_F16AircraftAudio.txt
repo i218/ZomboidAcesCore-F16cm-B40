@@ -1,0 +1,19 @@
+module Base {
+ sound VSCF16IdleExt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16IdleExt.wav, volume = 0.405, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16MilitaryExt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16MilitaryExt.wav, volume = 0.495, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16AfterburnerExt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16AfterburnerExt.wav, volume = 0.585, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16IdleInt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16IdleInt.wav, volume = 0.45, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16MilitaryInt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16MilitaryInt.wav, volume = 0.45, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16AfterburnerInt { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16AfterburnerInt.wav, volume = 0.495, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16Whine { category = Vehicle, master = VehicleEngine, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Whine.wav, volume = 0.225, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16Buffet { category = Vehicle, master = Primary, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Buffet.wav, volume = 0.45, distanceMin = 8, distanceMax = 120, } }
+ sound VSCF16GearTransit { category = Vehicle, master = Primary, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16GearTransit.wav, volume = 0.55, distanceMin = 8, distanceMax = 120, } }
+ sound VSCF16Canopy { category = Vehicle, master = Primary, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Canopy.wav, volume = 0.12, distanceMin = 1, distanceMax = 20, } }
+ sound VSCF16CanopyLock { category = Vehicle, master = Primary, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16CanopyLock.wav, volume = 0.12, distanceMin = 1, distanceMax = 20, } }
+ sound VSCF16GearOpen { category = Vehicle, master = Primary, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16GearOpen.wav, volume = 0.55, distanceMin = 8, distanceMax = 120, } }
+ sound VSCF16GearLock { category = Vehicle, master = Primary, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16GearLock.wav, volume = 0.55, distanceMin = 8, distanceMax = 120, } }
+ sound VSCF16Touchdown { category = Vehicle, master = Primary, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Touchdown.wav, volume = 0.55, distanceMin = 8, distanceMax = 120, } }
+ sound VSCF16Start { category = Vehicle, master = VehicleEngine, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Start.wav, volume = 0.55, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16Shutdown { category = Vehicle, master = VehicleEngine, loop = false, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Shutdown.wav, volume = 0.55, distanceMin = 8, distanceMax = 350, } }
+ sound VSCF16Airflow { category = Vehicle, master = Primary, loop = true, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_F16Airflow.wav, volume = 0.4, distanceMin = 8, distanceMax = 120, } }
+}

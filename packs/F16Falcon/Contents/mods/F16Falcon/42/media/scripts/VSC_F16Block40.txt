@@ -1,0 +1,1628 @@
+module Base
+{
+    model VSC_F16Block40
+    {
+        mesh = VSC_F16Block40,
+        shader = vsc_aircraft,
+        static = true,
+        invertX = true,
+        scale = 1.0,
+    }
+    model VSC_F16NoseWheel { mesh = VSC_F16NoseWheel, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+    model VSC_F16LeftWheel { mesh = VSC_F16LeftWheel, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+    model VSC_F16RightWheel { mesh = VSC_F16RightWheel, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+    model VSC_F16StorageDrape { mesh = VSC_F16StorageDrape, texture = Vehicles/VSC_F16StorageCanvas, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+    vehicle VSCF16Block40
+    {
+        mechanicType = 3,
+        engineRPMType = firebird,
+        /* Explicit profiles prevent B42's VehicleEngineDefault automobile fallback.
+           Jet engine audio is not implemented yet; native ignition/physics remain intact. */
+        sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+        /* Native origin is the chassis centre: render, collision, rotation and forces share it. */
+        model { file = VSC_F16Airframe_BodyFixed, scale = 1.0, offset = 0 0 0, }
+        skin { texture = Vehicles/VSC_F16Body, textureShadow = Vehicles/VSC_F16Block40_shadow, }
+        textureMask = Vehicles/VSC_F16Block40_mask,
+        textureRust = Vehicles/VSC_F16Block40_neutral,
+        textureLights = Vehicles/VSC_F16Block40_neutral,
+        textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral,
+        textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+        textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral,
+        textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+        /* Central pedestrian/pathfinding box only: nose, nozzle and wings remain passable. */
+        extents = 1.5 1.3 5.8,
+        /* Generated plan-view silhouette; shadow dimensions do not enlarge collision. */
+        shadowExtents = 9.98917 14.70662,
+        shadowOffset = -0.000465 1.25883,
+        /* Centred central-body collision; both ends stop at local Z +/-4 metres. */
+        /* Includes gear clearance so low spawns cannot strand the wheel rays underground. */
+        physicsChassisShape = 1.5 2.8 8.0,
+        centerOfMassOffset = 0 0 0,
+        /* Full internal fuel mass preset; VSC.Mass adds payload/modifications per instance. */
+        mass = 12111,
+        engineForce = 0,
+        engineQuality = 90,
+        engineLoudness = 100,
+        maxSpeed = 250,
+        /* Native rays are enclosed by the hull. Lua probes provide deployed gear support. */
+        /* Native WASD steering is disconnected: all wheel rays are non-steering. */
+        steeringClamp = 0,
+        brakingForce = 0,
+        stoppingMovementForce = 0,
+        rollInfluence = 0,
+        suspensionStiffness = 90,
+        suspensionCompression = 6.5,
+        suspensionDamping = 5.6,
+        suspensionRestLength = 0.35,
+        maxSuspensionTravelCm = 35,
+        wheelFriction = 0.6,
+        frontEndHealth = 150,
+        rearEndHealth = 150,
+        seats = 3,
+        /* PZ wheel transforms negate script X; invertX=true restores the source cockpit handedness. */
+        wheel FrontLeft { front = false, offset = 0 0 0, radius = 0.23, width = 0.06, }
+        wheel RearLeft { front = false, offset = 0 0 0, radius = 0.30345, width = 0.27, }
+        wheel RearRight { front = false, offset = 0 0 0, radius = 0.303455, width = 0.27, }
+        /* Fixed pilot seat; entry/exit use the native canopy door below. */
+        part SeatFrontLeft
+        {
+            category = seat,
+            mechanicArea = Interior,
+            area = SeatFrontLeft,
+            specificItem = false,
+            itemType = Base.VSCF16EjectionSeat;Base.VSCF16EjectionSeatRecovered;Base.NormalCarSeat3,
+            container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 600, skills = Mechanics:5, test = Vehicles.InstallTest.Default, complete = F16.EscapeVisual.seatChanged, }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 600, skills = Mechanics:5, requireEmpty = true, test = F16.EscapeVisual.seatUninstall, complete = F16.EscapeVisual.seatChanged, }
+            lua { create = F16.PilotSeat.ensure, init = F16.PilotSeat.ensure, }
+        }
+        /* Survival pack is attached to the seat, never occupies the passenger slot. */
+        part VSCF16Recovery { category = nodisplay, area = Engine,
+            container { capacity = 1000, conditionAffectsCapacity = false, test = VSC.AircraftVersioning.access, }
+        }
+        part VSCF16SurvivalHold { category = nodisplay, area = SeatFrontLeft,
+            container { capacity = 15, conditionAffectsCapacity = false, test = F16.SurvivalKit.access, }
+            lua { create = F16.SurvivalKit.init, init = F16.SurvivalKit.init, }
+        }
+        /* Native passenger door; visual mesh stays on an item-less motion carrier. */
+        part VSCF16Canopy
+        {
+            category = door,
+            mechanicArea = Left,
+            area = SeatFrontLeft,
+            specificItem = false,
+            itemType = Base.VSCF16Canopy,
+            durability = 5,
+            door { }
+            anim Open { sound = VSCF16EngineTransitionSilent, }
+            anim Close { sound = VSCF16EngineTransitionSilent, }
+            anim Lock { sound = LockVehicleDoorStandard, }
+            anim Unlock { sound = UnlockVehicleDoorStandard, }
+            anim IsLocked { sound = VehicleDoorIsLockedStandard, }
+            anim ActorOpen { anim = Attack_Shove, rate = 0.3, angle = 0 270 0, }
+            anim ActorClose { anim = Attack_Shove, rate = 0.3, angle = 0 270 0, }
+            mechanicRequireKey = true,
+            table install {
+                items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } }
+                time = 300,
+                skills = Mechanics:4,
+                recipes = Basic Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Door,
+            }
+            table uninstall {
+                items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } }
+                time = 300,
+                skills = Mechanics:4,
+                recipes = Basic Mechanics,
+                test = Vehicles.UninstallTest.Default,
+                complete = Vehicles.UninstallComplete.Door,
+            }
+            lua { create = F16.Canopy.init,  use = Vehicles.Use.Door, }
+        }
+        template = GasTank,
+        part VSCF16Gun { category = VSCF16Weapons, mechanicArea = Left, area = VSCF16AmmoLeft,
+            specificItem = false, itemType = Base.VSCF16M61A1,
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 600, skills = Mechanics:5, test = Vehicles.InstallTest.Default, complete = Vehicles.InstallComplete.Default, }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 600, skills = Mechanics:5, test = Vehicles.UninstallTest.Default, complete = Vehicles.UninstallComplete.Default, }
+            lua { create = F16.Gun.create, }
+        }
+        part VSCF16GunAmmo { category = VSCF16Weapons, area = VSCF16AmmoService,
+            specificItem = false, itemType = Base.VSCF16AmmoBox, repairMechanic = true,
+            container { capacity = 80, conditionAffectsCapacity = false, test = F16.Gun.access, }
+            lua { create = F16.Gun.createAmmo, init = F16.Gun.initAmmo, }
+        }
+        part GasTank { specificItem = false, itemType = Base.VSCF16InternalTank, repairMechanic = true,
+            lua { create = F16.Fuel.create, init = F16.Fuel.init, update = F16.Fuel.update, checkEngine = F16.Fuel.checkEngine, } }
+        part VSCF16FlaresLeft { category = electrical, mechanicArea = Engine, area = Engine,
+            specificItem = false, itemType = Base.VSCIRFlareCassette,
+            model cassette { file = VSC_FlareCassette, offset = 0.62 -0.35 -2.1, }
+            table install { items { 1 { tags = base:screwdriver, count = 1, keep = true, } } time = 120, test = Vehicles.InstallTest.Default, complete = Vehicles.InstallComplete.Default, }
+            table uninstall { items { 1 { tags = base:screwdriver, count = 1, keep = true, } } time = 120, test = Vehicles.UninstallTest.Default, complete = Vehicles.UninstallComplete.Default, }
+            lua { create = F16.Countermeasures.create, init = F16.Countermeasures.init, }
+        }
+        part VSCF16FlaresRight { category = electrical, mechanicArea = Engine, area = Engine,
+            specificItem = false, itemType = Base.VSCIRFlareCassette,
+            model cassette { file = VSC_FlareCassette, offset = -0.62 -0.35 -2.1, }
+            table install { items { 1 { tags = base:screwdriver, count = 1, keep = true, } } time = 120, test = Vehicles.InstallTest.Default, complete = Vehicles.InstallComplete.Default, }
+            table uninstall { items { 1 { tags = base:screwdriver, count = 1, keep = true, } } time = 120, test = Vehicles.UninstallTest.Default, complete = Vehicles.UninstallComplete.Default, }
+            lua { create = F16.Countermeasures.create, init = F16.Countermeasures.init, }
+        }
+        template = Battery,
+        /* Native stationary transceiver: cockpit access, stock fitting and radio UI. */
+        template = Radio_HAM,
+        part Radio {
+            mechanicArea = Interior,
+            area = SeatFrontLeft,
+            lua { create = F16.Radio.create, update = Vehicles.Update.Radio, }
+        }
+        template = Headlight/part/HeadlightLeft,
+        template = Headlight/part/HeadlightRight,
+        /* Block 40 landing lights: nose gear door, forward projected beam. */
+        part HeadlightLeft {
+            table headlight { xOffset = 0.21333333, yOffset = 1.13793103, distance = 72, intensity = 1.2, }
+            lua { create = F16.Lights.init, init = F16.Lights.init, update = Vehicles.Update.Headlight, }
+        }
+        part HeadlightRight {
+            table headlight { xOffset = 0.21333333, yOffset = 1.13793103, distance = 72, intensity = 1.2, }
+            lua { create = F16.Lights.init, init = F16.Lights.init, update = Vehicles.Update.Headlight, }
+        }
+        template = Engine,
+        template = Muffler,
+        /* Fixed airframe skin: repairable, not an inventory fitting. */
+        part EngineDoor { mechanicArea = Engine, category = engine, area = Engine,
+            durability = 5, mechanicRequireKey = true, repairMechanic = true,
+            door { }
+            anim Open { sound = VehicleHoodOpen, }
+            anim Close { sound = VehicleHoodClose, }
+            anim ActorOpen { anim = WindowOpenSuccess, rate = 0.15, angle = 0 180 0, }
+            anim ActorClose { anim = Attack_Shove, rate = 0.3, angle = 0 180 0, }
+        }
+        part EngineDoor { category = engine, specificItem = false, itemType = Base.VSCF16EngineCasing,
+            lua { create = F16.EngineCasing.init, init = F16.EngineCasing.init, update = Vehicles.Update.EngineDoor, use = Vehicles.Use.EngineDoor, }
+        }
+        template = Heater,
+        template = Windshield/part/Windshield,
+        template = Tire/part/TireFrontLeft,
+        template = Tire/part/TireRearLeft,
+        template = Tire/part/TireRearRight,
+        template = Brake/part/BrakeRearLeft,
+        template = Brake/part/BrakeRearRight,
+        template = Suspension/part/SuspensionFrontLeft,
+        template = Suspension/part/SuspensionRearLeft,
+        template = Suspension/part/SuspensionRearRight,
+        /* Three native wheel rays: one nose and two main wheels. */
+        part TireFrontLeft { model InflatedTirePlusWheel { file = Vehicles_Wheel, scale = 0.001, } }
+        part TireRearLeft { model InflatedTirePlusWheel { file = Vehicles_Wheel, scale = 0.001, } }
+        part TireRearRight { model InflatedTirePlusWheel { file = Vehicles_Wheel, scale = 0.001, } }
+
+        /* BEGIN F16 LANDING GEAR */
+        part TireFrontLeft { category = VSCF16Wheels, specificItem = false, itemType = Base.VSCF16NoseWheel,
+            table install { requireInstalled = SuspensionFrontLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.installWheel, }
+            table uninstall {  items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.uninstallWheel, }
+            lua { create = F16.LandingGear.createWheel, init = F16.LandingGear.init, checkOperate = Vehicles.CheckOperate.Tire, update = Vehicles.Update.Tire, }
+        }
+        part SuspensionFrontLeft { category = VSCF16Struts, specificItem = false, itemType = Base.VSCF16NoseStrut,
+            table install { requireUninstalled = TireFrontLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.changed, }
+            table uninstall { requireUninstalled = TireFrontLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.changed, }
+            lua { create = F16.LandingGear.createStrut, init = F16.LandingGear.init, update = Vehicles.Update.Suspension, }
+        }
+        part TireRearLeft { category = VSCF16Wheels, specificItem = false, itemType = Base.VSCF16MainWheel,
+            table install { requireInstalled = BrakeRearLeft;SuspensionRearLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.installWheel, }
+            table uninstall {  items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.uninstallWheel, }
+            lua { create = F16.LandingGear.createWheel, init = F16.LandingGear.init, checkOperate = Vehicles.CheckOperate.Tire, update = Vehicles.Update.Tire, }
+        }
+        part SuspensionRearLeft { category = VSCF16Struts, specificItem = false, itemType = Base.VSCF16MainStrut,
+            table install { requireUninstalled = TireRearLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.changed, }
+            table uninstall { requireUninstalled = TireRearLeft, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.changed, }
+            lua { create = F16.LandingGear.createStrut, init = F16.LandingGear.init, update = Vehicles.Update.Suspension, }
+        }
+        part TireRearRight { category = VSCF16Wheels, specificItem = false, itemType = Base.VSCF16MainWheel,
+            table install { requireInstalled = BrakeRearRight;SuspensionRearRight, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.installWheel, }
+            table uninstall {  items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:lugwrench, count = 1, keep = true, equip = primary, } } time = 400, skills = Mechanics:1, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.uninstallWheel, }
+            lua { create = F16.LandingGear.createWheel, init = F16.LandingGear.init, checkOperate = Vehicles.CheckOperate.Tire, update = Vehicles.Update.Tire, }
+        }
+        part SuspensionRearRight { category = VSCF16Struts, specificItem = false, itemType = Base.VSCF16MainStrut,
+            table install { requireUninstalled = TireRearRight, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.InstallTest.Default, complete = F16.LandingGear.changed, }
+            table uninstall { requireUninstalled = TireRearRight, items { 1 { type = Base.Jack, count = 1, keep = true, } 2 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:3, test = Vehicles.UninstallTest.Default, complete = F16.LandingGear.changed, }
+            lua { create = F16.LandingGear.createStrut, init = F16.LandingGear.init, update = Vehicles.Update.Suspension, }
+        }
+        /* END F16 LANDING GEAR */
+        part EngineDoor { category = engine, }
+        part Muffler { category = nodisplay, }
+        part Heater { category = nodisplay, }
+        part Windshield { category = nodisplay, }
+        part HeadlightRight { category = nodisplay, }
+
+        /* BEGIN EFFECT CARRIERS */
+        part VSCEffectJet { category = nodisplay, model pose { file = VSC_F16JetFrame0, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectJetFrame1 { category = nodisplay, model pose { file = VSC_F16JetFrame1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectJetFrame2 { category = nodisplay, model pose { file = VSC_F16JetFrame2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectJetFrame3 { category = nodisplay, model pose { file = VSC_F16JetFrame3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectJetFrame4 { category = nodisplay, model pose { file = VSC_F16JetFrame4, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectJetFrame5 { category = nodisplay, model pose { file = VSC_F16JetFrame5, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame0 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame0, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame1 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame2 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame3 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame4 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame4, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectAfterburnerFrame5 { category = nodisplay, model pose { file = VSC_F16AfterburnerFrame5, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexL1 { category = nodisplay, model pose { file = VSC_F16VortexL1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexL2 { category = nodisplay, model pose { file = VSC_F16VortexL2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexL3 { category = nodisplay, model pose { file = VSC_F16VortexL3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexR1 { category = nodisplay, model pose { file = VSC_F16VortexR1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexR2 { category = nodisplay, model pose { file = VSC_F16VortexR2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectVortexR3 { category = nodisplay, model pose { file = VSC_F16VortexR3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END EFFECT CARRIERS */
+        /* BEGIN GENERATED NAVIGATION LIGHTS */
+        part VSCNavPort { category = nodisplay, model lens { file = VSC_F16NavPortLens, scale = 1.0, } model glow { file = VSC_F16NavPortGlow, scale = 1.0, } lua { create = VSC.NavigationLights.init, init = VSC.NavigationLights.init, } }
+        part VSCNavStarboard { category = nodisplay, model lens { file = VSC_F16NavStarboardLens, scale = 1.0, } model glow { file = VSC_F16NavStarboardGlow, scale = 1.0, } lua { create = VSC.NavigationLights.init, init = VSC.NavigationLights.init, } }
+        /* END GENERATED NAVIGATION LIGHTS */
+        /* BEGIN GENERATED GLASS CARRIERS */
+        part VSCFixedRearGlass { category = nodisplay, model pose { file = VSC_F16RearGlass, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCF16StorageCanvas {
+            category = nodisplay,
+            model cover { file = VSC_F16StorageDrape, scale = 1.0, }
+            lua { create = VSC.AircraftStorage.initCover, init = VSC.AircraftStorage.initCover, }
+        }
+        part VSCMotionCanopyGlass { category = nodisplay, model pose { file = VSC_F16MotionCanopyGlass, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END GENERATED GLASS CARRIERS */
+        /* BEGIN GENERATED MOTION CARRIERS */
+        part VSCMotionBrakeRU { category = nodisplay, model pose { file = VSC_F16MotionBrakeRU_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionBrakeRL { category = nodisplay, model pose { file = VSC_F16MotionBrakeRL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionBrakeLU { category = nodisplay, model pose { file = VSC_F16MotionBrakeLU_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionBrakeLL { category = nodisplay, model pose { file = VSC_F16MotionBrakeLL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionRudder { category = nodisplay, model pose { file = VSC_F16MotionRudder_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionTailR { category = nodisplay, model pose { file = VSC_F16MotionTailR_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionTailL { category = nodisplay, model pose { file = VSC_F16MotionTailL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionFlapR { category = nodisplay, model pose { file = VSC_F16MotionFlapR_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionFlapL { category = nodisplay, model pose { file = VSC_F16MotionFlapL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionCanopy { category = nodisplay, model pose { file = VSC_F16MotionCanopy_Detail05, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseStrut { category = nodisplay, model pose { file = VSC_F16MotionNoseStrut_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseWheel { category = nodisplay, model pose { file = VSC_F16MotionNoseWheel_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainWheelL { category = nodisplay, model pose { file = VSC_F16MotionMainWheelL_Detail05, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainWheelR { category = nodisplay, model pose { file = VSC_F16MotionMainWheelR_Detail05, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseSupport { category = nodisplay, model pose { file = VSC_F16MotionNoseSupport_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseSupportLink01 { category = nodisplay, model pose { file = VSC_F16MotionNoseSupportLink01_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutL { category = nodisplay, model pose { file = VSC_F16MotionMainStrutL_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink01_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink02 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink02_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink03 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink03_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink04 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink04_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutR { category = nodisplay, model pose { file = VSC_F16MotionMainStrutR_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink01_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink02 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink02_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink03 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink03_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink04 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink04_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionGearDoorNose { category = nodisplay, model pose { file = VSC_F16MotionGearDoorNose_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionGearDoorNoseTexture01 { category = nodisplay, model pose { file = VSC_F16MotionGearDoorNoseInner_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionGearDoorL { category = nodisplay, model pose { file = VSC_F16MotionGearDoorL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionGearDoorR { category = nodisplay, model pose { file = VSC_F16MotionGearDoorR_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal01_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal02 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal02_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal03 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal03_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal04 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal04_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal05 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal05_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal06 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal06_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal07 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal07_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal08 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal08_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal09 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal09_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal10 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal10_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal11 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal11_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal12 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal12_Detail03, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeMain { category = nodisplay, model pose { file = VSC_F16MotionAttitudeMain_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupDrum { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupDrum_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBackground { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBackground_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBank { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBank_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudePowerFlags { category = nodisplay, model pose { file = VSC_F16MotionAttitudePowerFlags_Detail09, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStick { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail01, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitThrottle { category = nodisplay, model pose { file = VSC_F16CockpitThrottle_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitPedalL { category = nodisplay, model pose { file = VSC_F16CockpitPedalL_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitPedalR { category = nodisplay, model pose { file = VSC_F16CockpitPedalR_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitGearHandle { category = nodisplay, model pose { file = VSC_F16CockpitGearHandle_Detail01, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitLandingLightSwitch { category = nodisplay, model pose { file = VSC_F16CockpitLandingLightSwitch_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitParkingSwitch { category = nodisplay, model pose { file = VSC_F16CockpitParkingSwitch_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitSpeedBrakeDrum { category = nodisplay, model pose { file = VSC_F16CockpitSpeedBrakeDrum_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitAltFlapsSwitch { category = nodisplay, model pose { file = VSC_F16CockpitAltFlapsSwitch_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitNavigationSwitch { category = nodisplay, model pose { file = VSC_F16CockpitNavigationSwitch_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitPositionSwitch { category = nodisplay, model pose { file = VSC_F16CockpitPositionSwitch_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitMasterFuelSwitch { category = nodisplay, model pose { file = VSC_F16CockpitMasterFuelSwitch_Detail02, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAileronR { category = nodisplay, model pose { file = VSC_F16MotionAileronR_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAileronL { category = nodisplay, model pose { file = VSC_F16MotionAileronL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionLefR { category = nodisplay, model pose { file = VSC_F16MotionLefR_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionLefL { category = nodisplay, model pose { file = VSC_F16MotionLefL_Body, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionEngineFan { category = nodisplay, model pose { file = VSC_F16MotionEngineFan_Detail08, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END GENERATED MOTION CARRIERS */
+        /* BEGIN WATER MATERIALS */
+        part VSCEffectInternalFire0 { category = nodisplay, model pose { file = VSC_F16InternalFire0, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectInternalFire1 { category = nodisplay, model pose { file = VSC_F16InternalFire1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectInternalFire2 { category = nodisplay, model pose { file = VSC_F16InternalFire2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCEffectInternalFire3 { category = nodisplay, model pose { file = VSC_F16InternalFire3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear0 { category = nodisplay, model pose { file = VSC_F16ForwardWear0, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear1 { category = nodisplay, model pose { file = VSC_F16ForwardWear1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear2 { category = nodisplay, model pose { file = VSC_F16ForwardWear2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear3 { category = nodisplay, model pose { file = VSC_F16ForwardWear3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear4 { category = nodisplay, model pose { file = VSC_F16ForwardWear4, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear5 { category = nodisplay, model pose { file = VSC_F16ForwardWear5, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear6 { category = nodisplay, model pose { file = VSC_F16ForwardWear6, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear7 { category = nodisplay, model pose { file = VSC_F16ForwardWear7, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear8 { category = nodisplay, model pose { file = VSC_F16ForwardWear8, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCForwardWear9 { category = nodisplay, model pose { file = VSC_F16ForwardWear9, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear0 { category = nodisplay, model pose { file = VSC_F16RearWear0, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear1 { category = nodisplay, model pose { file = VSC_F16RearWear1, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear2 { category = nodisplay, model pose { file = VSC_F16RearWear2, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear3 { category = nodisplay, model pose { file = VSC_F16RearWear3, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear4 { category = nodisplay, model pose { file = VSC_F16RearWear4, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear5 { category = nodisplay, model pose { file = VSC_F16RearWear5, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear6 { category = nodisplay, model pose { file = VSC_F16RearWear6, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear7 { category = nodisplay, model pose { file = VSC_F16RearWear7, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear8 { category = nodisplay, model pose { file = VSC_F16RearWear8, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCRearWear9 { category = nodisplay, model pose { file = VSC_F16RearWear9, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCFloatCushion { category = nodisplay, model pose { file = VSC_F16FloatCushion, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END WATER MATERIALS */
+        /* BEGIN STRUCTURE PARTS */
+        part VSCF16TankCasing { category = gastank, mechanicArea = Engine, area = Engine, specificItem = false, itemType = Base.VSCF16TankCasing, durability = 5, repairMechanic = true,
+            lua { create = F16.Stores.structure, init = F16.Stores.structure, }
+        }
+        part VSCF16Radome { category = engine, mechanicArea = Front, area = VSCF16Nose, specificItem = false, itemType = Base.VSCF16Radome, durability = 5, repairMechanic = true,
+            model VSC_F16Airframe_BodyRadome { file = VSC_F16Airframe_BodyRadome, scale = 1.0, }
+            model VSC_F16Airframe_Detail05Radome { file = VSC_F16Airframe_Detail05Radome, scale = 1.0, }
+            model VSC_F16Airframe_Detail06Radome { file = VSC_F16Airframe_Detail06Radome, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = Vehicles.InstallTest.Default, complete = F16.Stores.structure, }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = Vehicles.UninstallTest.Default, complete = F16.Stores.structure, }
+            lua { create = F16.Stores.structure, init = F16.Stores.structure, }
+        }
+        part VSCF16Radar { category = engine, mechanicArea = Front, area = VSCF16Nose, specificItem = false, itemType = Base.VSCF16Radar, durability = 5,
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = Vehicles.InstallTest.Default, complete = F16.Stores.structure, }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = Vehicles.UninstallTest.Default, complete = F16.Stores.structure, }
+            lua { create = F16.Stores.structure, init = F16.Stores.structure, }
+        }
+        /* BEGIN STOWED ARRESTING HOOK */
+        area VSCF16Tailhook { xywh = 0 -3.8 1.6 2.0, }
+        part VSCF16Tailhook { category = suspension, mechanicArea = Rear, area = VSCF16Tailhook, specificItem = false, itemType = Base.VSCF16Tailhook, durability = 5,
+            model VSC_F16Airframe_BodyFixedHook { file = VSC_F16Airframe_BodyFixedHook, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:2, recipes = Basic Mechanics, test = Vehicles.InstallTest.Default, complete = F16.Stores.structure, }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:2, recipes = Basic Mechanics, test = Vehicles.UninstallTest.Default, complete = F16.Stores.structure, }
+            lua { create = F16.Stores.structure, init = F16.Stores.structure, }
+        }
+        /* END STOWED ARRESTING HOOK */
+        /* END STRUCTURE PARTS */
+        /* BEGIN SERVICE STENCILS */
+        part VSCServiceStencils { category = nodisplay, model pose { file = VSC_F16ServiceStencils, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END SERVICE STENCILS */
+        /* BEGIN GENERATED TEXTURE CARRIERS */
+        part VSCTextureBody01 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail01NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody02 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail02NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugStructure { file = VSC_F16Airframe_Detail02NoSeat_DebugStructure, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody03 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail03NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody04 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail04NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail04NoSeat_DebugOtherNoFormation, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody05 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail05Fixed_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail05Fixed_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody06 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail06FixedNoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail06FixedNoSeat_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugStructure { file = VSC_F16Airframe_Detail06FixedNoSeat_DebugStructure, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody07 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail07NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail07NoSeat_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugStructure { file = VSC_F16Airframe_Detail07NoSeat_DebugStructure, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody08 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail08_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail08_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugStructure { file = VSC_F16Airframe_Detail08_DebugStructure, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody09 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail09NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody10 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail10_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail10_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCTextureBody11 { category = nodisplay, model debugInstruments { file = VSC_F16Airframe_Detail11NoSeat_DebugInstruments, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugOther { file = VSC_F16Airframe_Detail11NoSeat_DebugOther, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } model debugStructure { file = VSC_F16Airframe_Detail11NoSeat_DebugStructure, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionRudderTexture01 { category = nodisplay, model pose { file = VSC_F16MotionRudder_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionRudderTexture02 { category = nodisplay, model pose { file = VSC_F16MotionRudder_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionCanopyTexture01 { category = nodisplay, model pose { file = VSC_F16MotionCanopy_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseStrutTexture01 { category = nodisplay, model pose { file = VSC_F16MotionNoseStrut_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNoseWheelTexture01 { category = nodisplay, model pose { file = VSC_F16MotionNoseWheel_Detail05, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink02Texture01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink02_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutLLink03Texture01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutLLink03_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink02Texture01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink02_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionMainStrutRLink03Texture01 { category = nodisplay, model pose { file = VSC_F16MotionMainStrutRLink03_Detail06, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal01Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal01_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal02Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal02_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal03Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal03_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal04Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal04_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal05Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal05_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal06Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal06_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal07Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal07_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal08Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal08_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal09Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal09_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal10Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal10_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal11Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal11_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionNozzlePetal12Texture01 { category = nodisplay, model pose { file = VSC_F16MotionNozzlePetal12_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStickTexture01 { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStickTexture02 { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail07, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStickTexture03 { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail09, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStickTexture04 { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitStickTexture05 { category = nodisplay, model pose { file = VSC_F16CockpitStick_Detail11, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitThrottleTexture01 { category = nodisplay, model pose { file = VSC_F16CockpitThrottle_Detail07, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitThrottleTexture02 { category = nodisplay, model pose { file = VSC_F16CockpitThrottle_Detail10, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitGearHandleTexture01 { category = nodisplay, model pose { file = VSC_F16CockpitGearHandle_Detail04, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeMainGlowDay00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeMainGlow_Detail10Day, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeMainGlowNight00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeMainGlow_Detail10Night, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupDrumGlowDay00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupDrumGlow_Detail06Day, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupDrumGlowNight00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupDrumGlow_Detail06Night, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBackgroundGlowDay00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBackgroundGlow_Detail06Day, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBackgroundGlowNight00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBackgroundGlow_Detail06Night, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBankGlowDay00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBankGlow_Detail10Day, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCMotionAttitudeBackupBankGlowNight00 { category = nodisplay, model pose { file = VSC_F16MotionAttitudeBackupBankGlow_Detail10Night, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitSpeedBrakeDrumGlowDay00 { category = nodisplay, model pose { file = VSC_F16CockpitSpeedBrakeDrumGlow_Detail06Day, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCCockpitSpeedBrakeDrumGlowNight00 { category = nodisplay, model pose { file = VSC_F16CockpitSpeedBrakeDrumGlow_Detail06Night, scale = 1.0, offset = 0 0 0, rotate = 0 0 0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END GENERATED TEXTURE CARRIERS */
+        /* BEGIN GENERATED INSTRUMENT LIGHTS */
+        part VSCInstrumentDay { category = nodisplay, model light00 { file = VSC_F16InstrumentGlow_Detail01Day, scale = 1.0, } model light01 { file = VSC_F16InstrumentGlow_Detail02Day, scale = 1.0, } model light02 { file = VSC_F16InstrumentGlow_Detail03Day, scale = 1.0, } model light03 { file = VSC_F16InstrumentGlow_Detail04Day, scale = 1.0, } model light04 { file = VSC_F16InstrumentGlow_Detail05Day, scale = 1.0, } model light05 { file = VSC_F16InstrumentGlow_Detail06Day, scale = 1.0, } model light06 { file = VSC_F16InstrumentGlow_Detail07Day, scale = 1.0, } model light07 { file = VSC_F16InstrumentGlow_Detail08Day, scale = 1.0, } model light08 { file = VSC_F16InstrumentGlow_Detail09Day, scale = 1.0, } model light09 { file = VSC_F16InstrumentGlow_Detail10Day, scale = 1.0, } model light10 { file = VSC_F16InstrumentGlow_Detail11Day, scale = 1.0, } lua { create = F16.Instruments.init, init = F16.Instruments.init, } }
+        part VSCInstrumentNight { category = nodisplay, model light00 { file = VSC_F16InstrumentGlow_Detail01Night, scale = 1.0, } model light01 { file = VSC_F16InstrumentGlow_Detail02Night, scale = 1.0, } model light02 { file = VSC_F16InstrumentGlow_Detail03Night, scale = 1.0, } model light03 { file = VSC_F16InstrumentGlow_Detail04Night, scale = 1.0, } model light04 { file = VSC_F16InstrumentGlow_Detail05Night, scale = 1.0, } model light05 { file = VSC_F16InstrumentGlow_Detail06Night, scale = 1.0, } model light06 { file = VSC_F16InstrumentGlow_Detail07Night, scale = 1.0, } model light07 { file = VSC_F16InstrumentGlow_Detail08Night, scale = 1.0, } model light08 { file = VSC_F16InstrumentGlow_Detail09Night, scale = 1.0, } model light09 { file = VSC_F16InstrumentGlow_Detail10Night, scale = 1.0, } model light10 { file = VSC_F16InstrumentGlow_Detail11Night, scale = 1.0, } lua { create = F16.Instruments.init, init = F16.Instruments.init, } }
+        /* END GENERATED INSTRUMENT LIGHTS */
+        /* BEGIN STATIC DISPLAYS */
+        part VSCDisplayOff { category = nodisplay, model screenL { file = VSC_F16StaticMFDLOff, scale = 1.0, } model screenR { file = VSC_F16StaticMFDROff, scale = 1.0, } lua { create = F16.Instruments.init, init = F16.Instruments.init, } }
+        part VSCDisplayDay { category = nodisplay, model screenL { file = VSC_F16StaticMFDLDay, scale = 1.0, } model screenR { file = VSC_F16StaticMFDRDay, scale = 1.0, } lua { create = F16.Instruments.init, init = F16.Instruments.init, } }
+        part VSCDisplayNight { category = nodisplay, model screenL { file = VSC_F16StaticMFDLNight, scale = 1.0, } model screenR { file = VSC_F16StaticMFDRNight, scale = 1.0, } lua { create = F16.Instruments.init, init = F16.Instruments.init, } }
+        /* END STATIC DISPLAYS */
+        /* BEGIN FORMATION LIGHTS */
+        part VSCFormation0 { category = nodisplay, model lens { file = VSC_F16Formation0Lens, scale = 1.0, } model glow { file = VSC_F16Formation0Glow, scale = 1.0, } lua { create = VSC.FormationLights.init, init = VSC.FormationLights.init, } }
+        part VSCFormation1 { category = nodisplay, model lens { file = VSC_F16Formation1Lens, scale = 1.0, } model glow { file = VSC_F16Formation1Glow, scale = 1.0, } lua { create = VSC.FormationLights.init, init = VSC.FormationLights.init, } }
+        part VSCFormation2 { category = nodisplay, model lens { file = VSC_F16Formation2Lens, scale = 1.0, } model glow { file = VSC_F16Formation2Glow, scale = 1.0, } lua { create = VSC.FormationLights.init, init = VSC.FormationLights.init, } }
+        /* END FORMATION LIGHTS */
+        passenger FrontLeft
+        {
+            showPassenger = true,
+            hasRoof = true,
+            door = VSCF16Canopy,
+            area = SeatFrontLeft,
+            position inside { offset = 0 0.18 4.0, rotate = 0 0 0, }
+            /* Passenger-point entry selects the vehicle floor; outside point is at ground clearance. */
+            position outside { offset = 1.5 -1.78 4.1, rotate = 0 0 0, }
+        }
+        /* BEGIN CARGO HOLDS */
+        part VSCF16CargoOuterLeft { category = nodisplay, area = VSCF16CargoAccessOuterLeft, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.access, } lua { init = VSC.CargoStores.init, } }
+        area VSCF16CargoAccessOuterLeft { xywh = 3.6 -0.5 1.4 2.0, }
+        part VSCF16CargoOuterRight { category = nodisplay, area = VSCF16CargoAccessOuterRight, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.access, } lua { init = VSC.CargoStores.init, } }
+        area VSCF16CargoAccessOuterRight { xywh = -3.6 -0.5 1.4 2.0, }
+        part VSCF16CargoLeft { category = nodisplay, area = VSCF16CargoAccessLeft, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.access, } lua { init = VSC.CargoStores.init, } }
+        area VSCF16CargoAccessLeft { xywh = 2.45 -0.5 1.4 2.0, }
+        part VSCF16CargoCentre { category = nodisplay, area = VSCF16CargoAccessCentre, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.access, } lua { init = VSC.CargoStores.init, } }
+        area VSCF16CargoAccessCentre { xywh = 0 -0.5 4.6 2.0, }
+        part VSCF16CargoRight { category = nodisplay, area = VSCF16CargoAccessRight, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.access, } lua { init = VSC.CargoStores.init, } }
+        area VSCF16CargoAccessRight { xywh = -2.45 -0.5 1.4 2.0, }
+        /* END CARGO HOLDS */
+        /* BEGIN EJECTION SEAT VISUAL */
+        part VSCEjectionSeatVisual { category = nodisplay,
+            model seat0 { file = VSC_F16Airframe_Detail01SeatAttached, scale = 1.0, }
+            model seat1 { file = VSC_F16Airframe_Detail02SeatAttached, scale = 1.0, }
+            model seat2 { file = VSC_F16Airframe_Detail03SeatAttached, scale = 1.0, }
+            model seat3 { file = VSC_F16Airframe_Detail04SeatAttached, scale = 1.0, }
+            model seat4 { file = VSC_F16Airframe_Detail06FixedSeatAttached, scale = 1.0, }
+            model seat5 { file = VSC_F16Airframe_Detail07SeatAttached, scale = 1.0, }
+            model seat6 { file = VSC_F16Airframe_Detail09SeatAttached, scale = 1.0, }
+            model seat7 { file = VSC_F16Airframe_Detail11SeatAttached, scale = 1.0, }
+            lua { create = F16.EscapeVisual.init, init = F16.EscapeVisual.init, }
+        }
+        /* END EJECTION SEAT VISUAL */
+        /* BEGIN DETACHABLE STORES */
+        part VSCF16Pylon1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station1, specificItem = false, itemType = Base.VSCF16Pylon1, durability = 5,
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store1_1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station1, specificItem = false, itemType = Base.VSCF16StoreACMIpod;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreANT17;Base.VSCF16StoreCATM120B;Base.VSCF16StoreCATM9L;Base.VSCF16StoreSmokewinderB;Base.VSCF16StoreSmokewinderG;Base.VSCF16StoreSmokewinderR;Base.VSCF16StoreSmokewinderW, durability = 5,
+            model VSC_F16StoreStation1AIM9LPart1_00 { file = VSC_F16StoreStation1AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1AIM9LPart1_01 { file = VSC_F16StoreStation1AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation1AIM9MPart1_00 { file = VSC_F16StoreStation1AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1AIM9MPart1_01 { file = VSC_F16StoreStation1AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation1AIM9XPart1_00 { file = VSC_F16StoreStation1AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1AIM9XPart1_01 { file = VSC_F16StoreStation1AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation1CATM9LPart1_00 { file = VSC_F16StoreStation1CATM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1ANT17Part1_00 { file = VSC_F16StoreStation1ANT17Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation1AIM120BPart1_00 { file = VSC_F16StoreStation1AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1CATM120BPart1_00 { file = VSC_F16StoreStation1CATM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1CATM120BPart1_01 { file = VSC_F16StoreStation1CATM120BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation1SmokewinderRPart1_00 { file = VSC_F16StoreStation1SmokewinderRPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1SmokewinderGPart1_00 { file = VSC_F16StoreStation1SmokewinderGPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1SmokewinderBPart1_00 { file = VSC_F16StoreStation1SmokewinderBPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation1SmokewinderWPart1_00 { file = VSC_F16StoreStation1SmokewinderWPart1_00, scale = 1.0, }
+            model VSC_F16StoreStationACMIpodPart1_00 { file = VSC_F16StoreStationACMIpodPart1_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon2 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station2, specificItem = false, itemType = Base.VSCF16Pylon2, durability = 5,
+            model VSC_F16Pylon2_00 { file = VSC_F16Pylon2_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store2_1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station2, specificItem = false, itemType = Base.VSCF16StoreACMIpod;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreCATM120B;Base.VSCF16StoreCATM9L, durability = 5,
+            model VSC_F16StoreStation2AIM9LPart1_00 { file = VSC_F16StoreStation2AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2AIM9LPart1_01 { file = VSC_F16StoreStation2AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation2AIM9MPart1_00 { file = VSC_F16StoreStation2AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2AIM9MPart1_01 { file = VSC_F16StoreStation2AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation2AIM9XPart1_00 { file = VSC_F16StoreStation2AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2AIM9XPart1_01 { file = VSC_F16StoreStation2AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation2AIM120BPart1_00 { file = VSC_F16StoreStation2AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2CATM9LPart1_00 { file = VSC_F16StoreStation2CATM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2CATM120BPart1_00 { file = VSC_F16StoreStation2CATM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation2CATM120BPart1_01 { file = VSC_F16StoreStation2CATM120BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation2ACMIpodPart1_00 { file = VSC_F16StoreStation2ACMIpodPart1_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon3 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station3, specificItem = false, itemType = Base.VSCF16Pylon3, durability = 5,
+            model VSC_F16Pylon3_00 { file = VSC_F16Pylon3_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Rack3 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station3, specificItem = false, itemType = Base.VSCF16RackBRU57;Base.VSCF16RackTER9A;Base.VSCF16Rackduorack;Base.VSCF16Racktriracksmall, durability = 5,
+            model VSC_F16RackStation32xGBU12_00 { file = VSC_F16RackStation32xGBU12_00, scale = 1.0, }
+            model VSC_F16RackStation3MK82_00 { file = VSC_F16RackStation3MK82_00, scale = 1.0, }
+            model VSC_F16RackStation3MK82AIR_00 { file = VSC_F16RackStation3MK82AIR_00, scale = 1.0, }
+            model VSC_F16RackStation3GBU54_00 { file = VSC_F16RackStation3GBU54_00, scale = 1.0, }
+            model VSC_F16RackStation3MK83_00 { file = VSC_F16RackStation3MK83_00, scale = 1.0, }
+            model VSC_F16RackStation3CBU87_00 { file = VSC_F16RackStation3CBU87_00, scale = 1.0, }
+            model VSC_F16RackStation32xCBU105_00 { file = VSC_F16RackStation32xCBU105_00, scale = 1.0, }
+            model VSC_F16RackStation33xAGM65B_00 { file = VSC_F16RackStation33xAGM65B_00, scale = 1.0, }
+            model VSC_F16RackStation3LAU68_00 { file = VSC_F16RackStation3LAU68_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store3_1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station3, specificItem = false, itemType = Base.VSCF16StoreAGM119;Base.VSCF16StoreAGM154A;Base.VSCF16StoreAGM158;Base.VSCF16StoreAGM65B;Base.VSCF16StoreAGM65D;Base.VSCF16StoreAGM84;Base.VSCF16StoreAGM88;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM7F;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreANALQ188;Base.VSCF16StoreB6112;Base.VSCF16StoreB617;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU24;Base.VSCF16StoreGBU31;Base.VSCF16StoreGBU54;Base.VSCF16StoreLAU68;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83;Base.VSCF16StoreMK84;Base.VSCF16StoreMXU648;Base.VSCF16StoreMXU648Recovered, durability = 5,
+            model VSC_F16StoreStation3AIM9LPart1_00 { file = VSC_F16StoreStation3AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AIM9LPart1_01 { file = VSC_F16StoreStation3AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AIM9MPart1_00 { file = VSC_F16StoreStation3AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AIM9MPart1_01 { file = VSC_F16StoreStation3AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AIM9XPart1_00 { file = VSC_F16StoreStation3AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AIM9XPart1_01 { file = VSC_F16StoreStation3AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AIM7FPart1_00 { file = VSC_F16StoreStation3AIM7FPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AIM7FPart1_01 { file = VSC_F16StoreStation3AIM7FPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AIM120BPart1_00 { file = VSC_F16StoreStation3AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation32xGBU12Part1_00 { file = VSC_F16StoreStation32xGBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation32xGBU12Part1_01 { file = VSC_F16StoreStation32xGBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation3GBU12Part1_00 { file = VSC_F16StoreStation3GBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3GBU12Part1_01 { file = VSC_F16StoreStation3GBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation3MK82Part1_00 { file = VSC_F16StoreStation3MK82Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation31xMK82Part1_00 { file = VSC_F16StoreStation31xMK82Part1_00, scale = 1.0, }
+
+            model VSC_F16StoreStation3MK82AIRPart1_01 { file = VSC_F16StoreStation3MK82AIRPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3GBU54Part1_00 { file = VSC_F16StoreStation3GBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation31xGBU54Part1_00 { file = VSC_F16StoreStation31xGBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3MK83Part1_00 { file = VSC_F16StoreStation3MK83Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3MK84Part1_00 { file = VSC_F16StoreStation3MK84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3CBU87Part1_00 { file = VSC_F16StoreStation3CBU87Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3CBU105Part1_00 { file = VSC_F16StoreStation3CBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation32xCBU105Part1_00 { file = VSC_F16StoreStation32xCBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart1_00 { file = VSC_F16StoreStation33xAGM65BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart1_01 { file = VSC_F16StoreStation33xAGM65BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AGM65DPart1_00 { file = VSC_F16StoreStation3AGM65DPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AGM65DPart1_01 { file = VSC_F16StoreStation3AGM65DPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AGM84Part1_00 { file = VSC_F16StoreStation3AGM84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AGM88Part1_00 { file = VSC_F16StoreStation3AGM88Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AGM119Part1_00 { file = VSC_F16StoreStation3AGM119Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AGM119Part1_01 { file = VSC_F16StoreStation3AGM119Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation3AGM154APart1_00 { file = VSC_F16StoreStation3AGM154APart1_00, scale = 1.0, }
+            model VSC_F16StoreStation3AGM158Part1_00 { file = VSC_F16StoreStation3AGM158Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3GBU31Part1_00 { file = VSC_F16StoreStation3GBU31Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3GBU24Part1_00 { file = VSC_F16StoreStation3GBU24Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3GBU24Part1_01 { file = VSC_F16StoreStation3GBU24Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_00 { file = VSC_F16StoreStation3LAU68Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_01 { file = VSC_F16StoreStation3LAU68Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_02 { file = VSC_F16StoreStation3LAU68Part1_02, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_03 { file = VSC_F16StoreStation3LAU68Part1_03, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_04 { file = VSC_F16StoreStation3LAU68Part1_04, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part1_05 { file = VSC_F16StoreStation3LAU68Part1_05, scale = 1.0, }
+
+
+            model VSC_F16StoreStation3B617Part1_02 { file = VSC_F16StoreStation3B617Part1_02, scale = 1.0, }
+            model VSC_F16StoreStation3B617Part1_03 { file = VSC_F16StoreStation3B617Part1_03, scale = 1.0, }
+            model VSC_F16StoreStation3B6112Part1_00 { file = VSC_F16StoreStation3B6112Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3MXU648Part1_00 { file = VSC_F16StoreStation3MXU648Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3ANALQ188Part1_00 { file = VSC_F16StoreStation3ANALQ188Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation3ANALQ188Part1_01 { file = VSC_F16StoreStation3ANALQ188Part1_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store3_2 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station3, specificItem = false, itemType = Base.VSCF16StoreAGM65B;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU54;Base.VSCF16StoreLAU68;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83, durability = 5,
+            model VSC_F16StoreStation32xGBU12Part2_00 { file = VSC_F16StoreStation32xGBU12Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation32xGBU12Part2_01 { file = VSC_F16StoreStation32xGBU12Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation3MK82Part2_00 { file = VSC_F16StoreStation3MK82Part2_00, scale = 1.0, }
+
+            model VSC_F16StoreStation3MK82AIRPart2_01 { file = VSC_F16StoreStation3MK82AIRPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation3GBU54Part2_00 { file = VSC_F16StoreStation3GBU54Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation3MK83Part2_00 { file = VSC_F16StoreStation3MK83Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation3CBU87Part2_00 { file = VSC_F16StoreStation3CBU87Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation32xCBU105Part2_00 { file = VSC_F16StoreStation32xCBU105Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart2_00 { file = VSC_F16StoreStation33xAGM65BPart2_00, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart2_01 { file = VSC_F16StoreStation33xAGM65BPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_00 { file = VSC_F16StoreStation3LAU68Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_01 { file = VSC_F16StoreStation3LAU68Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_02 { file = VSC_F16StoreStation3LAU68Part2_02, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_03 { file = VSC_F16StoreStation3LAU68Part2_03, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_04 { file = VSC_F16StoreStation3LAU68Part2_04, scale = 1.0, }
+            model VSC_F16StoreStation3LAU68Part2_05 { file = VSC_F16StoreStation3LAU68Part2_05, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store3_3 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station3, specificItem = false, itemType = Base.VSCF16StoreAGM65B;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR, durability = 5,
+            model VSC_F16StoreStation3MK82Part3_00 { file = VSC_F16StoreStation3MK82Part3_00, scale = 1.0, }
+
+            model VSC_F16StoreStation3MK82AIRPart3_01 { file = VSC_F16StoreStation3MK82AIRPart3_01, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart3_00 { file = VSC_F16StoreStation33xAGM65BPart3_00, scale = 1.0, }
+            model VSC_F16StoreStation33xAGM65BPart3_01 { file = VSC_F16StoreStation33xAGM65BPart3_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCTankPylonL { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station4, specificItem = false, itemType = Base.VSCF16Pylon4, durability = 5,
+            model VSC_F16Pylon4_00 { file = VSC_F16Pylon4_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Rack4 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station4, specificItem = false, itemType = Base.VSCF16RackBRU57;Base.VSCF16RackTER9A;Base.VSCF16Rackduorack, durability = 5,
+            model VSC_F16RackStation4GBU12_00 { file = VSC_F16RackStation4GBU12_00, scale = 1.0, }
+            model VSC_F16RackStation4MK82_00 { file = VSC_F16RackStation4MK82_00, scale = 1.0, }
+            model VSC_F16RackStation4MK82AIR_00 { file = VSC_F16RackStation4MK82AIR_00, scale = 1.0, }
+            model VSC_F16RackStation4GBU54_00 { file = VSC_F16RackStation4GBU54_00, scale = 1.0, }
+            model VSC_F16RackStation4MK83_00 { file = VSC_F16RackStation4MK83_00, scale = 1.0, }
+            model VSC_F16RackStation4CBU87_00 { file = VSC_F16RackStation4CBU87_00, scale = 1.0, }
+            model VSC_F16RackStation42xCBU105_00 { file = VSC_F16RackStation42xCBU105_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store4_1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station4, specificItem = false, itemType = Base.VSCF16DIYTank370;Base.VSCF16DIYTank600;Base.VSCF16PassengerPod;Base.VSCF16PassengerPodChute;Base.VSCF16StoreAGM119;Base.VSCF16StoreAGM154A;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU24;Base.VSCF16StoreGBU31;Base.VSCF16StoreGBU54;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83;Base.VSCF16StoreMK84;Base.VSCF16StoreTank370;Base.VSCF16StoreTank600;Base.VSCF16CargoFactory370;Base.VSCF16CargoDIY370;Base.VSCF16CargoFactory600;Base.VSCF16CargoDIY600;Base.VSCF16CargoFactory370Recovered;Base.VSCF16CargoDIY370Recovered;Base.VSCF16CargoFactory600Recovered;Base.VSCF16CargoDIY600Recovered, durability = 5,
+            model VSC_F16StoreLExtTankPart1_00 { file = VSC_F16StoreLExtTankPart1_00, scale = 1.0, }
+            model VSC_F16StoreLExtTank6Part1_00 { file = VSC_F16StoreLExtTank6Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4AGM119Part1_00 { file = VSC_F16StoreStation4AGM119Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4AGM119Part1_01 { file = VSC_F16StoreStation4AGM119Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation4AGM154APart1_00 { file = VSC_F16StoreStation4AGM154APart1_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU12Part1_00 { file = VSC_F16StoreStation4GBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU12Part1_01 { file = VSC_F16StoreStation4GBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation4MK82Part1_00 { file = VSC_F16StoreStation4MK82Part1_00, scale = 1.0, }
+
+            model VSC_F16StoreStation4MK82AIRPart1_01 { file = VSC_F16StoreStation4MK82AIRPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation4GBU54Part1_00 { file = VSC_F16StoreStation4GBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4MK83Part1_00 { file = VSC_F16StoreStation4MK83Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4MK84Part1_00 { file = VSC_F16StoreStation4MK84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4CBU87Part1_00 { file = VSC_F16StoreStation4CBU87Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4CBU105Part1_00 { file = VSC_F16StoreStation4CBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation42xCBU105Part1_00 { file = VSC_F16StoreStation42xCBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU31Part1_00 { file = VSC_F16StoreStation4GBU31Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU24Part1_00 { file = VSC_F16StoreStation4GBU24Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU24Part1_01 { file = VSC_F16StoreStation4GBU24Part1_01, scale = 1.0, }
+            container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed, requireEmpty = true, }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store4_2 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station4, specificItem = false, itemType = Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU54;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83, durability = 5,
+            model VSC_F16StoreStation4GBU12Part2_00 { file = VSC_F16StoreStation4GBU12Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU12Part2_01 { file = VSC_F16StoreStation4GBU12Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation4MK82Part2_00 { file = VSC_F16StoreStation4MK82Part2_00, scale = 1.0, }
+
+            model VSC_F16StoreStation4MK82AIRPart2_01 { file = VSC_F16StoreStation4MK82AIRPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation4GBU54Part2_00 { file = VSC_F16StoreStation4GBU54Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation4MK83Part2_00 { file = VSC_F16StoreStation4MK83Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation4CBU87Part2_00 { file = VSC_F16StoreStation4CBU87Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation42xCBU105Part2_00 { file = VSC_F16StoreStation42xCBU105Part2_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store4_3 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station4, specificItem = false, itemType = Base.VSCF16StoreGBU12;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR, durability = 5,
+            model VSC_F16StoreStation4GBU12Part3_00 { file = VSC_F16StoreStation4GBU12Part3_00, scale = 1.0, }
+            model VSC_F16StoreStation4GBU12Part3_01 { file = VSC_F16StoreStation4GBU12Part3_01, scale = 1.0, }
+            model VSC_F16StoreStation4MK82Part3_00 { file = VSC_F16StoreStation4MK82Part3_00, scale = 1.0, }
+
+            model VSC_F16StoreStation4MK82AIRPart3_01 { file = VSC_F16StoreStation4MK82AIRPart3_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon5 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station5, specificItem = false, itemType = Base.VSCF16Pylon5, durability = 5,
+            model VSC_F16StoreCenterpylon_00 { file = VSC_F16StoreCenterpylon_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store5_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station5, specificItem = false, itemType = Base.VSCF16DIYTank300;Base.VSCF16StoreANALQ131;Base.VSCF16StoreANALQ184;Base.VSCF16StoreANALQ188;Base.VSCF16StoreB6112;Base.VSCF16StoreB617;Base.VSCF16StoreMXU648;Base.VSCF16StoreTank300;Base.VSCF16CargoFactory300;Base.VSCF16CargoDIY300;Base.VSCF16CargoFactory300Recovered;Base.VSCF16CargoDIY300Recovered;Base.VSCF16StoreMXU648Recovered, durability = 5,
+            model VSC_F16StoreANALQ131Part1_00 { file = VSC_F16StoreANALQ131Part1_00, scale = 1.0, }
+            model VSC_F16StoreANALQ131Part1_01 { file = VSC_F16StoreANALQ131Part1_01, scale = 1.0, }
+            model VSC_F16StoreANALQ131Part1_02 { file = VSC_F16StoreANALQ131Part1_02, scale = 1.0, }
+            model VSC_F16StoreANALQ184Part1_00 { file = VSC_F16StoreANALQ184Part1_00, scale = 1.0, }
+            model VSC_F16StoreANALQ188Part1_00 { file = VSC_F16StoreANALQ188Part1_00, scale = 1.0, }
+            model VSC_F16StoreANALQ188Part1_01 { file = VSC_F16StoreANALQ188Part1_01, scale = 1.0, }
+            model VSC_F16StoreVentralTankPart1_00 { file = VSC_F16StoreVentralTankPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation5MXU648Part1_00 { file = VSC_F16StoreStation5MXU648Part1_00, scale = 1.0, }
+
+
+            model VSC_F16StoreStation5B617Part1_02 { file = VSC_F16StoreStation5B617Part1_02, scale = 1.0, }
+            model VSC_F16StoreStation5B617Part1_03 { file = VSC_F16StoreStation5B617Part1_03, scale = 1.0, }
+            model VSC_F16StoreStation5B6112Part1_00 { file = VSC_F16StoreStation5B6112Part1_00, scale = 1.0, }
+            container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed, requireEmpty = true, }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCTankPylonR { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station6, specificItem = false, itemType = Base.VSCF16Pylon6, durability = 5,
+            model VSC_F16Pylon6_00 { file = VSC_F16Pylon6_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Rack6 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station6, specificItem = false, itemType = Base.VSCF16RackBRU57;Base.VSCF16RackTER9A;Base.VSCF16Rackduorack, durability = 5,
+            model VSC_F16RackStation6GBU12_00 { file = VSC_F16RackStation6GBU12_00, scale = 1.0, }
+            model VSC_F16RackStation6MK82_00 { file = VSC_F16RackStation6MK82_00, scale = 1.0, }
+            model VSC_F16RackStation6MK82AIR_00 { file = VSC_F16RackStation6MK82AIR_00, scale = 1.0, }
+            model VSC_F16RackStation6GBU54_00 { file = VSC_F16RackStation6GBU54_00, scale = 1.0, }
+            model VSC_F16RackStation6MK83_00 { file = VSC_F16RackStation6MK83_00, scale = 1.0, }
+            model VSC_F16RackStation6CBU87_00 { file = VSC_F16RackStation6CBU87_00, scale = 1.0, }
+            model VSC_F16RackStation62xCBU105_00 { file = VSC_F16RackStation62xCBU105_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store6_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station6, specificItem = false, itemType = Base.VSCF16DIYTank370;Base.VSCF16DIYTank600;Base.VSCF16PassengerPod;Base.VSCF16PassengerPodChute;Base.VSCF16StoreAGM119;Base.VSCF16StoreAGM154A;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU24;Base.VSCF16StoreGBU31;Base.VSCF16StoreGBU54;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83;Base.VSCF16StoreMK84;Base.VSCF16StoreTank370;Base.VSCF16StoreTank600;Base.VSCF16CargoFactory370;Base.VSCF16CargoDIY370;Base.VSCF16CargoFactory600;Base.VSCF16CargoDIY600;Base.VSCF16CargoFactory370Recovered;Base.VSCF16CargoDIY370Recovered;Base.VSCF16CargoFactory600Recovered;Base.VSCF16CargoDIY600Recovered, durability = 5,
+            model VSC_F16StoreRExtTankPart1_00 { file = VSC_F16StoreRExtTankPart1_00, scale = 1.0, }
+            model VSC_F16StoreRExtTank6Part1_00 { file = VSC_F16StoreRExtTank6Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6AGM119Part1_00 { file = VSC_F16StoreStation6AGM119Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6AGM119Part1_01 { file = VSC_F16StoreStation6AGM119Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation6AGM154APart1_00 { file = VSC_F16StoreStation6AGM154APart1_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU12Part1_00 { file = VSC_F16StoreStation6GBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU12Part1_01 { file = VSC_F16StoreStation6GBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation6MK82Part1_00 { file = VSC_F16StoreStation6MK82Part1_00, scale = 1.0, }
+
+            model VSC_F16StoreStation6MK82AIRPart1_01 { file = VSC_F16StoreStation6MK82AIRPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation6GBU54Part1_00 { file = VSC_F16StoreStation6GBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6MK83Part1_00 { file = VSC_F16StoreStation6MK83Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6MK84Part1_00 { file = VSC_F16StoreStation6MK84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6CBU87Part1_00 { file = VSC_F16StoreStation6CBU87Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6CBU105Part1_00 { file = VSC_F16StoreStation6CBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation62xCBU105Part1_00 { file = VSC_F16StoreStation62xCBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU31Part1_00 { file = VSC_F16StoreStation6GBU31Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU24Part1_00 { file = VSC_F16StoreStation6GBU24Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU24Part1_01 { file = VSC_F16StoreStation6GBU24Part1_01, scale = 1.0, }
+            container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed, requireEmpty = true, }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store6_2 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station6, specificItem = false, itemType = Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU54;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83, durability = 5,
+            model VSC_F16StoreStation6GBU12Part2_00 { file = VSC_F16StoreStation6GBU12Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU12Part2_01 { file = VSC_F16StoreStation6GBU12Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation6MK82Part2_00 { file = VSC_F16StoreStation6MK82Part2_00, scale = 1.0, }
+
+            model VSC_F16StoreStation6MK82AIRPart2_01 { file = VSC_F16StoreStation6MK82AIRPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation6GBU54Part2_00 { file = VSC_F16StoreStation6GBU54Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation6MK83Part2_00 { file = VSC_F16StoreStation6MK83Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation6CBU87Part2_00 { file = VSC_F16StoreStation6CBU87Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation62xCBU105Part2_00 { file = VSC_F16StoreStation62xCBU105Part2_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store6_3 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station6, specificItem = false, itemType = Base.VSCF16StoreGBU12;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR, durability = 5,
+            model VSC_F16StoreStation6GBU12Part3_00 { file = VSC_F16StoreStation6GBU12Part3_00, scale = 1.0, }
+            model VSC_F16StoreStation6GBU12Part3_01 { file = VSC_F16StoreStation6GBU12Part3_01, scale = 1.0, }
+            model VSC_F16StoreStation6MK82Part3_00 { file = VSC_F16StoreStation6MK82Part3_00, scale = 1.0, }
+
+            model VSC_F16StoreStation6MK82AIRPart3_01 { file = VSC_F16StoreStation6MK82AIRPart3_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon7 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station7, specificItem = false, itemType = Base.VSCF16Pylon7, durability = 5,
+            model VSC_F16Pylon7_00 { file = VSC_F16Pylon7_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Rack7 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station7, specificItem = false, itemType = Base.VSCF16RackBRU57;Base.VSCF16RackTER9A;Base.VSCF16Rackduorack;Base.VSCF16Racktriracksmall, durability = 5,
+            model VSC_F16RackStation72xGBU12_00 { file = VSC_F16RackStation72xGBU12_00, scale = 1.0, }
+            model VSC_F16RackStation7MK82_00 { file = VSC_F16RackStation7MK82_00, scale = 1.0, }
+            model VSC_F16RackStation7MK82AIR_00 { file = VSC_F16RackStation7MK82AIR_00, scale = 1.0, }
+            model VSC_F16RackStation7GBU54_00 { file = VSC_F16RackStation7GBU54_00, scale = 1.0, }
+            model VSC_F16RackStation7MK83_00 { file = VSC_F16RackStation7MK83_00, scale = 1.0, }
+            model VSC_F16RackStation7CBU87_00 { file = VSC_F16RackStation7CBU87_00, scale = 1.0, }
+            model VSC_F16RackStation72xCBU105_00 { file = VSC_F16RackStation72xCBU105_00, scale = 1.0, }
+            model VSC_F16RackStation73xAGM65B_00 { file = VSC_F16RackStation73xAGM65B_00, scale = 1.0, }
+            model VSC_F16RackStation7LAU68_00 { file = VSC_F16RackStation7LAU68_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store7_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station7, specificItem = false, itemType = Base.VSCF16StoreAGM119;Base.VSCF16StoreAGM154A;Base.VSCF16StoreAGM158;Base.VSCF16StoreAGM65B;Base.VSCF16StoreAGM65D;Base.VSCF16StoreAGM84;Base.VSCF16StoreAGM88;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM7F;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreANALQ188;Base.VSCF16StoreB6112;Base.VSCF16StoreB617;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU24;Base.VSCF16StoreGBU31;Base.VSCF16StoreGBU54;Base.VSCF16StoreLAU68;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83;Base.VSCF16StoreMK84;Base.VSCF16StoreMXU648;Base.VSCF16StoreMXU648Recovered, durability = 5,
+            model VSC_F16StoreStation7AIM120BPart1_00 { file = VSC_F16StoreStation7AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9LPart1_00 { file = VSC_F16StoreStation7AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9LPart1_01 { file = VSC_F16StoreStation7AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9MPart1_00 { file = VSC_F16StoreStation7AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9MPart1_01 { file = VSC_F16StoreStation7AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9XPart1_00 { file = VSC_F16StoreStation7AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AIM9XPart1_01 { file = VSC_F16StoreStation7AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AIM7FPart1_00 { file = VSC_F16StoreStation7AIM7FPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AIM7FPart1_01 { file = VSC_F16StoreStation7AIM7FPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation72xGBU12Part1_00 { file = VSC_F16StoreStation72xGBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation72xGBU12Part1_01 { file = VSC_F16StoreStation72xGBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation7GBU12Part1_00 { file = VSC_F16StoreStation7GBU12Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7GBU12Part1_01 { file = VSC_F16StoreStation7GBU12Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation7MK82Part1_00 { file = VSC_F16StoreStation7MK82Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation71xMK82Part1_00 { file = VSC_F16StoreStation71xMK82Part1_00, scale = 1.0, }
+
+            model VSC_F16StoreStation7MK82AIRPart1_01 { file = VSC_F16StoreStation7MK82AIRPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7GBU54Part1_00 { file = VSC_F16StoreStation7GBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation71xGBU54Part1_00 { file = VSC_F16StoreStation71xGBU54Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7MK83Part1_00 { file = VSC_F16StoreStation7MK83Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7MK84Part1_00 { file = VSC_F16StoreStation7MK84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7CBU87Part1_00 { file = VSC_F16StoreStation7CBU87Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7CBU105Part1_00 { file = VSC_F16StoreStation7CBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation72xCBU105Part1_00 { file = VSC_F16StoreStation72xCBU105Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart1_00 { file = VSC_F16StoreStation73xAGM65BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart1_01 { file = VSC_F16StoreStation73xAGM65BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AGM65DPart1_00 { file = VSC_F16StoreStation7AGM65DPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AGM65DPart1_01 { file = VSC_F16StoreStation7AGM65DPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AGM84Part1_00 { file = VSC_F16StoreStation7AGM84Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AGM88Part1_00 { file = VSC_F16StoreStation7AGM88Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AGM119Part1_00 { file = VSC_F16StoreStation7AGM119Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AGM119Part1_01 { file = VSC_F16StoreStation7AGM119Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation7AGM154APart1_00 { file = VSC_F16StoreStation7AGM154APart1_00, scale = 1.0, }
+            model VSC_F16StoreStation7AGM158Part1_00 { file = VSC_F16StoreStation7AGM158Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_00 { file = VSC_F16StoreStation7LAU68Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_01 { file = VSC_F16StoreStation7LAU68Part1_01, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_02 { file = VSC_F16StoreStation7LAU68Part1_02, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_03 { file = VSC_F16StoreStation7LAU68Part1_03, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_04 { file = VSC_F16StoreStation7LAU68Part1_04, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part1_05 { file = VSC_F16StoreStation7LAU68Part1_05, scale = 1.0, }
+            model VSC_F16StoreStation7GBU31Part1_00 { file = VSC_F16StoreStation7GBU31Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7GBU24Part1_00 { file = VSC_F16StoreStation7GBU24Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7GBU24Part1_01 { file = VSC_F16StoreStation7GBU24Part1_01, scale = 1.0, }
+
+
+            model VSC_F16StoreStation7B617Part1_02 { file = VSC_F16StoreStation7B617Part1_02, scale = 1.0, }
+            model VSC_F16StoreStation7B617Part1_03 { file = VSC_F16StoreStation7B617Part1_03, scale = 1.0, }
+            model VSC_F16StoreStation7B6112Part1_00 { file = VSC_F16StoreStation7B6112Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7MXU648Part1_00 { file = VSC_F16StoreStation7MXU648Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7ANALQ188Part1_00 { file = VSC_F16StoreStation7ANALQ188Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation7ANALQ188Part1_01 { file = VSC_F16StoreStation7ANALQ188Part1_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store7_2 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station7, specificItem = false, itemType = Base.VSCF16StoreAGM65B;Base.VSCF16StoreCBU105;Base.VSCF16StoreCBU87;Base.VSCF16StoreGBU12;Base.VSCF16StoreGBU54;Base.VSCF16StoreLAU68;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR;Base.VSCF16StoreMK83, durability = 5,
+            model VSC_F16StoreStation72xGBU12Part2_00 { file = VSC_F16StoreStation72xGBU12Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation72xGBU12Part2_01 { file = VSC_F16StoreStation72xGBU12Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation7MK82Part2_00 { file = VSC_F16StoreStation7MK82Part2_00, scale = 1.0, }
+
+            model VSC_F16StoreStation7MK82AIRPart2_01 { file = VSC_F16StoreStation7MK82AIRPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation7GBU54Part2_00 { file = VSC_F16StoreStation7GBU54Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation7MK83Part2_00 { file = VSC_F16StoreStation7MK83Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation7CBU87Part2_00 { file = VSC_F16StoreStation7CBU87Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation72xCBU105Part2_00 { file = VSC_F16StoreStation72xCBU105Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart2_00 { file = VSC_F16StoreStation73xAGM65BPart2_00, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart2_01 { file = VSC_F16StoreStation73xAGM65BPart2_01, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_00 { file = VSC_F16StoreStation7LAU68Part2_00, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_01 { file = VSC_F16StoreStation7LAU68Part2_01, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_02 { file = VSC_F16StoreStation7LAU68Part2_02, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_03 { file = VSC_F16StoreStation7LAU68Part2_03, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_04 { file = VSC_F16StoreStation7LAU68Part2_04, scale = 1.0, }
+            model VSC_F16StoreStation7LAU68Part2_05 { file = VSC_F16StoreStation7LAU68Part2_05, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store7_3 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station7, specificItem = false, itemType = Base.VSCF16StoreAGM65B;Base.VSCF16StoreMK82;Base.VSCF16StoreMK82AIR, durability = 5,
+            model VSC_F16StoreStation7MK82Part3_00 { file = VSC_F16StoreStation7MK82Part3_00, scale = 1.0, }
+
+            model VSC_F16StoreStation7MK82AIRPart3_01 { file = VSC_F16StoreStation7MK82AIRPart3_01, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart3_00 { file = VSC_F16StoreStation73xAGM65BPart3_00, scale = 1.0, }
+            model VSC_F16StoreStation73xAGM65BPart3_01 { file = VSC_F16StoreStation73xAGM65BPart3_01, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon8 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station8, specificItem = false, itemType = Base.VSCF16Pylon8, durability = 5,
+            model VSC_F16Pylon8_00 { file = VSC_F16Pylon8_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store8_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station8, specificItem = false, itemType = Base.VSCF16StoreACMIpod;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreCATM120B;Base.VSCF16StoreCATM9L, durability = 5,
+            model VSC_F16StoreStation8AIM9LPart1_00 { file = VSC_F16StoreStation8AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8AIM9LPart1_01 { file = VSC_F16StoreStation8AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation8AIM9MPart1_00 { file = VSC_F16StoreStation8AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8AIM9MPart1_01 { file = VSC_F16StoreStation8AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation8AIM9XPart1_00 { file = VSC_F16StoreStation8AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8AIM9XPart1_01 { file = VSC_F16StoreStation8AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation8AIM120BPart1_00 { file = VSC_F16StoreStation8AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8CATM9LPart1_00 { file = VSC_F16StoreStation8CATM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8CATM120BPart1_00 { file = VSC_F16StoreStation8CATM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation8CATM120BPart1_01 { file = VSC_F16StoreStation8CATM120BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation8ACMIpodPart1_00 { file = VSC_F16StoreStation8ACMIpodPart1_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon9 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station9, specificItem = false, itemType = Base.VSCF16Pylon9, durability = 5,
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store9_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station9, specificItem = false, itemType = Base.VSCF16StoreACMIpod;Base.VSCF16StoreAIM120B;Base.VSCF16StoreAIM9L;Base.VSCF16StoreAIM9M;Base.VSCF16StoreAIM9X;Base.VSCF16StoreANT17;Base.VSCF16StoreCATM120B;Base.VSCF16StoreCATM9L;Base.VSCF16StoreSmokewinderB;Base.VSCF16StoreSmokewinderG;Base.VSCF16StoreSmokewinderR;Base.VSCF16StoreSmokewinderW, durability = 5,
+            model VSC_F16StoreStation9AIM9LPart1_00 { file = VSC_F16StoreStation9AIM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9AIM9LPart1_01 { file = VSC_F16StoreStation9AIM9LPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation9AIM9MPart1_00 { file = VSC_F16StoreStation9AIM9MPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9AIM9MPart1_01 { file = VSC_F16StoreStation9AIM9MPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation9AIM9XPart1_00 { file = VSC_F16StoreStation9AIM9XPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9AIM9XPart1_01 { file = VSC_F16StoreStation9AIM9XPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation9CATM9LPart1_00 { file = VSC_F16StoreStation9CATM9LPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9ANT17Part1_00 { file = VSC_F16StoreStation9ANT17Part1_00, scale = 1.0, }
+            model VSC_F16StoreStation9AIM120BPart1_00 { file = VSC_F16StoreStation9AIM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9CATM120BPart1_00 { file = VSC_F16StoreStation9CATM120BPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9CATM120BPart1_01 { file = VSC_F16StoreStation9CATM120BPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation9SmokewinderRPart1_00 { file = VSC_F16StoreStation9SmokewinderRPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9SmokewinderGPart1_00 { file = VSC_F16StoreStation9SmokewinderGPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9SmokewinderBPart1_00 { file = VSC_F16StoreStation9SmokewinderBPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9SmokewinderWPart1_00 { file = VSC_F16StoreStation9SmokewinderWPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation9ACMIpodPart1_00 { file = VSC_F16StoreStation9ACMIpodPart1_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon10 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station10, specificItem = false, itemType = Base.VSCF16Pylon10, durability = 5,
+            model VSC_F16StorePodpylonright_00 { file = VSC_F16StorePodpylonright_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store10_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station10, specificItem = false, itemType = Base.VSCF16StoreHARMts;Base.VSCF16StoreLANTIRNtarget;Base.VSCF16StoreLITENINGat;Base.VSCF16StoreLegionPodirst;Base.VSCF16StoreSniperATP, durability = 5,
+            model VSC_F16StoreStation10SniperATPPart1_00 { file = VSC_F16StoreStation10SniperATPPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation10SniperATPPart1_01 { file = VSC_F16StoreStation10SniperATPPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation10SniperATPPart1_02 { file = VSC_F16StoreStation10SniperATPPart1_02, scale = 1.0, }
+            model VSC_F16StoreStation10LANTIRNtargetPart1_00 { file = VSC_F16StoreStation10LANTIRNtargetPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation10LANTIRNtargetPart1_01 { file = VSC_F16StoreStation10LANTIRNtargetPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation10LITENINGatPart1_00 { file = VSC_F16StoreStation10LITENINGatPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation10LITENINGatPart1_01 { file = VSC_F16StoreStation10LITENINGatPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation10LegionPodirstPart1_00 { file = VSC_F16StoreStation10LegionPodirstPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation10HARMtsPart1_00 { file = VSC_F16StoreStation10HARMtsPart1_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon11 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station11, specificItem = false, itemType = Base.VSCF16Pylon11, durability = 5,
+            model VSC_F16StorePodpylonleft_00 { file = VSC_F16StorePodpylonleft_00, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store11_1 { category = VSCF16Underwing, mechanicArea = Left, area = VSCF16Station11, specificItem = false, itemType = Base.VSCF16StoreHARMts;Base.VSCF16StoreLANTIRNnav;Base.VSCF16StoreSniperATP, durability = 5,
+            model VSC_F16StoreStation11LANTIRNnavPart1_00 { file = VSC_F16StoreStation11LANTIRNnavPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation11HARMtsPart1_00 { file = VSC_F16StoreStation11HARMtsPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation11SniperATPPart1_00 { file = VSC_F16StoreStation11SniperATPPart1_00, scale = 1.0, }
+            model VSC_F16StoreStation11SniperATPPart1_01 { file = VSC_F16StoreStation11SniperATPPart1_01, scale = 1.0, }
+            model VSC_F16StoreStation11SniperATPPart1_02 { file = VSC_F16StoreStation11SniperATPPart1_02, scale = 1.0, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Pylon12 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station12, specificItem = false, itemType = Base.VSCF16Pylon12, durability = 5,
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed,  }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        part VSCF16Store12_1 { category = VSCF16Underwing, mechanicArea = Right, area = VSCF16Station12, specificItem = false, itemType = Base.VSCF16StoreTankCFT450, durability = 5,
+            model VSC_F16StoreCFTTanksPart1_00 { file = VSC_F16StoreCFTTanksPart1_00, scale = 1.0, }
+            container { contentType = Gasoline, conditionAffectsCapacity = false, test = Vehicles.ContainerAccess.GasTank, }
+            table install { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.installTest, complete = F16.Stores.changed,  }
+            table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, equip = primary, } } time = 300, skills = Mechanics:4, recipes = Basic Mechanics, test = F16.Stores.uninstallTest, complete = F16.Stores.changed, requireEmpty = true, }
+            lua { create = F16.Stores.create, init = F16.Stores.init, }
+        }
+        area VSCF16Station1 { xywh = 4.900 -0.5 1.0 1.0, }
+        area VSCF16Station2 { xywh = 3.700 -0.5 1.0 1.0, }
+        area VSCF16Station3 { xywh = 2.900 -0.5 1.0 1.0, }
+        area VSCF16Station4 { xywh = 1.650 -0.5 1.0 1.0, }
+        area VSCF16Station5 { xywh = 0.000 -0.5 1.0 1.0, }
+        area VSCF16Station6 { xywh = -1.650 -0.5 1.0 1.0, }
+        area VSCF16Station7 { xywh = -2.900 -0.5 1.0 1.0, }
+        area VSCF16Station8 { xywh = -3.700 -0.5 1.0 1.0, }
+        area VSCF16Station9 { xywh = -4.900 -0.5 1.0 1.0, }
+        area VSCF16Station10 { xywh = -0.700 -0.5 1.0 1.0, }
+        area VSCF16Station11 { xywh = 0.700 -0.5 1.0 1.0, }
+        area VSCF16Station12 { xywh = 0.000 -0.5 1.0 1.0, }
+        part SeatRearLeft { category = nodisplay, area = VSCF16PodLeft, itemType = Base.VSCF16PodSeatProxy,
+            container { seat = RearLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, }
+            lua { init = F16.PassengerPods.init, }
+        }
+        part VSCF16PodDoorLeft { category = nodisplay, area = VSCF16PodLeft, itemType = Base.VSCF16PodDoorProxy,
+            door {} lua { init = F16.PassengerPods.init, }
+        }
+        passenger RearLeft { showPassenger = false, hasRoof = true, door = VSCF16PodDoorLeft, area = VSCF16PodLeft,
+            position inside { offset = 1.63 -1.0 0.8, rotate = 0 0 0, }
+            position outside { offset = 2.5 -1.78 0.8, rotate = 0 0 0, }
+        }
+        area VSCF16PodLeft { xywh = 2.5 0.8 0.8 1.0, }
+        part SeatRearRight { category = nodisplay, area = VSCF16PodRight, itemType = Base.VSCF16PodSeatProxy,
+            container { seat = RearRight, capacity = 0, test = Vehicles.ContainerAccess.Seat, }
+            lua { init = F16.PassengerPods.init, }
+        }
+        part VSCF16PodDoorRight { category = nodisplay, area = VSCF16PodRight, itemType = Base.VSCF16PodDoorProxy,
+            door {} lua { init = F16.PassengerPods.init, }
+        }
+        passenger RearRight { showPassenger = false, hasRoof = true, door = VSCF16PodDoorRight, area = VSCF16PodRight,
+            position inside { offset = -1.63 -1.0 0.8, rotate = 0 0 0, }
+            position outside { offset = -2.5 -1.78 0.8, rotate = 0 0 0, }
+        }
+        area VSCF16PodRight { xywh = -2.5 0.8 0.8 1.0, }
+        /* END DETACHABLE STORES */
+        /* BEGIN HUD */
+        part VSCHUD1 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDspeed1_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDspeed1_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDspeed1_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDspeed1_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDspeed1_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDspeed1_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDspeed1_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDspeed1_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDspeed1_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDspeed1_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDspeed1_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDspeed1_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDspeed1_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDspeed1_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDspeed1_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDspeed1_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDspeed1_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDspeed1_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDspeed1_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDspeed1_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD2 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDspeed2_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDspeed2_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDspeed2_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDspeed2_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDspeed2_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDspeed2_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDspeed2_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDspeed2_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDspeed2_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDspeed2_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDspeed2_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDspeed2_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDspeed2_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDspeed2_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDspeed2_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDspeed2_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDspeed2_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDspeed2_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDspeed2_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDspeed2_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD3 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDspeed3_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDspeed3_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDspeed3_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDspeed3_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDspeed3_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDspeed3_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDspeed3_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDspeed3_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDspeed3_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDspeed3_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDspeed3_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDspeed3_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDspeed3_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDspeed3_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDspeed3_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDspeed3_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDspeed3_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDspeed3_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDspeed3_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDspeed3_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD4 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDspeed4_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDspeed4_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDspeed4_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDspeed4_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDspeed4_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDspeed4_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDspeed4_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDspeed4_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDspeed4_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDspeed4_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDspeed4_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDspeed4_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDspeed4_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDspeed4_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDspeed4_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDspeed4_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDspeed4_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDspeed4_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDspeed4_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDspeed4_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD5 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude1_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude1_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude1_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude1_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude1_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude1_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude1_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude1_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude1_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude1_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude1_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude1_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude1_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude1_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude1_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude1_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude1_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude1_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude1_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude1_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD6 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude2_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude2_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude2_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude2_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude2_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude2_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude2_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude2_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude2_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude2_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude2_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude2_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude2_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude2_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude2_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude2_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude2_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude2_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude2_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude2_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD7 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude3_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude3_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude3_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude3_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude3_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude3_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude3_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude3_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude3_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude3_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude3_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude3_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude3_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude3_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude3_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude3_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude3_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude3_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude3_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude3_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD8 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude4_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude4_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude4_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude4_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude4_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude4_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude4_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude4_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude4_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude4_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude4_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude4_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude4_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude4_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude4_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude4_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude4_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude4_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude4_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude4_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD9 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude5_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude5_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude5_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude5_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude5_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude5_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude5_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude5_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude5_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude5_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude5_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude5_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude5_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude5_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude5_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude5_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude5_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude5_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude5_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude5_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD10 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDaltitude6_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDaltitude6_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDaltitude6_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDaltitude6_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDaltitude6_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDaltitude6_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDaltitude6_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDaltitude6_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDaltitude6_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDaltitude6_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDaltitude6_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDaltitude6_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDaltitude6_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDaltitude6_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDaltitude6_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDaltitude6_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDaltitude6_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDaltitude6_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDaltitude6_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDaltitude6_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD11 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDheading1_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDheading1_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDheading1_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDheading1_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDheading1_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDheading1_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDheading1_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDheading1_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDheading1_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDheading1_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDheading1_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDheading1_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDheading1_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDheading1_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDheading1_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDheading1_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDheading1_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDheading1_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDheading1_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDheading1_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD12 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDheading2_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDheading2_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDheading2_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDheading2_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDheading2_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDheading2_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDheading2_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDheading2_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDheading2_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDheading2_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDheading2_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDheading2_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDheading2_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDheading2_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDheading2_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDheading2_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDheading2_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDheading2_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDheading2_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDheading2_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD13 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDheading3_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDheading3_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDheading3_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDheading3_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDheading3_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDheading3_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDheading3_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDheading3_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDheading3_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDheading3_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDheading3_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDheading3_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDheading3_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDheading3_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDheading3_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDheading3_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDheading3_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDheading3_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDheading3_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDheading3_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD14 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDalpha1_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDalpha1_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDalpha1_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDalpha1_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDalpha1_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDalpha1_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDalpha1_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDalpha1_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDalpha1_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDalpha1_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDalpha1_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDalpha1_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDalpha1_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDalpha1_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDalpha1_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDalpha1_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDalpha1_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDalpha1_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDalpha1_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDalpha1_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD15 { category = nodisplay,
+            model d0Day { file = VSC_F16HUDalpha2_0Day, scale = 1, }
+            model d0Night { file = VSC_F16HUDalpha2_0Night, scale = 1, }
+            model d1Day { file = VSC_F16HUDalpha2_1Day, scale = 1, }
+            model d1Night { file = VSC_F16HUDalpha2_1Night, scale = 1, }
+            model d2Day { file = VSC_F16HUDalpha2_2Day, scale = 1, }
+            model d2Night { file = VSC_F16HUDalpha2_2Night, scale = 1, }
+            model d3Day { file = VSC_F16HUDalpha2_3Day, scale = 1, }
+            model d3Night { file = VSC_F16HUDalpha2_3Night, scale = 1, }
+            model d4Day { file = VSC_F16HUDalpha2_4Day, scale = 1, }
+            model d4Night { file = VSC_F16HUDalpha2_4Night, scale = 1, }
+            model d5Day { file = VSC_F16HUDalpha2_5Day, scale = 1, }
+            model d5Night { file = VSC_F16HUDalpha2_5Night, scale = 1, }
+            model d6Day { file = VSC_F16HUDalpha2_6Day, scale = 1, }
+            model d6Night { file = VSC_F16HUDalpha2_6Night, scale = 1, }
+            model d7Day { file = VSC_F16HUDalpha2_7Day, scale = 1, }
+            model d7Night { file = VSC_F16HUDalpha2_7Night, scale = 1, }
+            model d8Day { file = VSC_F16HUDalpha2_8Day, scale = 1, }
+            model d8Night { file = VSC_F16HUDalpha2_8Night, scale = 1, }
+            model d9Day { file = VSC_F16HUDalpha2_9Day, scale = 1, }
+            model d9Night { file = VSC_F16HUDalpha2_9Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD16 { category = nodisplay,
+            model Day { file = VSC_F16HUDFixedDay, scale = 1, }
+            model Night { file = VSC_F16HUDFixedNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD17 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN80Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN80Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD18 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN70Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN70Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD19 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN60Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN60Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD20 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN50Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN50Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD21 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN40Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN40Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD22 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN30Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN30Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD23 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN20Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN20Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD24 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitchN10Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitchN10Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD25 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch0Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch0Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD26 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch10Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch10Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD27 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch20Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch20Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD28 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch30Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch30Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD29 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch40Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch40Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD30 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch50Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch50Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD31 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch60Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch60Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD32 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch70Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch70Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD33 { category = nodisplay,
+            model Day { file = VSC_F16HUDPitch80Day, scale = 1, }
+            model Night { file = VSC_F16HUDPitch80Night, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD34 { category = nodisplay,
+            model Day { file = VSC_F16HUDPathDay, scale = 1, }
+            model Night { file = VSC_F16HUDPathNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD35 { category = nodisplay,
+            model Day { file = VSC_F16HUDBankDay, scale = 1, }
+            model Night { file = VSC_F16HUDBankNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD36 { category = nodisplay,
+            model Day { file = VSC_F16HUDnegativeAltitudeDay, scale = 1, }
+            model Night { file = VSC_F16HUDnegativeAltitudeNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD37 { category = nodisplay,
+            model Day { file = VSC_F16HUDnegativeAlphaDay, scale = 1, }
+            model Night { file = VSC_F16HUDnegativeAlphaNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        part VSCHUD38 { category = nodisplay,
+            model Day { file = VSC_F16HUDGunDay, scale = 1, }
+            model Night { file = VSC_F16HUDGunNight, scale = 1, }
+            lua { create = VSC.CockpitHUD.init, init = VSC.CockpitHUD.init, } }
+        /* END HUD */
+        /* BEGIN ALTIMETER */
+        part VSCGaugeAirframe_Detail04NoSeat_Alt_needleb { category = nodisplay, model pose { file = VSC_F16Airframe_Detail04NoSeat_Alt_needleb, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail04NoSeat_Alt_negativflag { category = nodisplay, model pose { file = VSC_F16Airframe_Detail04NoSeat_Alt_negativflag, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail04NoSeat_Alt_below1000flag { category = nodisplay, model pose { file = VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail04NoSeat_Alt_below10000flag { category = nodisplay, model pose { file = VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail10_Alt_needlew { category = nodisplay, model pose { file = VSC_F16Airframe_Detail10_Alt_needlew, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum10 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum10, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum11 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum11, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum12 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum12, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum13 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum13, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum14 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum14, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum15 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum15, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum16 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum16, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum17 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum17, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum18 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum18, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum19 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum19, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum20 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum20, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum21 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum21, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum22 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum22, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum23 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum23, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum24 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum24, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum25 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum25, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum26 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum26, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum27 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum27, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum28 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum28, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum29 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum29, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum30 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum30, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum31 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum31, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum32 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum32, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum33 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum33, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum34 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum34, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum35 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum35, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum36 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum36, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum37 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum37, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum38 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum38, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeAirframe_Detail11NoSeat_Alt_drum39 { category = nodisplay, model pose { file = VSC_F16Airframe_Detail11NoSeat_Alt_drum39, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_needlebDay { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_needlebDay, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_needlebNight { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_needlebNight, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_negativflagDay { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_negativflagDay, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_negativflagNight { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_negativflagNight, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_below1000flagDay { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_below1000flagDay, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_below1000flagNight { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_below1000flagNight, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_below10000flagDay { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_below10000flagDay, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail04_Alt_below10000flagNight { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail04_Alt_below10000flagNight, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail10_Alt_needlewDay { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail10_Alt_needlewDay, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail10_Alt_needlewNight { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail10_Alt_needlewNight, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum10Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum10Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum10Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum10Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum11Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum11Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum11Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum11Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum12Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum12Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum12Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum12Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum13Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum13Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum13Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum13Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum14Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum14Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum14Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum14Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum15Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum15Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum15Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum15Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum16Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum16Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum16Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum16Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum17Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum17Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum17Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum17Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum18Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum18Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum18Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum18Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum19Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum19Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum19Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum19Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum20Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum20Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum20Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum20Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum21Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum21Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum21Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum21Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum22Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum22Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum22Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum22Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum23Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum23Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum23Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum23Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum24Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum24Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum24Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum24Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum25Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum25Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum25Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum25Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum26Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum26Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum26Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum26Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum27Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum27Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum27Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum27Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum28Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum28Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum28Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum28Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum29Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum29Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum29Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum29Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum30Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum30Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum30Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum30Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum31Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum31Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum31Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum31Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum32Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum32Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum32Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum32Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum33Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum33Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum33Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum33Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum34Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum34Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum34Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum34Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum35Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum35Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum35Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum35Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum36Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum36Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum36Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum36Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum37Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum37Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum37Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum37Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum38Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum38Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum38Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum38Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum39Day { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum39Day, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        part VSCGaugeInstrumentGlow_Detail11_Alt_drum39Night { category = nodisplay, model pose { file = VSC_F16InstrumentGlow_Detail11_Alt_drum39Night, scale = 1.0, } lua { create = F16.MotionParts.init, init = F16.MotionParts.init, } }
+        /* END ALTIMETER */
+        template! = PassengerCommon,
+        /* BEGIN GENERATED INNER WING COLLISION */
+        useChassisPhysicsCollision = false,
+        physics box { offset = 0.000000 0.060000 -2.450000, extents = 1.500000 2.680000 3.100000, rotate = 0 0 0, }
+        physics box { offset = 0.000000 0.000000 1.000000, extents = 1.500000 2.800000 3.800000, rotate = 0 0 0, }
+        physics box { offset = 0.000000 0.000000 3.100000, extents = 1.050000 2.600000 0.400000, rotate = 0 0 0, }
+        physics box { offset = 0.000000 0.000000 3.500000, extents = 0.550000 2.200000 0.400000, rotate = 0 0 0, }
+        physics box { offset = 0.000000 0.000000 3.850000, extents = 0.200000 1.800000 0.300000, rotate = 0 0 0, }
+        physics box { offset = 1.225000 0.080000 -0.350000, extents = 1.050000 0.400000 3.600000, rotate = 0 0 0, }
+        physics box { offset = -1.225000 0.080000 -0.350000, extents = 1.050000 0.400000 3.600000, rotate = 0 0 0, }
+        /* END GENERATED INNER WING COLLISION */
+        area TireFrontLeft { xywh = -0.3 3.02 0.6 0.6, }
+        area TireRearLeft { xywh = -1.5 -0.56 0.6 0.6, }
+        area TireRearRight { xywh = 1.5 -0.56 0.6 0.6, }
+        area VSCF16Nose { xywh = 0 6.0 1.2 1.2, }
+        area Engine { xywh = 0 -5.7 1.2 1.2, }
+        area VSCF16AmmoService { xywh = -1.05 1.8 0.9 1.2, }
+        area VSCF16AmmoLeft { xywh = 1.05 3.1 0.9 1.4, }
+        area GasTank { xywh = 1.0 -1.0 1.0 1.0, }
+        /* Aircraft structural resistance: gameplay estimates, not armour ratings. */
+        part Engine { durability = 20, }
+        part EngineDoor { durability = 15, }
+        part GasTank { durability = 12, }
+        part VSCF16TankCasing { durability = 12, }
+        part VSCF16Gun { durability = 15, }
+        part VSCF16GunAmmo { durability = 10, }
+        part VSCF16Canopy { durability = 4, }
+        part SeatFrontLeft { durability = 8, }
+        part Battery { durability = 4, }
+        part Radio { durability = 3, }
+        part HeadlightLeft { durability = 1, }
+        part HeadlightRight { durability = 1, }
+        part TireFrontLeft { durability = 4, }
+        part TireRearLeft { durability = 4, }
+        part TireRearRight { durability = 4, }
+        part SuspensionFrontLeft { durability = 12, }
+        part SuspensionRearLeft { durability = 12, }
+        part SuspensionRearRight { durability = 12, }
+        part BrakeRearLeft { durability = 6, }
+        part BrakeRearRight { durability = 6, }
+        part VSCF16Radome { durability = 2, }
+        part VSCF16Radar { durability = 3, }
+        part VSCF16Tailhook { durability = 12, }
+        part VSCEjectionSafety { category = nodisplay, model safe { file = VSC_F16EjectionPinSafe, offset = 0 -0.22 4.5, } lua { create = F16.EjectionSafety.source, init = F16.EjectionSafety.source, } }
+        area SeatFrontLeft { xywh = 1.8 4.1 1.8 2.0, }
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "source": "VSC_F16Block40",
+  "upwardNormalMinimum": 0.5,
+  "counts": {
+    "LeftUpperAileron": 90,
+    "LeftUpperFlap": 256,
+    "LeftUpperHorizonTail": 9,
+    "LeftUpperLef": 363,
+    "LeftUpperSpeedbrake": 2,
+    "RadarDomeTop": 1517,
+    "RightUpperAileron": 90,
+    "RightUpperFlap": 256,
+    "RightUpperHorizonTail": 7,
+    "RightUpperLef": 363,
+    "RightUpperSpeedbrake": 2,
+    "WingTips": 20
+  },
+  "walkTriangles": 1537,
+  "noStepTriangles": 1438
+}

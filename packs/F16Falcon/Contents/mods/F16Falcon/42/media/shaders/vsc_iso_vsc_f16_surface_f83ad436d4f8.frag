@@ -1,0 +1,6 @@
+#version 330
+// Generated source material data. Shared lighting is owned by Core.
+vec2 materialResponse(vec2 uv) {
+    return vec2(0.50000000,64.00000000);
+}
+#include "vsc_iso_surface_fragment"
