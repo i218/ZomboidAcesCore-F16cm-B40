@@ -1,5 +1,12 @@
 [h1]F-16 Falcon — 0.0.194[/h1]
 
+[h2]Core dependency[/h2]
 [list]
-[*]Updated the aircraft dependency to the new Project Aces Core Mod ID, ProjectAcesCore. The F-16 keeps its existing Mod ID.
+[*]Updated the required Core Mod ID and load order to [b]ProjectAcesCore[/b]. The F-16 Mod ID remains F16Falcon.
+[*]When updating an existing save, enable Project Aces Core in that save's mod list. On a dedicated server, replace VehicleSystemsCore with ProjectAcesCore in Mods= and keep F16Falcon enabled.
+[/list]
+
+[h2]Documentation[/h2]
+[list]
+[*]Added a [url=https://github.com/i218/ZomboidAcesCore-F16cm-B40/wiki]GitHub Wiki[/url] with the pilot guide, all 12 equipment stations, and reference pages for ammunition, cargo, and maintenance.
 [/list]
