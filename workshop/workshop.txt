@@ -127,3 +127,7 @@ description=
 description=Smokewinder pods now leave red, green, blue or white smoke. Toggle them in the aircraft menu; airflow is required and the mixture is limited.
 description=
 description=English, Russian and Simplified Chinese. Controls and stores: MENU > Operator manual.
+description=
+description=[h2]Workshop ID / Mod ID[/h2]
+description=Workshop ID: [b]3824481785[/b]
+description=Mod ID: [b]F16Falcon[/b]
