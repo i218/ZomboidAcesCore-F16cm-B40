@@ -1,0 +1,1 @@
+module Base { model VSC_F16DetachedMXU648 { mesh = VSC_F16DetachedMXU648, texture = Vehicles/VSC_F16StoreMapc2c943da392b, shader = vsc_surface, static = true, invertX = true, scale = 1.0, } }

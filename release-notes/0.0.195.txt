@@ -1,0 +1,6 @@
+[h1]F-16CM Block 40 — 0.0.195[/h1]
+[list]
+[*]Pilot card now covers USB flightsticks, throttle pickup, rudder pedals and independent toe brakes. Find all assignments in Project Aces Core — Controls.
+[*]With Core 0.0.235, each cockpit pedal follows its own brake input. The regular brake still moves both pedals.
+[*]USB flight hardware requires Zombie Buddy and Aces Core - Java. Keyboard and gamepad remain available with Core alone.
+[/list]

@@ -1,0 +1,7 @@
+module Base {
+ model VSC_F16ItemM61A1 { mesh = VSC_F16ItemM61A1, texture = VSC_F16ItemM61A1, static = true, scale = 1.0, }
+ model VSC_F16Item20x102 { mesh = VSC_F16Item20x102, texture = VSC_F16Item20x102, static = true, scale = 1.0, }
+ model VSC_F16Item20Belt { mesh = VSC_F16Item20Belt, texture = VSC_F16Item20Belt, static = true, scale = 1.0, }
+ model VSC_F16Item20Box { mesh = VSC_F16Item20Box, texture = VSC_F16Item20Box, static = true, scale = 1.0, }
+ model VSC_F16Item20Carton { mesh = VSC_F16Item20Carton, texture = VSC_F16Item20Carton, static = true, scale = 1.0, }
+}

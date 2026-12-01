@@ -1,0 +1,3 @@
+module Base {
+ model VSC_F16ServiceStencils { mesh = VSC_F16ServiceStencils, texture = Vehicles/VSC_F16ServiceStencils, shader = vsc_stencils, static = true, invertX = true, scale = 1.0, }
+}

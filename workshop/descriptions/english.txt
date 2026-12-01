@@ -1,0 +1,111 @@
+[h1]F-16CM BLOCK 40 — FIGHTING FALCON[/h1]
+[i]General Dynamics[/i]
+
+[b]A fighter jet. In Zomboid.[/b]
+[hr][/hr]
+[h2]Completely free flight.[/h2]
+Roll, pitch, rudder. Bank and pull. Fly inverted. Stall. Shut down the engine and glide.
+
+Landing afterwards is also recommended.
+[hr][/hr]
+[h2]A cockpit worth looking at.[/h2]
+Artificial horizon, altitude, speed. INS and RWR on the MFDs. The green thing on the glass. Yes, the HUD.
+
+The stick, pedals, throttle and switches work. There is day and night lighting.
+[hr][/hr]
+[h2]Full Viewpoint support.[/h2]
+Cockpit and third-person views. Fly with keyboard or gamepad. USB flightsticks and independently braked rudder pedals are available with Zombie Buddy and Aces Core - Java.
+
+[b]Full flight features require Zombie Buddy aircraft support.[/b] Without it, use assisted takeoff, flight and landing in native isometric view. Find Zombie Buddy in the dependencies of [b]Aces Core - Java[/b].
+[hr][/hr]
+[h2]Outside.[/h2]
+[list]
+[*][b]Landing gear:[/b] retracting legs, moving doors and rotating wheels.
+[*][b]Flight surfaces:[/b] automatic flaperons and leading-edge flaps.
+[*][b]Engine:[/b] moving nozzle, afterburner, exhaust and spinning compressor.
+[*][b]Lights and canopy:[/b] navigation, formation and landing lights, opening canopy.
+[/list]
+
+[hr][/hr]
+[h2]Parts.[/h2]
+
+Removable parts with 3D models: uninstall, put down, fit back.
+
+Tanks, pylons, stores, radar, radome, canopy, radio — each has its own place. And weight.
+
+Covers protect the engine and tanks; the radome protects the radar. A heavy hit penetrates the protection. A damaged radar locks less effectively; a broken one cannot lock.
+
+Removed radar: components or a motion sensor, [b]Electrical 6–10[/b]. Radome: duct tape, adhesive tape; with KI5, plastic repair supplies.
+[hr][/hr]
+[h2]About the gun.[/h2]
+[b]M61A1 Vulcan · 20 mm · 511 rounds.[/b]
+Loaded by hand.
+
+The cannon fires. Zombies and walls will notice. Five hits destroy a wall that can be demolished with a sledgehammer.
+
+[b]Fox 1.[/b] AIM-7F Sparrow requires continuous aircraft radar lock until impact. The HUD ring is open before lock and becomes a continuous red outline when locked.
+
+[b]Fox 2.[/b] AIM-9L/M/X lock onto crewed vehicles, including NPCs. Lock box, tone, infrared flares. Codes mark friendlies.
+
+[b]Fox 3.[/b] AIM-120B uses aircraft-radar acquisition, midcourse updates and an autonomous active seeker. Separate weapon selection, active-seeker HUD cue and RWR warning.
+
+[b]CATM training rounds are inert.[/b] Live stores include Mk 82, Mk 82 AIR, Mk 83, Mk 84, GBU-31/54 map-guided bombs, CBU-87 area clusters, CBU-105 sensor clusters and Smokewinder smoke pods. B61-7 and B61-12 can be dropped and recovered as inert stores. Safehouses and PvP are protected.
+
+Infrared flares can set things on the ground alight. Mind your release altitude. Fires can be disabled in sandbox settings.
+[hr][/hr]
+[h2]When things go wrong.[/h2]
+Stores can be jettisoned through the menu and mechanics. Outside, walk up and unfasten them. For yourself, eject with a parachute.
+
+Passenger capsules made from tanks are available too.
+
+Transport safety is your responsibility.
+
+There are cargo tanks.
+[hr][/hr]
+[h2]Where to find it[/h2]
+In Knox, look for a covered F-16 in the [b]Brandenburg airfield hangar (925, 6137)[/b]. Right-click it or use the V menu nearby to unpack it. Without Knox, aircraft can appear in marked military zones. Each site fills once when clear and loaded.
+
+[hr][/hr]
+[h2]Controls[/h2]
+[table]
+[tr][th]Action[/th][th]Keyboard / interface[/th][th]Gamepad[/th][/tr]
+[tr][td]Pitch / roll[/td][td]W, S / A, D[/td][td]Left stick[/td][/tr]
+[tr][td]Rudder[/td][td]Numpad 4 / 6[/td][td]LB / RB[/td][/tr]
+[tr][td]Throttle / afterburner[/td][td]Numpad + / -; hold + for afterburner[/td][td]RT / LT; hold RT for afterburner[/td][/tr]
+[tr][td]Neutral throttle[/td][td]Numpad + and - together[/td][td]Both triggers[/td][/tr]
+[tr][td]Brake[/td][td]Numpad 5[/td][td]D-pad down / LT[/td][/tr]
+[tr][td]Landing gear[/td][td]Dashboard; optional key binding[/td][td]Aircraft menu[/td][/tr]
+[tr][td]Cannon[/td][td]Space (hold)[/td][td]A (hold)[/td][/tr]
+[tr][td]Aircraft weapon target[/td][td]Tab[/td][td]Y[/td][/tr]
+[tr][td]Cycle special weapon[/td][td]C cycles; R opens the weapon wheel[/td][td]X[/td][/tr]
+[tr][td]Release bomb / launch selected missile[/td][td]B[/td][td]B[/td][/tr]
+[tr][td]Aircraft menu[/td][td]Dashboard Menu[/td][td]L3[/td][/tr]
+[tr][td]Viewpoint view[/td][td]Viewpoint binding[/td][td]R3[/td][/tr]
+[tr][td]Level aircraft / autopilot[/td][td]V radial menu[/td][td]LB + RB together[/td][/tr]
+[tr][td]Infrared flares[/td][td]Numpad 0[/td][td]L3 + R3 together[/td][/tr]
+[tr][td]Keycard / engine[/td][td]Dashboard reader / Start / Stop[/td][td]Dashboard[/td][/tr]
+[tr][td]Ejection / jettison[/td][td]Aircraft menu[/td][td]Aircraft menu[/td][/tr]
+[/table]
+[i]Options > Mods > Project Aces Core — Controls.[/i] The pilot card covers USB assignments. Removing the keycard stops the engine.
+[hr][/hr]
+[h2]Recovering parts and cargo[/h2]
+Tanks and capsules can be recovered after landing and exiting. Zombie Buddy preserves cargo when refitting; without it, unload the compartment first.
+[hr][/hr]
+[h2]Identification[/h2]
+Codes are case-sensitive. The pilot or a passenger carrying the key, including in a bag, can change them. Matching codes mean friends; empty means off. Loaded aircraft only.
+[hr][/hr]
+[h2]Bombs[/h2]
+[b]GBU-31 and GBU-54.[/b] Select a JDAM in flight and right-click the world map to mark a target. The HUD shows the available range, up to 24 km depending on speed and altitude. Press B when in range. The bomb heads for the marked ground-floor point, and obstacles along the way can stop it.
+
+[b]Bombing beyond loaded terrain.[/b] With Zombie Buddy aircraft support, bombs can reach targets outside the pilot's loaded area in solo play and outside every player's loaded area in multiplayer. In multiplayer, the server loads the path ahead of the bomb and keeps the impact area loaded until damage is resolved.
+
+[b]Other bombs.[/b] The Mk 82, Mk 82 AIR, Mk 83 and Mk 84 are unguided. CBU-87 spreads explosive bomblets over the area shown in the HUD. CBU-105 SFW searches its marked area for vehicles and attacks from above. B61-7 and B61-12 can be dropped inert and recovered after landing.
+
+MENU: manual, stores, Smokewinder smoke toggle. Mixture is consumed.
+Languages: EN, RU, 简体中文.
+
+[hr][/hr]
+
+[h2]Workshop ID / Mod ID[/h2]
+Workshop ID: [b]3824481785[/b]
+Mod ID: [b]F16Falcon[/b]

@@ -1,0 +1,11 @@
+{
+  "repository": "https://gitlab.com/flightgear/fgdata",
+  "revision": "2024.1.6",
+  "path": "Aircraft/Instruments-3d/altimeter/",
+  "license": "GPL-2.0-or-later",
+  "files": [
+    "altimeter-gauge.png",
+    "altimeter-mount.png",
+    "altimeter.ac"
+  ]
+}

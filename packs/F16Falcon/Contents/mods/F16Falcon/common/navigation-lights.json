@@ -1,0 +1,45 @@
+{
+  "statePart": "SeatFrontLeft",
+  "batteryDrainPerMinute": 1e-05,
+  "source": "Models/F-16.xml posleft1/posright1",
+  "lights": [
+    {
+      "part": "VSCNavPort",
+      "point": {
+        "x": 4.55165,
+        "y": 0.012629,
+        "z": -1.60236
+      },
+      "colour": {
+        "r": 1,
+        "g": 0.08,
+        "b": 0.03
+      },
+      "radius": 2,
+      "glowTexture": "VSC_NavigationGlow_Red.png",
+      "colourName": "Red",
+      "sourceObject": "WingRedPosLight",
+      "sourcePosition": "posleft1",
+      "replaceLens": true
+    },
+    {
+      "part": "VSCNavStarboard",
+      "point": {
+        "x": -4.55165,
+        "y": 0.012629,
+        "z": -1.60236
+      },
+      "colour": {
+        "r": 0.04,
+        "g": 1,
+        "b": 0.12
+      },
+      "radius": 2,
+      "glowTexture": "VSC_NavigationGlow_Green.png",
+      "colourName": "Green",
+      "sourceObject": "WingGreenPosLight",
+      "sourcePosition": "posright1",
+      "replaceLens": true
+    }
+  ]
+}

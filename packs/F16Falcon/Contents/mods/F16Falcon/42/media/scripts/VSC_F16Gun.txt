@@ -1,0 +1,66 @@
+module Base
+{
+    item VSCF16M61A1
+    {
+        DisplayCategory = VehicleMaintenance, ItemType = base:normal,
+        Weight = 92, Icon = VSCF16M61A1, WorldStaticModel = VSC_F16ItemM61A1,
+        VehicleType = 3, ConditionMax = 100, MechanicsItem = true,
+    }
+    item VSC20x102
+    {
+        DisplayCategory = Ammo, ItemType = base:normal, Weight = 0.05,
+        Icon = VSC20x102, WorldStaticModel = VSC_F16Item20x102,
+        Count = 1, Tags = base:ammo,
+    }
+    item VSC20Belt
+    {
+        DisplayCategory = Ammo, ItemType = base:normal, Weight = 2,
+        Icon = VSC20Belt, WorldStaticModel = VSC_F16Item20Belt,
+        AmmoType = vsc:round_20x102, MaxAmmo = 511, CanStack = false,
+        GunType = Base.VSCF16M61A1, Tags = base:hasmetal,
+    }
+    item VSC20Box
+    {
+        DisplayCategory = Ammo, ItemType = base:normal, Weight = 1,
+        Icon = VSC20Box, WorldStaticModel = VSC_F16Item20Box,
+        DoubleClickRecipe = VSCOpen20Box,
+    }
+    item VSC20Carton
+    {
+        DisplayCategory = Ammo, ItemType = base:normal, Weight = 10,
+        Icon = VSC20Carton, WorldStaticModel = VSC_F16Item20Carton,
+        DoubleClickRecipe = VSCOpen20Carton,
+    }
+    craftRecipe VSCOpen20Box
+    {
+        xpAward = Reloading:1,
+        timedAction = OpenAmmoBox, time = 15, category = Packing,
+        Tags = InHandCraft;CanBeDoneInDark,
+        inputs { item 1 [Base.VSC20Box], }
+        outputs { item 20 Base.VSC20x102, }
+    }
+    craftRecipe VSCPack20Box
+    {
+        xpAward = Reloading:1,
+        timedAction = Making, time = 25, category = Packing,
+        Tags = InHandCraft;CanBeDoneInDark,
+        inputs { item 20 [Base.VSC20x102], }
+        outputs { item 1 Base.VSC20Box, }
+    }
+    craftRecipe VSCOpen20Carton
+    {
+        xpAward = Reloading:1,
+        timedAction = OpenAmmoBox, time = 30, category = Packing,
+        Tags = InHandCraft;CanBeDoneInDark,
+        inputs { item 1 [Base.VSC20Carton], }
+        outputs { item 10 Base.VSC20Box, }
+    }
+    craftRecipe VSCPack20Carton
+    {
+        xpAward = Reloading:1,
+        timedAction = Making, time = 40, category = Packing,
+        Tags = InHandCraft;CanBeDoneInDark,
+        inputs { item 10 [Base.VSC20Box], }
+        outputs { item 1 Base.VSC20Carton, }
+    }
+}

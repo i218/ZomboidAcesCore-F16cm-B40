@@ -1,0 +1,56 @@
+module Base {
+    craftRecipe VSCF16RemoveNoseTyre {
+        timedAction = Making, time = 180, Tags = InHandCraft, category = Mechanical,
+        SkillRequired = Mechanics:2, xpAward = Mechanics:2, AllowBatchCraft = false,
+        OnCreate = F16.TyreService.dismantle,
+        inputs {
+            item 1 [Base.VSCF16NoseWheel] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16NoseRim, item 1 Base.VSCF16NoseTyre, }
+    }
+    craftRecipe VSCF16RemoveMainTyre {
+        timedAction = Making, time = 180, Tags = InHandCraft, category = Mechanical,
+        SkillRequired = Mechanics:2, xpAward = Mechanics:2, AllowBatchCraft = false,
+        OnCreate = F16.TyreService.dismantle,
+        inputs {
+            item 1 [Base.VSCF16MainWheel] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16MainRim, item 1 Base.VSCF16MainTyre, }
+    }
+    craftRecipe VSCF16FitNoseTyre {
+        timedAction = Making, time = 180, Tags = InHandCraft, category = Mechanical,
+        SkillRequired = Mechanics:2, xpAward = Mechanics:2, AllowBatchCraft = false,
+        OnCreate = F16.TyreService.assemble,
+        inputs {
+            item 1 [Base.VSCF16NoseRim] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.VSCF16NoseTyre] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16NoseWheel, }
+    }
+    craftRecipe VSCF16FitMainTyre {
+        timedAction = Making, time = 180, Tags = InHandCraft, category = Mechanical,
+        SkillRequired = Mechanics:2, xpAward = Mechanics:2, AllowBatchCraft = false,
+        OnCreate = F16.TyreService.assemble,
+        inputs {
+            item 1 [Base.VSCF16MainRim] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.VSCF16MainTyre] mode:destroy flags[AllowDestroyedItem],
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs { item 1 Base.VSCF16MainWheel, }
+    }
+    craftRecipe VSCF16RepairTyreTape {
+        timedAction = Making, time = 180, Tags = InHandCraft, category = Mechanical,
+        SkillRequired = Mechanics:3, xpAward = Mechanics:2, AllowBatchCraft = false,
+        OnCreate = F16.TyreService.repairTape,
+        inputs {
+            item 1 [Base.VSCF16NoseTyre;Base.VSCF16MainTyre] mode:keep flags[IsDamaged;AllowDestroyedItem],
+            item 2 [Base.DuctTape],
+        }
+        outputs { }
+    }
+    /* Optional kit: activated after its real tools and consumables are available. */
+    craftRecipe VSCF16RepairTyreKit { inputs { } outputs { } }
+}

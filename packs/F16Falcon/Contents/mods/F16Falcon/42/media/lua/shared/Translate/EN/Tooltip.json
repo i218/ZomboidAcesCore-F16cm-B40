@@ -1,0 +1,18 @@
+{
+  "Tooltip_VSCF16CargoFactory300": "Cargo capacity: 426 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY300": "Cargo capacity: 255–369 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoFactory370": "Cargo capacity: 525 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY370": "Cargo capacity: 315–455 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoFactory600": "Cargo capacity: 851 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY600": "Cargo capacity: 510–738 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoFactory300Recovered": "Cargo capacity: 426 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY300Recovered": "Cargo capacity: 255–369 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoFactory370Recovered": "Cargo capacity: 525 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY370Recovered": "Cargo capacity: 315–455 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoFactory600Recovered": "Cargo capacity: 851 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16CargoDIY600Recovered": "Cargo capacity: 510–738 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16NoseTyre": "Mechanics 3 required for repairs; repair strength improves through level 7. Duct tape: +10 to +30 condition. KI5 supplies: +25 to +65. Fitting transfers this tyre's condition to the wheel.",
+  "Tooltip_VSCF16MainTyre": "Mechanics 3 required for repairs; repair strength improves through level 7. Duct tape: +10 to +30 condition. KI5 supplies: +25 to +65. Fitting transfers this tyre's condition to the wheel.",
+  "Tooltip_VSCF16StoreMXU648": "Cargo capacity: 67 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold.",
+  "Tooltip_VSCF16StoreMXU648Recovered": "Cargo capacity: 67 units. No fuel. Released tanks retain their cargo as a pickup container. Refit it to move the cargo into the aircraft hold."
+}

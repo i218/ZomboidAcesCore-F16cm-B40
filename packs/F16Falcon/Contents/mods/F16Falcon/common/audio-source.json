@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/NikolaiVChr/f16",
+  "revision": "ef4f192f06243cf4061c2be794511db0576ac2f9",
+  "license": "GPL-2.0-or-later",
+  "files": {
+    "Sounds/GEED/exterior_ground_idle_loop_mono.wav": "cbf1938cd3d856ef616e59d28b05ea6cd28aba9537059db0b877f9aecd5b74da",
+    "Sounds/GEED/mil_exterior.wav": "d4c379fd4f9fcb05d207fc703f30890e1660c7820077601c6225dbc49c64c1be",
+    "Sounds/GEED/afterburner_exterior.wav": "e7ce9c076ae0e72a00a66135f856bd3027b1b04ccb6c559d4595ae60bfd8f267",
+    "Sounds/GEED/interior_ground_stereo.wav": "788ec11ef939d97cebf95617efdd6c4411b87fe7344175f930bd8917c5bf828b",
+    "Sounds/GEED/interior_full_mil_stereo.wav": "2e20f713dbe3939c7461870ccf517a29d6664916aaa90e7646c10e9f98701479",
+    "Sounds/GEED/afterburner_interior.wav": "a233c51ec88ed5eb9afc2b7d3294d7c365b76e5dc5cf33bfbe4ea912ce3e2fa4",
+    "Sounds/GEED/interior_whine_60perc_3400hz_mono.wav": "744f434f1b6a2fc54c85065bcb61f4621e0f30baba1e8f3e4d060074a4764827",
+    "Sounds/Timi/F-16_In_JFS_Start-left.wav": "87e4cc25dd668f5893fa506058951621216aebf7141315c41e859b9b282b8cb2",
+    "Sounds/f16_canopy.wav": "fee1dd5893c83ed81edf2f6b1d505646e2579ce7fb5a9bf715a68f6dd7243f48",
+    "Sounds/f16_canopy_lock.wav": "a7a5db569dbfba3984a26704ffc96b723d67b6c9287f5efbfe7a9fa3b307e883",
+    "Sounds/gear-open.wav": "caa0090efc2595755b58d5430b5ba0227a7651a887882a069eb321f389e60d3a",
+    "Sounds/gear-transit.wav": "f9338fc12d0b7772bcbc4d92c9ff9898d3301cd6dae3945bb3dede7cf5336fb2",
+    "Sounds/gear-lock.wav": "a290ed40885d939db95788b3f42fc5b880617a795d7cfeefe0b3889de6b44a6c",
+    "Sounds/touchdown.wav": "843a5545910c0967fbaaa6f950ad88c5c831caf271cd20f7a64c2e7f3144b052",
+    "Sounds/stall-buffet.wav": "8c3836bda845c28c5c882e4c76ab153ec4becf571f54cd1a1591f21c2e298bf7"
+  }
+}

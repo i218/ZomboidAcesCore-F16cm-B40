@@ -1,0 +1,706 @@
+{
+  "fire": {
+    "source": "InternalFlame",
+    "texture": "Models/f16.png",
+    "triangles": 15,
+    "crop": [
+      536,
+      1763,
+      256,
+      256
+    ],
+    "sourceUVsPreserved": true
+  },
+  "wear": {
+    "source": "Models/Effects/glass/canopy2.png",
+    "sha256": "6eaae73a4471e03d78e26c9cdfcc6df00ccd386630a263cbb53790b4bf00d41e",
+    "objects": [
+      "CanopyForwardInside",
+      "CanopyBackInside"
+    ],
+    "strengths": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "fullAtCondition": 60,
+    "originalInnerShellUVs": true
+  },
+  "cushion": {
+    "texture": "VSC_F16Body.png",
+    "whiteUV": [
+      0.004150390625,
+      0.004150390625
+    ],
+    "literalLeafTexture": true
+  },
+  "groups": [
+    {
+      "part": "VSCEffectInternalFire0",
+      "model": "VSC_F16InternalFire0",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 180,
+      "optional": true,
+      "effect": {
+        "kind": "coreFire",
+        "minimum": 0.01,
+        "maximum": 1.01,
+        "frame": 0,
+        "frameCount": 4
+      }
+    },
+    {
+      "part": "VSCEffectInternalFire1",
+      "model": "VSC_F16InternalFire1",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 180,
+      "optional": true,
+      "effect": {
+        "kind": "coreFire",
+        "minimum": 0.01,
+        "maximum": 1.01,
+        "frame": 1,
+        "frameCount": 4
+      }
+    },
+    {
+      "part": "VSCEffectInternalFire2",
+      "model": "VSC_F16InternalFire2",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 180,
+      "optional": true,
+      "effect": {
+        "kind": "coreFire",
+        "minimum": 0.01,
+        "maximum": 1.01,
+        "frame": 2,
+        "frameCount": 4
+      }
+    },
+    {
+      "part": "VSCEffectInternalFire3",
+      "model": "VSC_F16InternalFire3",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 180,
+      "optional": true,
+      "effect": {
+        "kind": "coreFire",
+        "minimum": 0.01,
+        "maximum": 1.01,
+        "frame": 3,
+        "frameCount": 4
+      }
+    },
+    {
+      "part": "VSCForwardWear0",
+      "model": "VSC_F16ForwardWear0",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 0
+      }
+    },
+    {
+      "part": "VSCForwardWear1",
+      "model": "VSC_F16ForwardWear1",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 1
+      }
+    },
+    {
+      "part": "VSCForwardWear2",
+      "model": "VSC_F16ForwardWear2",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 2
+      }
+    },
+    {
+      "part": "VSCForwardWear3",
+      "model": "VSC_F16ForwardWear3",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 3
+      }
+    },
+    {
+      "part": "VSCForwardWear4",
+      "model": "VSC_F16ForwardWear4",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 4
+      }
+    },
+    {
+      "part": "VSCForwardWear5",
+      "model": "VSC_F16ForwardWear5",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 5
+      }
+    },
+    {
+      "part": "VSCForwardWear6",
+      "model": "VSC_F16ForwardWear6",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 6
+      }
+    },
+    {
+      "part": "VSCForwardWear7",
+      "model": "VSC_F16ForwardWear7",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 7
+      }
+    },
+    {
+      "part": "VSCForwardWear8",
+      "model": "VSC_F16ForwardWear8",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 8
+      }
+    },
+    {
+      "part": "VSCForwardWear9",
+      "model": "VSC_F16ForwardWear9",
+      "channel": "canopy",
+      "pivot": {
+        "x": -0.0,
+        "y": 0.6,
+        "z": 3.3
+      },
+      "axis": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": -0.0
+      },
+      "sign": 1,
+      "limit": 30.0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 9
+      }
+    },
+    {
+      "part": "VSCRearWear0",
+      "model": "VSC_F16RearWear0",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 0
+      }
+    },
+    {
+      "part": "VSCRearWear1",
+      "model": "VSC_F16RearWear1",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 1
+      }
+    },
+    {
+      "part": "VSCRearWear2",
+      "model": "VSC_F16RearWear2",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 2
+      }
+    },
+    {
+      "part": "VSCRearWear3",
+      "model": "VSC_F16RearWear3",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 3
+      }
+    },
+    {
+      "part": "VSCRearWear4",
+      "model": "VSC_F16RearWear4",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 4
+      }
+    },
+    {
+      "part": "VSCRearWear5",
+      "model": "VSC_F16RearWear5",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 5
+      }
+    },
+    {
+      "part": "VSCRearWear6",
+      "model": "VSC_F16RearWear6",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 6
+      }
+    },
+    {
+      "part": "VSCRearWear7",
+      "model": "VSC_F16RearWear7",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 7
+      }
+    },
+    {
+      "part": "VSCRearWear8",
+      "model": "VSC_F16RearWear8",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 8
+      }
+    },
+    {
+      "part": "VSCRearWear9",
+      "model": "VSC_F16RearWear9",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 40,
+      "optional": true,
+      "visibleParts": [
+        "VSCF16Canopy"
+      ],
+      "wear": {
+        "part": "VSCF16Canopy",
+        "level": 9
+      }
+    },
+    {
+      "part": "VSCFloatCushion",
+      "model": "VSC_F16FloatCushion",
+      "channel": "fixed",
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "sign": 1,
+      "limit": 0,
+      "rate": 180,
+      "optional": true,
+      "waterFloat": true
+    }
+  ],
+  "textures": [
+    "VSC_F16InternalFire0.png",
+    "VSC_F16InternalFire1.png",
+    "VSC_F16InternalFire2.png",
+    "VSC_F16InternalFire3.png",
+    "VSC_F16CanopyWear0.png",
+    "VSC_F16CanopyWear1.png",
+    "VSC_F16CanopyWear2.png",
+    "VSC_F16CanopyWear3.png",
+    "VSC_F16CanopyWear4.png",
+    "VSC_F16CanopyWear5.png",
+    "VSC_F16CanopyWear6.png",
+    "VSC_F16CanopyWear7.png",
+    "VSC_F16CanopyWear8.png",
+    "VSC_F16CanopyWear9.png"
+  ]
+}
