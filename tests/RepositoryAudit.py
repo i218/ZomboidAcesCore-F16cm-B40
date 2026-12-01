@@ -25,6 +25,7 @@ approved={
  'workshop/workshop.txt','workshop/preview.png','workshop/descriptions/english.txt','workshop/descriptions/russian.txt',
  'workshop/descriptions/schinese.txt','tests/RepositoryAudit.py','tests/PackageContentTests.py',
  'tests/GitHubReleaseTests.py','tests/ReleasePrivacyTests.py',
+ 'docs/ACE-COMBAT-LOADOUTS.ru.md','docs/F16-EQUIPMENT.ru.md','docs/F16-OPERATIONS.ru.md',
 }
 approved.update(name for name in files if re.fullmatch(r'release-notes/\d+\.\d+\.\d+\.txt',name))
 for mod,base in mods.items():

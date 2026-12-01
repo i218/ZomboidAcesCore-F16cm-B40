@@ -14,7 +14,7 @@ Artificial horizon, altitude, speed. INS and RWR on the MFDs. The green thing on
 The stick, pedals, throttle and switches work. There is day and night lighting.
 [hr][/hr]
 [h2]Full Viewpoint support.[/h2]
-Cockpit and third-person views. Keyboard and gamepad.
+Cockpit and third-person views. Fly with keyboard or gamepad. USB flightsticks and independently braked rudder pedals are available with Zombie Buddy and Aces Core - Java.
 
 [b]Full flight features require Zombie Buddy aircraft support.[/b] Without it, use assisted takeoff, flight and landing in native isometric view. Find Zombie Buddy in the dependencies of [b]Aces Core - Java[/b].
 [hr][/hr]
@@ -86,7 +86,7 @@ In Knox, look for a covered F-16 in the [b]Brandenburg airfield hangar (925, 613
 [tr][td]Keycard / engine[/td][td]Dashboard reader / Start / Stop[/td][td]Dashboard[/td][/tr]
 [tr][td]Ejection / jettison[/td][td]Aircraft menu[/td][td]Aircraft menu[/td][/tr]
 [/table]
-[i]Options > Mods > Project Aces Core.[/i] Removing the keycard stops the engine.
+[i]Options > Mods > Project Aces Core — Controls.[/i] The pilot card covers USB assignments. Removing the keycard stops the engine.
 [hr][/hr]
 [h2]Recovering parts and cargo[/h2]
 Tanks and capsules can be recovered after landing and exiting. Zombie Buddy preserves cargo when refitting; without it, unload the compartment first.

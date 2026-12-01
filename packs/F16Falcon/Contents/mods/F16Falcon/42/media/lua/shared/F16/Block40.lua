@@ -120,6 +120,15 @@ aircraft.contacts={poolPrefix="Base.VSCF16Contact_",poolSize=128,worldLevels=32,
     intervalMs=200,maxSquares=2048}
 aircraft.restoreVisuals=F16.VisualLifecycle.restore
 aircraft.motion=copy(F16.MotionDefinition)
+local toeBrakeChannels={VSCCockpitPedalL="toeBrakeLeft",VSCCockpitPedalR="toeBrakeRight"}
+for _,part in ipairs(aircraft.motion) do
+    local channel=toeBrakeChannels[part.part]
+    if channel then
+        for _,step in ipairs(part.cockpit.steps) do
+            if step.input=="brake" then step.additionalInput=channel end
+        end
+    end
+end
 for _,patch in ipairs(F16.GearThrottleMotion.patches) do
     for _,g in ipairs(aircraft.motion) do
         if g.part==patch.part or patch.compression and g.part:sub(1,#patch.part+7)==patch.part.."Texture" then

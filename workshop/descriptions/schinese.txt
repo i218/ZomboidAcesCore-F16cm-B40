@@ -14,7 +14,7 @@
 操纵杆、脚蹬、油门和开关都能工作。有昼夜照明。
 [hr][/hr]
 [h2]完整支持 Viewpoint。[/h2]
-驾驶舱和第三人称视角。键盘、手柄。
+驾驶舱和第三人称视角。支持键盘和手柄。启用 Zombie Buddy 和 Aces Core - Java 后，可使用 USB 飞行摇杆和带独立轮刹的方向舵脚蹬。
 
 [b]完整功能需要 Zombie Buddy 飞机支持。[/b]未启用时，原版等距视角提供辅助起飞、飞行和降落。Zombie Buddy 的链接见 [b]Aces Core - Java[/b] 的依赖列表。
 [hr][/hr]
@@ -86,7 +86,7 @@
 [tr][td]钥匙卡／发动机[/td][td]仪表板读卡器／启动／停止[/td][td]仪表板[/td][/tr]
 [tr][td]弹射／抛弃外挂[/td][td]飞机菜单[/td][td]飞机菜单[/td][/tr]
 [/table]
-[i]选项 > 模组 > Project Aces Core。[/i]取出钥匙卡会关闭发动机。
+[i]选项 → 模组 → Project Aces Core — 操控。[/i] 飞行员卡片介绍 USB 绑定。取出钥匙卡会关闭发动机。
 [hr][/hr]
 [h2]回收部件和货物[/h2]
 降落并离开后可回收油箱和乘员舱。Zombie Buddy 可在重新安装时保留货物；没有它时，请先清空货舱。
