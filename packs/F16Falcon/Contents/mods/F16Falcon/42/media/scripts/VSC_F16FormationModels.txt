@@ -1,0 +1,9 @@
+module Base {
+ model VSC_F16Airframe_Detail04NoSeat_DebugOtherNoFormation { mesh = VSC_F16Airframe_Detail04NoSeat_DebugOtherNoFormation, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation0Lens { mesh = VSC_F16Formation0Lens, texture = Vehicles/VSC_FormationLens, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation0Glow { mesh = VSC_F16Formation0Glow, texture = Vehicles/VSC_FormationGlow, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation1Lens { mesh = VSC_F16Formation1Lens, texture = Vehicles/VSC_FormationLens, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation1Glow { mesh = VSC_F16Formation1Glow, texture = Vehicles/VSC_FormationGlow, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation2Lens { mesh = VSC_F16Formation2Lens, texture = Vehicles/VSC_FormationLens, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Formation2Glow { mesh = VSC_F16Formation2Glow, texture = Vehicles/VSC_FormationGlow, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+}

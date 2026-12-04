@@ -1,0 +1,20 @@
+{
+  "sourceObject": "ArresterHook",
+  "stowed": true,
+  "animated": false,
+  "triangles": 36,
+  "chunks": [
+    {
+      "source": "VSC_F16Airframe_BodyFixed",
+      "mesh": "VSC_F16Airframe_BodyFixed",
+      "fixed": "VSC_F16Airframe_BodyFixedNoHook",
+      "hook": "VSC_F16Airframe_BodyFixedHook",
+      "texture": "Vehicles/VSC_F16Body",
+      "triangles": 36,
+      "fixedTriangles": 5095
+    }
+  ],
+  "models": [
+    "VSC_F16Airframe_BodyFixedHook"
+  ]
+}

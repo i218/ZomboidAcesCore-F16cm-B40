@@ -1,0 +1,19 @@
+{
+  "shader": "vsc_glass",
+  "texture": "Vehicles/VSC_F16CanopyGlass",
+  "rgba": [
+    235,
+    211,
+    155,
+    36
+  ],
+  "sourceOpacity": 0.45,
+  "sourceObjects": [
+    "CanopyForwardOutside",
+    "CanopyBackOutside"
+  ],
+  "nativeFresnelGain": 0.25,
+  "nativeShininess": 96,
+  "viewpoint": "native ModelDraws GLASS pass",
+  "refraction": false
+}

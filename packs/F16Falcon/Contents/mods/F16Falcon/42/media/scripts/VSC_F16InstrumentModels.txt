@@ -1,0 +1,4 @@
+module Base {
+ model VSC_F16InstrumentGlowDay { mesh = VSC_F16InstrumentGlow, texture = Vehicles/VSC_F16InstrumentGlowDay, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16InstrumentGlowNight { mesh = VSC_F16InstrumentGlow, texture = Vehicles/VSC_F16InstrumentGlowNight, shader = vsc_instruments, static = true, invertX = true, scale = 1.0, }
+}

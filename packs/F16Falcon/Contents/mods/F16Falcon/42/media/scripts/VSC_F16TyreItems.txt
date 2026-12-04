@@ -1,0 +1,22 @@
+module Base {
+    item VSCF16NoseTyre {
+        DisplayCategory = VehicleMaintenance, Weight = 8, ItemType = base:normal,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        Icon = VSCF16NoseTyre, Tooltip = Tooltip_VSCF16NoseTyre, WorldStaticModel = VSC_F16ItemNoseTyre,
+    }
+    item VSCF16NoseRim {
+        DisplayCategory = VehicleMaintenance, Weight = 7, ItemType = base:normal,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        Icon = VSCF16NoseRim, WorldStaticModel = VSC_F16ItemNoseRim,
+    }
+    item VSCF16MainTyre {
+        DisplayCategory = VehicleMaintenance, Weight = 14, ItemType = base:normal,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        Icon = VSCF16MainTyre, Tooltip = Tooltip_VSCF16MainTyre, WorldStaticModel = VSC_F16ItemMainTyre,
+    }
+    item VSCF16MainRim {
+        DisplayCategory = VehicleMaintenance, Weight = 11, ItemType = base:normal,
+        ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true,
+        Icon = VSCF16MainRim, WorldStaticModel = VSC_F16ItemMainRim,
+    }
+}

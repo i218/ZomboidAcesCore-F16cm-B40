@@ -1,0 +1,4 @@
+module Base {
+ model VSC_F16ItemTailhook { mesh = VSC_F16ItemTailhook, texture = Vehicles/VSC_F16ItemTailhook, shader = basicEffect, static = true, invertX = true, scale = 1.0, }
+ item VSCF16Tailhook { DisplayCategory = VehicleMaintenance, Weight = 15, ItemType = base:normal, Icon = VSCF16Tailhook, VehicleType = 3, ConditionMax = 100, ChanceToSpawnDamaged = 0, MechanicsItem = true, WorldStaticModel = VSC_F16ItemTailhook, }
+}

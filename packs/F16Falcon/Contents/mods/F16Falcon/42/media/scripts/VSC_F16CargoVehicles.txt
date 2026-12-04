@@ -1,0 +1,24 @@
+module Base {
+vehicle VSCF16ReleasedMXU648 {
+    mechanicType = 3, mass = 47.174, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 0,
+    sound { engine = VSCF16EngineSilent, engineStart = VSCF16EngineTransitionSilent, engineTurnOff = VSCF16EngineTransitionSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_F16Block40_mask, textureRust = Vehicles/VSC_F16Block40_neutral,
+    textureLights = Vehicles/VSC_F16Block40_neutral, textureDamage1Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage1Shell = Vehicles/VSC_F16Block40_neutral,
+    textureDamage2Overlay = Vehicles/VSC_F16Block40_neutral, textureDamage2Shell = Vehicles/VSC_F16Block40_neutral,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCF16StoreMXU648;Base.VSCF16StoreMXU648Recovered,
+      
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+
+      model body0 { file = VSC_F16DetachedMXU648, scale = 1.0, }
+    }
+    part CargoHold { category = nodisplay, area = Cargo, container { capacity = 0, conditionAffectsCapacity = false, test = VSC.CargoStores.detachedAccess, } lua { init = VSC.CargoStores.detachedInit, } }
+    area Cargo { xywh = 0 0 1 3, }
+ }
+}

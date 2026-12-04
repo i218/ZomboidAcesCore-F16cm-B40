@@ -1,0 +1,15 @@
+name=Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon
+id=F16Falcon
+description=General Dynamics F-16CM Block 40 with free flight, an animated cockpit, removable equipment and full Viewpoint support.
+modversion=0.0.198
+versionMin=42.21
+versionMax=42.22
+require=\ProjectAcesCore
+icon=icon.png
+poster=icon.png
+poster=previews/01-free-flight.png
+poster=previews/02-front-view.png
+poster=previews/03-climb.png
+poster=previews/04-banked-turn.png
+poster=previews/05-inverted-flight.png
+loadModAfter=ZombieBuddy,Viewpoint,ProjectAcesCore,AcesJavaBridge

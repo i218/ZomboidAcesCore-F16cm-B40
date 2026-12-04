@@ -1,0 +1,7 @@
+{
+  "folder": "ZomboidAcesCore-F16cm-B40",
+  "mods": {
+    "F16Falcon": "packs/F16Falcon/Contents/mods/F16Falcon"
+  },
+  "cumulativeReleaseNotes": true
+}

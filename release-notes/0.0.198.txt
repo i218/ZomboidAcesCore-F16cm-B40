@@ -1,0 +1,4 @@
+[h1]F-16CM Block 40 — 0.0.198[/h1]
+[list]
+[*]The F-16 uses the new Project Aces Core material system for aircraft surfaces in isometric view with Zombie Buddy. The standard Core materials provide a fallback, and the Lua isometric overlay keeps its own material variants.
+[/list]

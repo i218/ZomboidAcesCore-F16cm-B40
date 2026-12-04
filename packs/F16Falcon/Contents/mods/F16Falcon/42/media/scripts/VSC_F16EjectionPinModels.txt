@@ -1,0 +1,5 @@
+module Base {
+model VSC_F16EjectionPinSafe { mesh = VSC_F16EjectionPinSafe, texture = VSC_EjectionSafety, shader = vsc_detached, static = true, scale = 1, }
+model VSC_F16EjectionPinPull { mesh = VSC_F16EjectionPinPull, texture = VSC_EjectionSafety, shader = vsc_detached, static = true, scale = 1, }
+model VSC_F16EjectionPinClear { mesh = VSC_F16EjectionPinClear, texture = VSC_EjectionSafety, shader = vsc_detached, static = true, scale = 1, }
+}

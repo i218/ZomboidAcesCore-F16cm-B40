@@ -1,0 +1,27 @@
+module Base {
+ model VSC_F16InternalFire0 { mesh = VSC_F16InternalFire, texture = Vehicles/VSC_F16InternalFire0, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16InternalFire1 { mesh = VSC_F16InternalFire, texture = Vehicles/VSC_F16InternalFire1, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16InternalFire2 { mesh = VSC_F16InternalFire, texture = Vehicles/VSC_F16InternalFire2, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16InternalFire3 { mesh = VSC_F16InternalFire, texture = Vehicles/VSC_F16InternalFire3, shader = vsc_exhaust, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear0 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear0, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear1 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear1, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear2 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear2, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear3 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear3, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear4 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear4, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear5 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear5, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear6 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear6, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear7 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear7, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear8 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear8, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16ForwardWear9 { mesh = VSC_F16ForwardWear, texture = Vehicles/VSC_F16CanopyWear9, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear0 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear0, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear1 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear1, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear2 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear2, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear3 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear3, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear4 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear4, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear5 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear5, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear6 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear6, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear7 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear7, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear8 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear8, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16RearWear9 { mesh = VSC_F16RearWear, texture = Vehicles/VSC_F16CanopyWear9, shader = vsc_canopy_wear, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16FloatCushion { mesh = VSC_F16FloatCushion, texture = Vehicles/VSC_F16Body, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+}

@@ -1,0 +1,29 @@
+{
+  "splitCentroidZ": 6.1,
+  "chunks": [
+    {
+      "source": "VSC_F16Airframe_Body",
+      "originalTriangles": 5251,
+      "fixedTriangles": 5131,
+      "radomeTriangles": 120
+    },
+    {
+      "source": "VSC_F16Airframe_Detail05",
+      "originalTriangles": 576,
+      "fixedTriangles": 550,
+      "radomeTriangles": 26
+    },
+    {
+      "source": "VSC_F16Airframe_Detail06",
+      "originalTriangles": 19518,
+      "fixedTriangles": 19330,
+      "radomeTriangles": 188
+    }
+  ],
+  "radomeModels": [
+    "VSC_F16Airframe_BodyRadome",
+    "VSC_F16Airframe_Detail05Radome",
+    "VSC_F16Airframe_Detail06Radome"
+  ],
+  "policy": "partition original triangles only; original reference/runtime inputs retained"
+}

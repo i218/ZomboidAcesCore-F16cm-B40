@@ -1,0 +1,34 @@
+module Base {
+ model VSC_F16Airframe_Detail01NoSeat { mesh = VSC_F16Airframe_Detail01NoSeat, texture = Vehicles/VSC_F16Detail01, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail01SeatAttached { mesh = VSC_F16Airframe_Detail01SeatAttached, texture = Vehicles/VSC_F16Detail01, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail01SeatDetached { mesh = VSC_F16Airframe_Detail01SeatDetached, texture = Vehicles/VSC_F16Detail01, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail02NoSeat { mesh = VSC_F16Airframe_Detail02NoSeat, texture = Vehicles/VSC_F16Detail02, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail02SeatAttached { mesh = VSC_F16Airframe_Detail02SeatAttached, texture = Vehicles/VSC_F16Detail02, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail02SeatDetached { mesh = VSC_F16Airframe_Detail02SeatDetached, texture = Vehicles/VSC_F16Detail02, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail03NoSeat { mesh = VSC_F16Airframe_Detail03NoSeat, texture = Vehicles/VSC_F16Detail03, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail03SeatAttached { mesh = VSC_F16Airframe_Detail03SeatAttached, texture = Vehicles/VSC_F16Detail03, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail03SeatDetached { mesh = VSC_F16Airframe_Detail03SeatDetached, texture = Vehicles/VSC_F16Detail03, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat { mesh = VSC_F16Airframe_Detail04NoSeatNoAlt, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04SeatAttached { mesh = VSC_F16Airframe_Detail04SeatAttached, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04SeatDetached { mesh = VSC_F16Airframe_Detail04SeatDetached, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedNoSeat { mesh = VSC_F16Airframe_Detail06FixedNoSeat, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedSeatAttached { mesh = VSC_F16Airframe_Detail06FixedSeatAttached, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedSeatDetached { mesh = VSC_F16Airframe_Detail06FixedSeatDetached, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07NoSeat { mesh = VSC_F16Airframe_Detail07NoSeat, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07SeatAttached { mesh = VSC_F16Airframe_Detail07SeatAttached, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07SeatDetached { mesh = VSC_F16Airframe_Detail07SeatDetached, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail09NoSeat { mesh = VSC_F16Airframe_Detail09NoSeat, texture = Vehicles/VSC_F16Detail09, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail09SeatAttached { mesh = VSC_F16Airframe_Detail09SeatAttached, texture = Vehicles/VSC_F16Detail09, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail09SeatDetached { mesh = VSC_F16Airframe_Detail09SeatDetached, texture = Vehicles/VSC_F16Detail09, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11NoSeat { mesh = VSC_F16Airframe_Detail11NoSeatNoAlt, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11SeatAttached { mesh = VSC_F16Airframe_Detail11SeatAttached, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11SeatDetached { mesh = VSC_F16Airframe_Detail11SeatDetached, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16DetachedTank300 { mesh = VSC_F16DetachedTank300, texture = Vehicles/VSC_F16StoreMap121e883b364a, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16DetachedTank370 { mesh = VSC_F16DetachedTank370, texture = Vehicles/VSC_F16StoreMapa4f52a88984f, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16DetachedTank370R { mesh = VSC_F16DetachedTank370R, texture = Vehicles/VSC_F16StoreMapa4f52a88984f, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16DetachedTank600 { mesh = VSC_F16DetachedTank600, texture = Vehicles/VSC_F16StoreMapa4f52a88984f, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16DetachedTank600R { mesh = VSC_F16DetachedTank600R, texture = Vehicles/VSC_F16StoreMapa4f52a88984f, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16MotionCanopy_Detail05Detached { mesh = VSC_F16MotionCanopy_Detail05Detached, texture = Vehicles/VSC_F16Detail05, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16MotionCanopy_Detail06Detached { mesh = VSC_F16MotionCanopy_Detail06Detached, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16MotionCanopyGlassDetached { mesh = VSC_F16MotionCanopyGlassDetached, texture = Vehicles/VSC_F16CanopyGlass, shader = vsc_glass, static = true, invertX = true, scale = 1.0, }
+}

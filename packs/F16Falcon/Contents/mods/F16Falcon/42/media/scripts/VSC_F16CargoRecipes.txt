@@ -1,0 +1,38 @@
+module Base {
+ craftRecipe VSCF16MakeCargoFactory300 {
+ timedAction = Welding, time = 600, SkillRequired = MetalWelding:3,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 1 [Base.VSCF16StoreTank300], item 2 [Base.SheetMetal], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoFactory300, }
+ }
+ craftRecipe VSCF16MakeCargoDIY300 {
+ timedAction = Welding, time = 1200, SkillRequired = MetalWelding:5,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 8 [Base.SheetMetal], item 2 [Base.MetalPipe], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoDIY300, }
+ }
+ craftRecipe VSCF16MakeCargoFactory370 {
+ timedAction = Welding, time = 600, SkillRequired = MetalWelding:3,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 1 [Base.VSCF16StoreTank370], item 2 [Base.SheetMetal], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoFactory370, }
+ }
+ craftRecipe VSCF16MakeCargoDIY370 {
+ timedAction = Welding, time = 1200, SkillRequired = MetalWelding:5,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 10 [Base.SheetMetal], item 3 [Base.MetalPipe], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoDIY370, }
+ }
+ craftRecipe VSCF16MakeCargoFactory600 {
+ timedAction = Welding, time = 600, SkillRequired = MetalWelding:3,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 1 [Base.VSCF16StoreTank600], item 2 [Base.SheetMetal], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoFactory600, }
+ }
+ craftRecipe VSCF16MakeCargoDIY600 {
+ timedAction = Welding, time = 1200, SkillRequired = MetalWelding:5,
+ Tags = InHandCraft;Welding, category = Metalworking, xpAward = MetalWelding:40, OnCreate = F16.Cargo.onCreate,
+ inputs { item 14 [Base.SheetMetal], item 4 [Base.MetalPipe], item 10 [Base.Screws], item 20 [Base.BlowTorch], item 1 tags[base:weldingmask] mode:keep, item 1 tags[base:wrench] mode:keep, }
+ outputs { item 1 Base.VSCF16CargoDIY600, }
+ }
+}

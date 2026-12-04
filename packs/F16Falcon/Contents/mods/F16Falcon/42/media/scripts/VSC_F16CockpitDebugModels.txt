@@ -1,0 +1,25 @@
+module Base {
+ model VSC_F16Airframe_Detail01NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail01NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail01, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail02NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail02NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail02, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail02NoSeat_DebugStructure { mesh = VSC_F16Airframe_Detail02NoSeat_DebugStructure, texture = Vehicles/VSC_F16Detail02, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail03NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail03NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail03, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail04NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_DebugOther { mesh = VSC_F16Airframe_Detail04NoSeat_DebugOther, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail05Fixed_DebugInstruments { mesh = VSC_F16Airframe_Detail05Fixed_DebugInstruments, texture = Vehicles/VSC_F16Detail05, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail05Fixed_DebugOther { mesh = VSC_F16Airframe_Detail05Fixed_DebugOther, texture = Vehicles/VSC_F16Detail05, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedNoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail06FixedNoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedNoSeat_DebugOther { mesh = VSC_F16Airframe_Detail06FixedNoSeat_DebugOther, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06FixedNoSeat_DebugStructure { mesh = VSC_F16Airframe_Detail06FixedNoSeat_DebugStructure, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail07NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07NoSeat_DebugOther { mesh = VSC_F16Airframe_Detail07NoSeat_DebugOther, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail07NoSeat_DebugStructure { mesh = VSC_F16Airframe_Detail07NoSeat_DebugStructure, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail08_DebugInstruments { mesh = VSC_F16Airframe_Detail08_DebugInstruments, texture = Vehicles/VSC_F16Detail08, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail08_DebugOther { mesh = VSC_F16Airframe_Detail08_DebugOther, texture = Vehicles/VSC_F16Detail08, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail08_DebugStructure { mesh = VSC_F16Airframe_Detail08_DebugStructure, texture = Vehicles/VSC_F16Detail08, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail09NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail09NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail09, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail10_DebugInstruments { mesh = VSC_F16Airframe_Detail10_DebugInstruments, texture = Vehicles/VSC_F16Detail10, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail10_DebugOther { mesh = VSC_F16Airframe_Detail10_DebugOther, texture = Vehicles/VSC_F16Detail10, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11NoSeat_DebugInstruments { mesh = VSC_F16Airframe_Detail11NoSeat_DebugInstruments, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11NoSeat_DebugOther { mesh = VSC_F16Airframe_Detail11NoSeat_DebugOther, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail11NoSeat_DebugStructure { mesh = VSC_F16Airframe_Detail11NoSeat_DebugStructure, texture = Vehicles/VSC_F16Detail11, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+}
