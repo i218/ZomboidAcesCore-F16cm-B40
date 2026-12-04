@@ -1,0 +1,5 @@
+[h1]F-16CM Block 40 — 0.0.196[/h1]
+[list]
+[*]Fixed the bright patch around the airspeed indicator's adjustment knob. The adjustment hardware keeps its original material and the dial markings still light up.
+[*]Replaced unsupported arrows in the pilot card's flight hardware setup instructions.
+[/list]

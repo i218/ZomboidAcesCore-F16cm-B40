@@ -10,6 +10,8 @@ from convert_f16 import write_mesh
 COMMON=Path(__file__).resolve().parents[1];MEDIA=COMMON.parent/'42/media'
 ROOTS={'AI','ASI','COMPASS','ENGINE','FUELFLOW','HSI','ICP','altitude','aoa-gauge','vsi','adi','LeftConsole','RightConsole','LeftAuxConsole','RightAuxConsole','MFD1','MFD2'}
 EXCLUDE=('knob','switch','mount','housing','cylinder','bolt','ring','cover','plug','handle','lever','tube','cable')
+# The ASI adjuster cheeks use a solid white material, not a lit dial marking.
+UNLIT={'Instruments/ASI/ASI_bug-left','Instruments/ASI/ASI_bug-right'}
 def build():
  report=json.loads((COMMON/'block40-import.json').read_text());v,n,uv,f=read('VSC_F16Block40')
  chosen=[p for p in report['parts'] if p['name'].startswith('Instruments/') and p['name'].split('/')[1] in ROOTS and not any(t in p['name'].split('/')[-1].lower() for t in EXCLUDE)]
@@ -25,7 +27,7 @@ def build():
  moving.update('Instruments/adi/'+name for name in ['ADI_aux-flag','ADI_gs-flag','ADI_loc-flag','ADI_off-flag'])
  from cockpit_selection import selection
  hidden=selection()['excludedParts']
- chosen=[p for p in chosen if p['name'] not in moving and p['name'] not in hidden]
+ chosen=[p for p in chosen if p['name'] not in moving and p['name'] not in hidden and p['name'] not in UNLIT]
  indices=sorted({i for p in chosen for i in range(p['firstTriangle'],p['firstTriangle']+p['triangleCount'])})
  assert indices
  verts=[];faces=[];lookup={}

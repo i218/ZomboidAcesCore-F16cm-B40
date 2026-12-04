@@ -1,4 +1,4 @@
 module Base {
- model VSC_F16Airframe_BodyFixedNoHook { mesh = VSC_F16Airframe_BodyFixedNoHook, texture = Vehicles/VSC_F16Body, shader = vsc_f16_aircraft_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_BodyFixedHook { mesh = VSC_F16Airframe_BodyFixedHook, texture = Vehicles/VSC_F16Body, shader = vsc_f16_surface_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_BodyFixedNoHook { mesh = VSC_F16Airframe_BodyFixedNoHook, texture = Vehicles/VSC_F16Body, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_BodyFixedHook { mesh = VSC_F16Airframe_BodyFixedHook, texture = Vehicles/VSC_F16Body, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
 }

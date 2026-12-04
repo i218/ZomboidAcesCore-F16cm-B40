@@ -1,6 +1,6 @@
 module Base {
- model VSC_F16CockpitThrottle_Detail04Controls { mesh = VSC_F16CockpitThrottle_Detail04Controls, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16CockpitThrottle_Detail04Base { mesh = VSC_F16CockpitThrottle_Detail04Base, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16CockpitThrottle_Detail07Controls { mesh = VSC_F16CockpitThrottle_Detail07Controls, texture = Vehicles/VSC_F16Detail07, shader = vsc_f16_surface_a1c9c31428e5, static = true, invertX = true, scale = 1.0, }
- model VSC_F16CockpitThrottle_Detail07Cutoff { mesh = VSC_F16CockpitThrottle_Detail07Cutoff, texture = Vehicles/VSC_F16Detail07, shader = vsc_f16_surface_a1c9c31428e5, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16CockpitThrottle_Detail04Controls { mesh = VSC_F16CockpitThrottle_Detail04Controls, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16CockpitThrottle_Detail04Base { mesh = VSC_F16CockpitThrottle_Detail04Base, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16CockpitThrottle_Detail07Controls { mesh = VSC_F16CockpitThrottle_Detail07Controls, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16CockpitThrottle_Detail07Cutoff { mesh = VSC_F16CockpitThrottle_Detail07Cutoff, texture = Vehicles/VSC_F16Detail07, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
 }

@@ -16,6 +16,8 @@
 [h2]完整支持 Viewpoint。[/h2]
 驾驶舱和第三人称视角。支持键盘和手柄。启用 Zombie Buddy 和 Aces Core - Java 后，可使用 USB 飞行摇杆和带独立轮刹的方向舵脚蹬。
 
+[b]用 [url=https://steamcommunity.com/workshop/filedetails/?id=3816830877]PZVR[/url] 体验 VR 飞行。[/b]右手握操纵杆，左手握油门杆。在 VR 中可使用仪表板、飞机菜单和状态面板。需要启用 Aces Core - Java。
+
 [b]完整功能需要 Zombie Buddy 飞机支持。[/b]未启用时，原版等距视角提供辅助起飞、飞行和降落。Zombie Buddy 的链接见 [b]Aces Core - Java[/b] 的依赖列表。
 [hr][/hr]
 [h2]外部。[/h2]
@@ -105,6 +107,9 @@
 语言：EN、RU、简体中文。
 
 [hr][/hr]
+
+[h2]载具 ID[/h2]
+[b]Base.VSCF16Block40[/b] — F-16CM Block 40
 
 [h2]创意工坊与模组 ID[/h2]
 Workshop ID: [b]3824481785[/b]

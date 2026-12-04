@@ -1,8 +1,8 @@
 module Base {
- model VSC_F16Airframe_BodyFixed { mesh = VSC_F16Airframe_BodyFixed, texture = Vehicles/VSC_F16Body, shader = vsc_f16_aircraft_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_BodyRadome { mesh = VSC_F16Airframe_BodyRadome, texture = Vehicles/VSC_F16Body, shader = vsc_f16_surface_f3d95adacea7, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail05Fixed { mesh = VSC_F16Airframe_Detail05Fixed, texture = Vehicles/VSC_F16Detail05, shader = vsc_f16_surface_b3dcfc762db6, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail05Radome { mesh = VSC_F16Airframe_Detail05Radome, texture = Vehicles/VSC_F16Detail05, shader = vsc_f16_surface_b3dcfc762db6, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail06Fixed { mesh = VSC_F16Airframe_Detail06Fixed, texture = Vehicles/VSC_F16Detail06, shader = vsc_f16_surface_49356b8e68a7, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail06Radome { mesh = VSC_F16Airframe_Detail06Radome, texture = Vehicles/VSC_F16Detail06, shader = vsc_f16_surface_49356b8e68a7, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_BodyFixed { mesh = VSC_F16Airframe_BodyFixed, texture = Vehicles/VSC_F16Body, shader = vsc_aircraft, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_BodyRadome { mesh = VSC_F16Airframe_BodyRadome, texture = Vehicles/VSC_F16Body, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail05Fixed { mesh = VSC_F16Airframe_Detail05Fixed, texture = Vehicles/VSC_F16Detail05, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail05Radome { mesh = VSC_F16Airframe_Detail05Radome, texture = Vehicles/VSC_F16Detail05, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06Fixed { mesh = VSC_F16Airframe_Detail06Fixed, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail06Radome { mesh = VSC_F16Airframe_Detail06Radome, texture = Vehicles/VSC_F16Detail06, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
 }

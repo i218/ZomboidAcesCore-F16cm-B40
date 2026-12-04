@@ -16,6 +16,8 @@ The stick, pedals, throttle and switches work. There is day and night lighting.
 [h2]Full Viewpoint support.[/h2]
 Cockpit and third-person views. Fly with keyboard or gamepad. USB flightsticks and independently braked rudder pedals are available with Zombie Buddy and Aces Core - Java.
 
+[b]Fly in VR with [url=https://steamcommunity.com/workshop/filedetails/?id=3816830877]PZVR[/url].[/b] Grab the stick with your right hand and the throttle with your left. The dashboard, aircraft menu and status panels are accessible in VR. Enable Aces Core - Java.
+
 [b]Full flight features require Zombie Buddy aircraft support.[/b] Without it, use assisted takeoff, flight and landing in native isometric view. Find Zombie Buddy in the dependencies of [b]Aces Core - Java[/b].
 [hr][/hr]
 [h2]Outside.[/h2]
@@ -105,6 +107,9 @@ MENU: manual, stores, Smokewinder smoke toggle. Mixture is consumed.
 Languages: EN, RU, 简体中文.
 
 [hr][/hr]
+
+[h2]Vehicle IDs[/h2]
+[b]Base.VSCF16Block40[/b] — F-16CM Block 40
 
 [h2]Workshop ID / Mod ID[/h2]
 Workshop ID: [b]3824481785[/b]

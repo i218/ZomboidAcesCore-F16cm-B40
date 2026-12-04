@@ -1,7 +1,7 @@
 {
   "UI_F16_Hardware_Title": "USB 飞行控制器",
   "UI_F16_Hardware_Setup": "设置",
-  "UI_F16_Hardware_Path": "启用 Zombie Buddy 和 Aces Core - Java。打开选项 → 模组 → Project Aces Core — 操控。",
+  "UI_F16_Hardware_Path": "启用 Zombie Buddy 和 Aces Core - Java。打开选项 > 模组 > Project Aces Core — 操控。",
   "UI_F16_Hardware_Calibrate": "将摇杆置中，油门归零并松开脚蹬。逐个绑定轴或按钮，然后点击应用。",
   "UI_F16_Hardware_Stick": "飞行摇杆",
   "UI_F16_Hardware_Throttle": "绑定俯仰、滚转、扭转和油门。将油门杆移至仪表显示的当前推力位置即可平稳接管。",
@@ -49,7 +49,7 @@
   "UI_F16_Manual_P1C3R10": "仪表板／飞机菜单",
   "UI_F16_Manual_P1C3R11": "HUD",
   "UI_F16_Manual_P1C3R12": "W：机头方向。带三条短线的圆圈：速度方向。等距视图仅显示机头／障碍标记。",
-  "UI_F16_Manual_P1C3R13": "进近时放下起落架并制动，可启用着陆襟副翼。增加推力或收起起落架会退出着陆模式。",
+  "UI_F16_Manual_P1C3R13": "进近时放下起落架并制动，可启用着陆襟副翼。增加推力或收起起落架会退出着陆模式。着陆灯仅在起落架放下时可见。",
   "UI_F16_Manual_Page2": "外挂／目录",
   "UI_F16_Manual_P2C1R1": "可用武器",
   "UI_F16_Manual_P2C1R2": "FOX 1：AIM-7F Sparrow。FOX 2：AIM-9L/M/X。FOX 3：AIM-120B AMRAAM。",

@@ -1,9 +1,9 @@
 module Base {
- model VSC_F16Airframe_Detail04NoSeat_Alt_needleb { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_needleb, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail04NoSeat_Alt_negativflag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_negativflag, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag, texture = Vehicles/VSC_F16Detail04, shader = vsc_f16_surface_18aecfbf8523, static = true, invertX = true, scale = 1.0, }
- model VSC_F16Airframe_Detail10_Alt_needlew { mesh = VSC_F16Airframe_Detail10_Alt_needlew, texture = Vehicles/VSC_F16Detail10, shader = vsc_f16_surface_2b264bd1b797, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_Alt_needleb { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_needleb, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_Alt_negativflag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_negativflag, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag { mesh = VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag, texture = Vehicles/VSC_F16Detail04, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_F16Airframe_Detail10_Alt_needlew { mesh = VSC_F16Airframe_Detail10_Alt_needlew, texture = Vehicles/VSC_F16Detail10, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
  model VSC_F16Airframe_Detail11NoSeat_Alt_drum10 { mesh = VSC_F16Airframe_Detail11NoSeat_Alt_drum10, texture = Vehicles/VSC_F16AltimeterGauge, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
  model VSC_F16Airframe_Detail11NoSeat_Alt_drum11 { mesh = VSC_F16Airframe_Detail11NoSeat_Alt_drum11, texture = Vehicles/VSC_F16AltimeterGauge, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
  model VSC_F16Airframe_Detail11NoSeat_Alt_drum12 { mesh = VSC_F16Airframe_Detail11NoSeat_Alt_drum12, texture = Vehicles/VSC_F16AltimeterGauge, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }

@@ -2,7 +2,8 @@
 
 Pack-owned shader descriptors select source response by existing atlas rectangles.
 Common lighting lives in Core includes. All image bytes remain unchanged.
-Run after other aircraft exporters, before tools/build_isometric_models.py.
+Run after other aircraft exporters. Refreshes material IDs in the isometric
+catalog and its overlay model scripts without regenerating their geometry.
 """
 from pathlib import Path
 from collections import defaultdict
@@ -85,6 +86,12 @@ def build():
         # A uniform sheet needs no region searches, including repeating body UVs.
         if len({tuple(r['response']) for r in regions})==1:regions=[dict(rect=[0,0,1,1],response=regions[0]['response'])]
         output[name]=dict(sourceSha256=hashlib.sha256(original.read_bytes()).hexdigest(),size=image.size,sources=evidence[name],regions=regions)
+    catalog_path=MEDIA/'lua/shared/F16/IsometricModels.lua'
+    catalog=catalog_path.read_text(encoding='utf-8')
+    catalog_row=re.compile(r'\["(\w+)"\]\s*=\s*\{alias="(\w+)",material="(\w+)"[^{}]*\}')
+    aliases={row[1]:row[2] for row in catalog_row.finditer(catalog) if 'overlayOnly=true' not in row[0]}
+    overlay_only={row[2] for row in catalog_row.finditer(catalog) if 'overlayOnly=true' in row[0]}
+    selected={}
     count=0;descriptors={};shaderdir=MEDIA/'shaders';shaderdir.mkdir(exist_ok=True)
     def descriptor(name,kind):
         regions=output[name]['regions'];data=json.dumps(regions,sort_keys=True)
@@ -104,6 +111,11 @@ def build():
         lines+=['}','#include "vsc_surface_fragment"']
         (shaderdir/(shader+'.frag')).write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
         (shaderdir/(shader+'_static.vert')).write_text('#version 330\n#include "vsc_surface_vertex"\n',encoding='utf-8',newline='\n')
+        (shaderdir/('vsc_iso_'+shader+'.frag')).write_text(
+            '\n'.join(lines).replace('"vsc_surface_fragment"', '"vsc_iso_surface_fragment"')+'\n',
+            encoding='utf-8',newline='\n')
+        (shaderdir/('vsc_iso_'+shader+'_static.vert')).write_text(
+            '#version 330\n#include "vsc_iso_surface_vertex"\n',encoding='utf-8',newline='\n')
         descriptors[shader]=dict(kind=kind,regions=regions)
         return shader
     def replace_model(match):
@@ -116,22 +128,46 @@ def build():
         texture=re.search(r'\btexture\s*=\s*Vehicles/([^,\s]+)',text)
         if not shader or not texture:return text
         name=texture[1].removeprefix(PREFIX)
-        if name not in output:return text
+        alias=aliases.get(match[1])
+        if name not in output or not alias:return text
         count+=1
         kind='aircraft' if 'aircraft' in shader[1] else 'surface'
-        text=text[:shader.start(1)]+descriptor(name,kind)+text[shader.end(1):]
+        selected[alias]=descriptor(name,kind)
+        text=text[:shader.start(1)]+'vsc_'+kind+text[shader.end(1):]
         return text.replace(PREFIX+name,name)
+    model_block=re.compile(r'\bmodel\s+(\w+)\s*\{[^{}]*\}')
     for path in sorted((MEDIA/'scripts').glob('*.txt')):
         if path.name=='VSC_IsometricModels.txt':continue
-        text=path.read_text(encoding='utf-8-sig');new=re.sub(r'\bmodel\s+\w+\s*\{[^{}]*\}',replace_model,text)
+        text=path.read_text(encoding='utf-8-sig');new=model_block.sub(replace_model,text)
         # Root vehicle texture overrides the model's own texture.
         new=new.replace('Vehicles/'+PREFIX+'VSC_F16Body','Vehicles/VSC_F16Body')
         if new!=text:path.write_text(new,encoding='utf-8',newline='\n')
+    def replace_overlay(match):
+        alias=match[1]
+        if alias in overlay_only:
+            shader=re.search(r'\bshader\s*=\s*vsc_iso_vsc_f16_(aircraft|surface)_\w+',match[0])
+            texture=re.search(r'\btexture\s*=\s*Vehicles/([^,\s]+)',match[0])
+            if shader and texture and texture[1] in output:
+                selected[alias]=descriptor(texture[1],shader[1])
+        material=selected.get(alias)
+        if not material:return match[0]
+        return re.sub(r'(\bshader\s*=\s*)\w+',lambda shader:shader[1]+'vsc_iso_'+material,match[0])
+    overlay_path=MEDIA/'scripts/VSC_IsometricModels.txt'
+    overlay=overlay_path.read_text(encoding='utf-8')
+    updated=model_block.sub(replace_overlay,overlay)
+    if updated!=overlay:overlay_path.write_text(updated,encoding='utf-8',newline='\n')
+    def replace_catalog(row):
+        material=selected.get(row[2])
+        if not material:return row[0]
+        start,end=row.span(3)
+        return row[0][:start-row.start()]+material+row[0][end-row.start():]
+    updated=catalog_row.sub(replace_catalog,catalog)
+    if updated!=catalog:catalog_path.write_text(updated,encoding='utf-8',newline='\n')
     report=dict(policy='original textures/geometry/UV unchanged; source specular luminance and shininess in opt-in shader descriptors; conservative response for deduplicated source materials; no environment reflection or normal mapping',models=count,textures=output,descriptors=descriptors,conflicts=conflicts)
     (COMMON/'block40-surface-materials.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     for path in shaderdir.iterdir():
         match=re.fullmatch(r'(?:vsc_iso_)?(vsc_f16_(?:aircraft|surface)_[0-9a-f]{12})(?:\.frag|_static\.vert)',path.name)
-        if match and match[1] not in descriptors:
+        if match and match[1] not in descriptors and match[1] not in updated:
             assert path.resolve().parent==shaderdir.resolve()
             path.unlink()
     print('BUILT',len(descriptors),'shared-code material descriptors;',count,'models;',len(conflicts),'conservative deduplication conflicts; no image changes')

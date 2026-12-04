@@ -1,7 +1,7 @@
 {
   "UI_F16_Hardware_Title": "USB FLIGHT CONTROLLERS",
   "UI_F16_Hardware_Setup": "SETUP",
-  "UI_F16_Hardware_Path": "Enable Zombie Buddy and Aces Core - Java. Open Options → Mods → Project Aces Core — Controls.",
+  "UI_F16_Hardware_Path": "Enable Zombie Buddy and Aces Core - Java. Open Options > Mods > Project Aces Core — Controls.",
   "UI_F16_Hardware_Calibrate": "Center the stick, set the throttle lever to idle and release the pedals. Capture one axis or button at a time, then Apply.",
   "UI_F16_Hardware_Stick": "FLIGHTSTICK",
   "UI_F16_Hardware_Throttle": "Assign pitch, roll, twist and throttle. Move the throttle lever to the current thrust setting to take control smoothly.",
@@ -49,7 +49,7 @@
   "UI_F16_Manual_P1C3R10": "Dashboard / aircraft menu",
   "UI_F16_Manual_P1C3R11": "HUD",
   "UI_F16_Manual_P1C3R12": "W: aircraft nose direction. Circle with three bars: velocity direction. In isometric view only the nose/obstacle marker is shown.",
-  "UI_F16_Manual_P1C3R13": "On approach, lower the gear and use the brake to request landing flaperons. Adding thrust or retracting gear cancels landing mode.",
+  "UI_F16_Manual_P1C3R13": "On approach, lower the gear and use the brake to request landing flaperons. Adding thrust or retracting gear cancels landing mode. The landing light is visible only with the landing gear extended.",
   "UI_F16_Manual_Page2": "EXTERNAL STORES / CATALOGUE",
   "UI_F16_Manual_P2C1R1": "FUNCTIONAL WEAPONS",
   "UI_F16_Manual_P2C1R2": "FOX 1: AIM-7F Sparrow. FOX 2: AIM-9L/M/X. FOX 3: AIM-120B AMRAAM.",

@@ -31,7 +31,7 @@ F16.IsometricModels={
 ["VSC_F16Airframe_Detail03SeatDetached"]={alias="VSCIso_VSC_F16Airframe_Detail03SeatDetached",material="vsc_f16_surface_a581a127ee40",texture="Vehicles/VSC_F16Detail03",invertX=true,scale=1.0},
 ["VSC_F16Airframe_Detail04"]={alias="VSCIso_VSC_F16Airframe_Detail04",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
 ["VSC_F16Airframe_Detail04NoSeat"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeat",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
-["VSC_F16Airframe_Detail04NoSeatNoFormation"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeatNoFormation",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
+["VSC_F16Airframe_Detail04NoSeatNoFormation"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeatNoFormation",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0,overlayOnly=true},
 ["VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeat_Alt_below10000flag",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
 ["VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeat_Alt_below1000flag",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
 ["VSC_F16Airframe_Detail04NoSeat_Alt_needleb"]={alias="VSCIso_VSC_F16Airframe_Detail04NoSeat_Alt_needleb",material="vsc_f16_surface_18aecfbf8523",texture="Vehicles/VSC_F16Detail04",invertX=true,scale=1.0},
