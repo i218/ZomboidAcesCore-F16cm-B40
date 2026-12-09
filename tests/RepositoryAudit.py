@@ -19,12 +19,13 @@ for row in entries:
  assert stage=='0' and mode in {'100644','100755'},name
  files[name]=blob
 approved={
- '.gitattributes','.gitignore','.github/workflows/release.yml','README.md','LICENSE.md','build-workshop.py',
+ '.gitattributes','.gitignore','.github/workflows/release.yml','.github/workflows/checks.yml','README.md','LICENSE.md','build-workshop.py',
  'tools/package_content.py','tools/release_privacy.py','tools/github-release.py',
  'workshop/package.json','workshop/release-files.json','workshop/steam-baseline.json','workshop/localizations.json',
  'workshop/workshop.txt','workshop/preview.png','workshop/descriptions/english.txt','workshop/descriptions/russian.txt',
  'workshop/descriptions/schinese.txt','tests/RepositoryAudit.py','tests/PackageContentTests.py',
  'tests/GitHubReleaseTests.py','tests/ReleasePrivacyTests.py',
+ 'tests/VisualAssetTests.py','tests/IsometricRegistrationTests.lua','tests/F16ShaderCheck.java',
  'docs/ACE-COMBAT-LOADOUTS.ru.md','docs/F16-EQUIPMENT.ru.md','docs/F16-OPERATIONS.ru.md',
 }
 approved.update(name for name in files if re.fullmatch(r'release-notes/\d+\.\d+\.\d+\.txt',name))

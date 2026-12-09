@@ -56,8 +56,16 @@ class Releases(unittest.TestCase):
   self.assertNotIn('private.txt',self.git('ls-tree','-r','--name-only',result['sourceCommit']).splitlines())
   self.assertEqual(self.git('rev-list','--count',result['sourceCommit']),'1')
   notes=Path(result['notes']).read_text();self.assertIn('# Version 2',notes);self.assertIn('# Version 3',notes);self.assertIn('# Version 4',notes);self.assertNotIn('Version 1',notes);self.assertNotIn('[*]',notes)
-  digest=hashlib.sha256(Path(result['assets'][0]).read_bytes()).digest()
-  again=r.package(self.before,self.head);self.assertEqual(digest,hashlib.sha256(Path(again['assets'][0]).read_bytes()).digest())
+  digests=[hashlib.sha256(Path(p).read_bytes()).digest() for p in result['assets']]
+  for archive in result['assets'][:2]:
+   with zipfile.ZipFile(archive) as z:
+    self.assertEqual(z.namelist(),sorted(z.namelist()))
+    for member in z.infolist():
+     self.assertEqual((member.create_system,member.external_attr,member.date_time),(3,0o100644<<16,(2000,1,1,0,0,0)))
+  for folder in ['42','common']:os.utime(self.root/'mod'/folder/'mod.info',(900000000,900000000))
+  again=r.package(self.before,self.head)
+  self.assertEqual(digests,[hashlib.sha256(Path(p).read_bytes()).digest() for p in again['assets']])
+  self.assertEqual(result['sourceCommit'],again['sourceCommit'])
  def test_published_baseline_is_not_repeated(self):
   (self.root/'workshop/steam-baseline.json').write_text(json.dumps({'lastPublishedVersion':'1.0.3'}))
   result=r.package(self.before,self.head);notes=Path(result['notes']).read_text()

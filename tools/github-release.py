@@ -88,7 +88,7 @@ def package(before='',expected_head=''):
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for target,src in sorted(entries.items()):
             data=src.read_bytes();manifest[target]=hashlib.sha256(data).hexdigest()
-            info=zipfile.ZipInfo(target,(2000,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+            info=zipfile.ZipInfo(target,(2000,1,1,0,0,0));info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
             z.writestr(info,data,compresslevel=6)
     with zipfile.ZipFile(archive) as z:
         if set(z.namelist())!=set(entries):raise ValueError('Archive membership mismatch')
@@ -98,7 +98,7 @@ def package(before='',expected_head=''):
     source_entries=_content.source_entries(ROOT,tracked,mods,ROOT/'build/release-source-files'/version,layout)
     with zipfile.ZipFile(source_archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for relative,src in sorted(source_entries.items()):
-            info=zipfile.ZipInfo(relative,(2000,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+            info=zipfile.ZipInfo(relative,(2000,1,1,0,0,0));info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
             z.writestr(info,src.read_bytes(),compresslevel=6)
     snapshot=source_commit(head,source_entries,out)
     sums=out/'SHA256SUMS.txt';sums.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in (archive,source_archive)),encoding='ascii')
